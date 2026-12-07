@@ -1,0 +1,322 @@
+{
+ "g_pst": {
+  "id": "427592",
+  "user": "michorvath",
+  "title": "9mm pistol shot",
+  "dur": 1.66324,
+  "dl": 15836,
+  "mp3": "https://cdn.freesound.org/previews/427/427592_3094998-hq.mp3",
+  "url": "https://freesound.org/people/michorvath/sounds/427592/",
+  "license": "CC0"
+ },
+ "g_ar": {
+  "id": "427598",
+  "user": "michorvath",
+  "title": "AR15 pistol shot",
+  "dur": 0.908571,
+  "dl": 8505,
+  "mp3": "https://cdn.freesound.org/previews/427/427598_3094998-hq.mp3",
+  "url": "https://freesound.org/people/michorvath/sounds/427598/",
+  "license": "CC0"
+ },
+ "g_smg": {
+  "id": "258198",
+  "user": "wadaltmon",
+  "title": "Thompson SMG Shot",
+  "dur": 0.231746,
+  "dl": 1108,
+  "mp3": "https://cdn.freesound.org/previews/258/258198_4675419-hq.mp3",
+  "url": "https://freesound.org/people/wadaltmon/sounds/258198/",
+  "license": "CC0"
+ },
+ "g_sg": {
+  "id": "318973",
+  "user": "AbuNijmeh",
+  "title": "Shotgun - Fire.wav",
+  "dur": 1.28846,
+  "dl": 4690,
+  "mp3": "https://cdn.freesound.org/previews/318/318973_4039477-hq.mp3",
+  "url": "https://freesound.org/people/AbuNijmeh/sounds/318973/",
+  "license": "CC0"
+ },
+ "g_sn": {
+  "id": "514228",
+  "user": "SuperPhat",
+  "title": "Sniper Rifle",
+  "dur": 2.55,
+  "dl": 5113,
+  "mp3": "https://cdn.freesound.org/previews/514/514228_7542558-hq.mp3",
+  "url": "https://freesound.org/people/SuperPhat/sounds/514228/",
+  "license": "CC0"
+ },
+ "g_lmg": {
+  "id": "212601",
+  "user": "pgi",
+  "title": "Machine Gun 001 - single shot.ogg",
+  "dur": 0.999161,
+  "dl": 11671,
+  "mp3": "https://cdn.freesound.org/previews/212/212601_1654571-hq.mp3",
+  "url": "https://freesound.org/people/pgi/sounds/212601/",
+  "license": "CC0"
+ },
+ "g_sup": {
+  "id": "384685",
+  "user": "morganpurkis",
+  "title": "Silenced Gunshot 3.wav",
+  "dur": 0.303042,
+  "dl": 799,
+  "mp3": "https://cdn.freesound.org/previews/384/384685_5937039-hq.mp3",
+  "url": "https://freesound.org/people/morganpurkis/sounds/384685/",
+  "license": "CC0"
+ },
+ "rl_mag": {
+  "id": "674742",
+  "user": "ser\u00f8ut\u014dnin--depriv\u0259d",
+  "title": "AK-47 Assault Rifle being unloaded and reloaded",
+  "dur": 1.5746,
+  "dl": 2010,
+  "mp3": "https://cdn.freesound.org/previews/674/674742_7157894-hq.mp3",
+  "url": "https://freesound.org/people/ser\u00f8ut\u014dnin--depriv\u0259d/sounds/674742/",
+  "license": "CC0"
+ },
+ "rl_pst": {
+  "id": "396331",
+  "user": "nioczkus",
+  "title": "1911 Reload",
+  "dur": 1.0056,
+  "dl": 25177,
+  "mp3": "https://cdn.freesound.org/previews/396/396331_932959-hq.mp3",
+  "url": "https://freesound.org/people/nioczkus/sounds/396331/",
+  "license": "CC0"
+ },
+ "rl_sg": {
+  "id": "449614",
+  "user": "dasBUTCHER84",
+  "title": "SXP_SHOTGUN_RACK_01",
+  "dur": 0.484479,
+  "dl": 786,
+  "mp3": "https://cdn.freesound.org/previews/449/449614_9348290-hq.mp3",
+  "url": "https://freesound.org/people/dasBUTCHER84/sounds/449614/",
+  "license": "CC0"
+ },
+ "rl_bolt": {
+  "id": "204204",
+  "user": "Danwardvs",
+  "title": "22 Bolt.wav",
+  "dur": 1.26549,
+  "dl": 1161,
+  "mp3": "https://cdn.freesound.org/previews/204/204204_3310361-hq.mp3",
+  "url": "https://freesound.org/people/Danwardvs/sounds/204204/",
+  "license": "CC0"
+ },
+ "cas": {
+  "id": "210102",
+  "user": "GrayJoy",
+  "title": "Brass bullet shell casing drop onto concrete, multiple takes",
+  "dur": 14.0419,
+  "dl": 1654,
+  "mp3": "https://cdn.freesound.org/previews/210/210102_3278936-hq.mp3",
+  "url": "https://freesound.org/people/GrayJoy/sounds/210102/",
+  "license": "CC0"
+ },
+ "boom": {
+  "id": "235968",
+  "user": "tommccann",
+  "title": "Explosion_01.wav",
+  "dur": 7.8019,
+  "dl": 138203,
+  "mp3": "https://cdn.freesound.org/previews/235/235968_4265427-hq.mp3",
+  "url": "https://freesound.org/people/tommccann/sounds/235968/",
+  "license": "CC0"
+ },
+ "boom_b": {
+  "id": "47252",
+  "user": "deleted_user_364925",
+  "title": "bad explosion",
+  "dur": 1.49007,
+  "dl": 43188,
+  "mp3": "https://cdn.freesound.org/previews/47/47252_364925-hq.mp3",
+  "url": "https://freesound.org/people/deleted_user_364925/sounds/47252/",
+  "license": "CC0"
+ },
+ "ric": {
+  "id": "30932",
+  "user": "aust_paul",
+  "title": "bullet ricochet.wav",
+  "dur": 2.35907,
+  "dl": 11177,
+  "mp3": "https://cdn.freesound.org/previews/30/30932_15696-hq.mp3",
+  "url": "https://freesound.org/people/aust_paul/sounds/30932/",
+  "license": "CC0"
+ },
+ "z_moan": {
+  "id": "58626",
+  "user": "kathol",
+  "title": "A Moaning Zombie.wav",
+  "dur": 32.1567,
+  "dl": 7460,
+  "mp3": "https://cdn.freesound.org/previews/58/58626_211893-hq.mp3",
+  "url": "https://freesound.org/people/kathol/sounds/58626/",
+  "license": "CC0"
+ },
+ "z_gr": {
+  "id": "463721",
+  "user": "EricsSoundschmiede",
+  "title": "Burp Monster Zombie groan moan",
+  "dur": 2.78696,
+  "dl": 5769,
+  "mp3": "https://cdn.freesound.org/previews/463/463721_1106446-hq.mp3",
+  "url": "https://freesound.org/people/EricsSoundschmiede/sounds/463721/",
+  "license": "CC0"
+ },
+ "z_scr": {
+  "id": "435651",
+  "user": "Wakerone",
+  "title": "Zombie Demon Scream",
+  "dur": 2.224,
+  "dl": 4189,
+  "mp3": "https://cdn.freesound.org/previews/435/435651_7399650-hq.mp3",
+  "url": "https://freesound.org/people/Wakerone/sounds/435651/",
+  "license": "CC0"
+ },
+ "z_atk": {
+  "id": "560589",
+  "user": "angelkunev",
+  "title": "Z-Jump 02a.wav",
+  "dur": 0.684333,
+  "dl": 585,
+  "mp3": "https://cdn.freesound.org/previews/560/560589_245685-hq.mp3",
+  "url": "https://freesound.org/people/angelkunev/sounds/560589/",
+  "license": "CC0"
+ },
+ "z_die": {
+  "id": "555412",
+  "user": "tonsil5",
+  "title": "Zombie Death 1.wav",
+  "dur": 0.692426,
+  "dl": 2617,
+  "mp3": "https://cdn.freesound.org/previews/555/555412_8247784-hq.mp3",
+  "url": "https://freesound.org/people/tonsil5/sounds/555412/",
+  "license": "CC0"
+ },
+ "dog_b": {
+  "id": "386766",
+  "user": "ken788",
+  "title": "Dog_Barking.wav",
+  "dur": 2.61234,
+  "dl": 7953,
+  "mp3": "https://cdn.freesound.org/previews/386/386766_5768130-hq.mp3",
+  "url": "https://freesound.org/people/ken788/sounds/386766/",
+  "license": "CC0"
+ },
+ "dog_b2": {
+  "id": "332176",
+  "user": "ivolipa",
+  "title": "Dog_Bark_Agressive.wav",
+  "dur": 4.11655,
+  "dl": 4335,
+  "mp3": "https://cdn.freesound.org/previews/332/332176_3474310-hq.mp3",
+  "url": "https://freesound.org/people/ivolipa/sounds/332176/",
+  "license": "CC0"
+ },
+ "dog_g": {
+  "id": "122183",
+  "user": "qubodup",
+  "title": "Dog Growling Snarling Grumbling",
+  "dur": 54.2353,
+  "dl": 4232,
+  "mp3": "https://cdn.freesound.org/previews/122/122183_71257-hq.mp3",
+  "url": "https://freesound.org/people/qubodup/sounds/122183/",
+  "license": "CC0"
+ },
+ "a_wind": {
+  "id": "459981",
+  "user": "florianreichelt",
+  "title": "Strong Wind",
+  "dur": 43.5341,
+  "dl": 9607,
+  "mp3": "https://cdn.freesound.org/previews/459/459981_6253486-hq.mp3",
+  "url": "https://freesound.org/people/florianreichelt/sounds/459981/",
+  "license": "CC0"
+ },
+ "a_snow": {
+  "id": "117136",
+  "user": "cobratronik",
+  "title": "Wind__Artic__Cold.wav",
+  "dur": 59.0,
+  "dl": 20895,
+  "mp3": "https://cdn.freesound.org/previews/117/117136_732072-hq.mp3",
+  "url": "https://freesound.org/people/cobratronik/sounds/117136/",
+  "license": "CC0"
+ },
+ "a_forest": {
+  "id": "385280",
+  "user": "bajko",
+  "title": "sfx_amb_forest_spring_afternoon-01.wav",
+  "dur": 137.167,
+  "dl": 14117,
+  "mp3": "https://cdn.freesound.org/previews/385/385280_2341984-hq.mp3",
+  "url": "https://freesound.org/people/bajko/sounds/385280/",
+  "license": "CC0"
+ },
+ "a_rain": {
+  "id": "457447",
+  "user": "INNORECORDS",
+  "title": "Rain Sound and Rainforest.mp3",
+  "dur": 240.079,
+  "dl": 32242,
+  "mp3": "https://cdn.freesound.org/previews/457/457447_9518146-hq.mp3",
+  "url": "https://freesound.org/people/INNORECORDS/sounds/457447/",
+  "license": "CC0"
+ },
+ "a_desert": {
+  "id": "697217",
+  "user": "dhallcomposer",
+  "title": "Looping Gentle Wind Ambience on an Open Desert Plain.wav",
+  "dur": 41.1429,
+  "dl": 4995,
+  "mp3": "https://cdn.freesound.org/previews/697/697217_7678208-hq.mp3",
+  "url": "https://freesound.org/people/dhallcomposer/sounds/697217/",
+  "license": "CC0"
+ },
+ "a_sub": {
+  "id": "481964",
+  "user": "ahriik",
+  "title": "Quiet Neighborhood Ambience (light wind, no people)",
+  "dur": 39.039,
+  "dl": 2407,
+  "mp3": "https://cdn.freesound.org/previews/481/481964_6657854-hq.mp3",
+  "url": "https://freesound.org/people/ahriik/sounds/481964/",
+  "license": "CC0"
+ },
+ "a_ware": {
+  "id": "427861",
+  "user": "leonelmail",
+  "title": "Roomtone Warehouse Fans Vents Large",
+  "dur": 123.391,
+  "dl": 1401,
+  "mp3": "https://cdn.freesound.org/previews/427/427861_4437257-hq.mp3",
+  "url": "https://freesound.org/people/leonelmail/sounds/427861/",
+  "license": "CC0"
+ },
+ "st_sand": {
+  "id": "384082",
+  "user": "savataivanov",
+  "title": "Foot_Step_grit_Sand.wav",
+  "dur": 15.456,
+  "dl": 6327,
+  "mp3": "https://cdn.freesound.org/previews/384/384082_6892116-hq.mp3",
+  "url": "https://freesound.org/people/savataivanov/sounds/384082/",
+  "license": "CC0"
+ },
+ "st_gravel": {
+  "id": "353799",
+  "user": "monte32",
+  "title": "Footsteps_6_Dirt_shoe.wav",
+  "dur": 6.3,
+  "dl": 18450,
+  "mp3": "https://cdn.freesound.org/previews/353/353799_5337613-hq.mp3",
+  "url": "https://freesound.org/people/monte32/sounds/353799/",
+  "license": "CC0"
+ }
+}
