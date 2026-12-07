@@ -10,6 +10,7 @@ const srv=http.createServer((req,res)=>{let u;try{u=new URL(req.url,'http://x')}
  if(u.pathname=='/health'){res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});return res.end(JSON.stringify({ok:true,rooms:[...rooms].map(([k,r])=>({room:k,mode:r.mode,players:r.clients.length,on:r.state.on,wave:r.state.wave,map:r.state.map}))}))}
  if(u.pathname==='/ver.json'){res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});return res.end(JSON.stringify({v:BUILD}))}
  let f=u.pathname=='/'?'index.html':u.pathname.slice(1);if(!FILES.has(f)&&!/^(vo|au)\/(st\/)?[a-z0-9_]+\.mp3$/.test(f)&&!/^(tx|md)\/[A-Za-z0-9_]+\.(jpg|png|glb|hdr)$/.test(f)){res.writeHead(404,{'content-type':'text/plain'});return res.end('not found')}
+                                        if(f.includes('/')&&!fs.existsSync(path.join(DIR,f)))f=path.basename(f);
  fs.stat(path.join(DIR,f),(se,st)=>{const et=st?'"'+st.size.toString(36)+'-'+Math.floor(st.mtimeMs).toString(36)+'"':'';const js=/\.js$/.test(f);if(et&&(f=='index.html'||js)&&req.headers['if-none-match']===et){res.writeHead(304,{etag:et,'cache-control':'no-cache'});return res.end()}fs.readFile(path.join(DIR,f),(e,b)=>{if(e){res.writeHead(500);return res.end()}const h_={'content-type':TYPES[path.extname(f)]||'application/octet-stream','cache-control':(f=='index.html'||js)?'no-cache':'public, max-age=86400'};if(et)h_.etag=et;res.writeHead(200,h_);res.end(b)})})});
 
 
