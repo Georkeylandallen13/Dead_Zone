@@ -1,0 +1,27 @@
+name: Extract Godot Starter
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out migration branch
+        uses: actions/checkout@v4
+
+      - name: Extract Godot project
+        run: |
+          unzip -o DEAD_ZONE_Godot_Starter.zip
+          rm DEAD_ZONE_Godot_Starter.zip
+
+      - name: Save Godot project to branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Godot 4 starter project"
+          git push
