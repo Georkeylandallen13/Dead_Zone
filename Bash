@@ -1,0 +1,1 @@
+pwd && git status --short --branch
