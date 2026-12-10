@@ -1,0 +1,5 @@
+p283_soldier.glb
+Model and textures: Microsoft Rocketbox (Military_Male_01), MIT License.
+https://github.com/microsoft/Microsoft-Rocketbox  Copyright (c) Microsoft Corporation.
+Conversion: FBX -> glTF (Y-up, meters, +Z facing, feet at y=0), TGA 2K -> JPEG 1K, bones renamed to Mixamo-style.
+Animations: retargeted from Universal Animation Library clips already used in this project (see its own license).
