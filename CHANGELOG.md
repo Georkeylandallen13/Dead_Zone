@@ -1,0 +1,30 @@
+# DEAD ZONE changelog
+
+Maintained per the project rules: version number, what changed, rollback.
+
+| version | area | what changed | rollback |
+|---|---|---|---|
+| v538 | indoor/outdoor audio | one lowpass per audio bus; sounds dull through walls indoors, open back up outdoors. no per-frame cost (writes only on threshold cross) | none needed |
+| v537 | nuke cinematic wired | nkcTick was defined and never called; the blast started the cutscene overlay then froze. now the camera orbit ticks and self-terminates at 6.4s | none |
+| v536 | silent map-build failures | D404 and WAN state were declared after the code that resets them, so the first build threw and the reset was skipped. hoisted both, read CP via window, every build catch now records to window.DZC | ?dbg=1 shows window.DZC |
+| v535 | surface detail | texture res follows preset (512 HIGH/ULTRA, 256 LOW/MED); asphalt grain + cracks; concrete pitting + staining | none |
+| v534 | doors + countdown | doors register on every shop not only opted-in maps; non-numeric cdl falls back to 5000ms; debug openW no longer throws | none |
+| v533 | minimap contrast | near-black ground, bright outlined building blocks, red/white enemy dots with black rings, outlined player arrow | none |
+| v532 | night fix redone as data | hooks stripped after they killed the render loop; cool sky/fog values, longer fog, one build-time light lift, golden hour never paints a night map | none |
+| v529 | fog cut | clear visibility at distance, haze minimal, glare tamed | ?nv524=0 |
+
+## Known issues
+
+- the map's zombie station data has no ammo crate type at all; wall-buy ammo and box drops only.
+- minimap does not yet draw station icons (perks, wall buy, pack-a-punch).
+- high poly weapon and zombie models are asset work, not a code change.
+
+## Rollback
+
+Every commit on main is a working build. To go back, revert to an earlier commit:
+
+    git revert <sha>            # undo one version
+    git checkout <sha> -- 0-index.html   # restore just the game file
+
+Debug switches that disable a pass live, without a file change:
+`?nfz=1` night fixes off, `?lgt1k=0.5` lighting strength, `?pf1=0` perf pass off, `?wf1=0` weapon feel off, `?mm1=0` n/a, `?nv524=0` night lift off.
