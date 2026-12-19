@@ -7763,7 +7763,7 @@ const NIGHT1=(function(){
  var ON=!/[?&]nv524=0(&|$)/.test(location.search);
  var SM=1;try{var q=/[?&]nv524s=([\d.]+)/.exec(location.search);if(q){var v=parseFloat(q[1]);if(isFinite(v)&&v>0)SM=Math.min(3,Math.max(.1,v))}}catch(e){}
  var o=window.NV524={on:ON?1:0,n:0,last:'',err:'',mats:0,dbg:null,state:function(){return {on:o.on,n:o.n,last:o.last,mats:o.mats,base:o.base?{hi:o.base.hi,mi:o.base.mi,ex:o.base.ex,ff:o.base.ff,fn:o.base.fn}:null,err:o.err}}};
- var T={LOW:{h:1.5,m:1.3,a:.30},MEDIUM:{h:1.65,m:1.4,a:.34},HIGH:{h:1.8,m:1.5,a:.38},ULTRA:{h:1.75,m:1.45,a:.36}};/*v528 gentler lift*/
+ var T={LOW:{h:2.1,m:1.55,a:.34},MEDIUM:{h:2.3,m:1.65,a:.38},HIGH:{h:2.5,m:1.75,a:.42},ULTRA:{h:2.45,m:1.7,a:.40}};/*v531 real night floor*/
  var pick=function(){try{return qn&&T[qn]?qn:'HIGH'}catch(e){return 'HIGH'}};
  var HZC=0x39404e, GRC=0x3d3b3e;/*v528 cool night haze, no warm cast*/
  var isNight=function(M){try{return !!M&&!M.day}catch(e){return false}};/*v527c every non-day map gets the night lift, warm sun variants on night maps were the murk source*/
@@ -7778,9 +7778,9 @@ const NIGHT1=(function(){
  var assert=function(){try{
    if(!ON||!base||!mapNight()){o.last=mapNight()?'night':'skip';return}
    var c=T[pick()];
-   if(HEMI){if(HEMI.color&&HEMI.color.isColor)HEMI.color.setHex(0xc6cfda);HEMI.intensity=Math.min(7,base.hiT)}
+   if(HEMI){if(HEMI.color&&HEMI.color.isColor)HEMI.color.setHex(0xc6cfda);HEMI.intensity=Math.min(7,base.hiT*1.15)/*v531*/}
    if(typeof moon!=='undefined'&&moon){moon.color.setHex(0xdfe7ff);moon.intensity=Math.min(7,base.miT)}
-   if(R)R.toneMappingExposure=Math.min(1.32,base.exT);/*v529*/
+   if(R)R.toneMappingExposure=Math.min(1.42,base.exT*1.12);/*v531 glare still capped*/
    if(S&&S.fog&&S.fog.color&&S.fog.color.isColor){var HZ=new THREE.Color(HZC);S.fog.color.lerp(HZ,Math.min(.5,.22*SM));if(S.fog.far<170){if(!o.ff0)o.ff0=S.fog.far;S.fog.far=Math.min(170,Math.max(o.ff0*3.4,110))}S.fog.near=Math.min(S.fog.near,6)}/*v529 far visibility*/
    if(typeof HEMI!=='undefined'&&HEMI&&HEMI.groundColor)HEMI.groundColor.lerp(new THREE.Color(GRC),.12*c.a);/*v528*/
    /*v530 kill the brown wash at its source: warm sky dome, warm horizon glow and the warm atmospheric grade*/
@@ -7804,8 +7804,10 @@ const NIGHT1=(function(){
      if(m.transparent&&m.opacity<0.95)continue;
      if(m.userData&&m.userData.n524)continue;
      var r=m.color.r,g2=m.color.g,bl=m.color.b;
-     if(r*0.299+g2*0.587+bl*0.114>0.22)continue;
-     m.color.setRGB(Math.min(1,r*k),Math.min(1,g2*k),Math.min(1,bl*k*1.04));
+     if(r*0.299+g2*0.587+bl*0.114>0.30)continue;
+     /*v531 additive lift: multiplying near-black map colours by any factor still reads black on device, so add a floor instead*/
+     var L=0.085*c.a*2.6*SM;/*v531*/
+     m.color.setRGB(Math.min(1,r+L),Math.min(1,g2+L*1.04),Math.min(1,bl+L*0.96));
      m.userData.n524=1;n++;
     }
    }catch(e){}});
