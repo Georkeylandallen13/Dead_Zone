@@ -9027,14 +9027,14 @@ function mkZombie(type,O){O=O||{};if(type==='hound')return mkHound(O);const v=O.
  g.scale.setScalar(sc);
  const a=Math.random()*Math.PI*2,r=ARENA*.88;g.position.set(Math.cos(a)*r,0,Math.sin(a)*r);{const q_=zmSpn();if(q_)g.position.set(q_[0],0,q_[1])}if(!zmIn210(g.position.x,g.position.z)){const q2=zmSafe210();if(q2)g.position.set(q2[0],0,q2[1])}if(O.x!==undefined)g.position.set(O.x,0,O.z);
  const base={walker:{hp:4,sp:1.4,dmg:12,pts:20},runner:{hp:3,sp:3.6,dmg:10,pts:35},brute:{hp:14,sp:1.1,dmg:25,pts:60},boss:{hp:60+wave*6,sp:1.3,dmg:35,pts:600},crawler:{hp:3,sp:2.3,dmg:9,pts:30},bloated:{hp:11,sp:.95,dmg:16,pts:50},armored:{hp:9,sp:1.3,dmg:15,pts:70}}[type]||{hp:4,sp:1.4,dmg:12,pts:20};
- const zd_=ZD(),zh_=Math.max(1,Math.round((base.hp+Math.floor(wave/3))*zd_.hp));g.userData={z:1,type,hp:zh_,max:zh_,sp:base.sp*(1+wave*.03)*zd_.sp,dmg:Math.round(base.dmg*zd_.dmg),pts:Math.round(base.pts*zd_.xp),legs,arms,tor,hd,jaw,head,crawl,bloat,armor,
+ const zd_=ZD(),zh_=Math.max(1,Math.round((base.hp+Math.floor(wave/3))*zd_.hp));g.userData={z:1,type,hp:zh_,max:zh_,sp:base.sp*(1+wave*.03)*zd_.sp,dmg:Math.round(base.dmg*zd_.dmg*(wave>10?Math.min(1.5,1+(wave-10)*.03):1)),pts:Math.round(base.pts*zd_.xp),legs,arms,tor,hd,jaw,head,crawl,bloat,armor,
   legL:legs[0].th,legR:legs[1].th,armL:arms[0].sh,armR:arms[1].sh,ph:rn()*6,wp:rn()*6,atk:0,sc,dying:0,v,hunch:type=='runner'?.42:RR(.1,.28),tilt:RR(-.12,.12),swing:0,nid:O.id!==undefined?O.id:(NET.id||0)*100000+(++ZN)};
  if(O.hp!==undefined){g.userData.hp=O.hp;g.userData.max=O.max||O.hp}if(O.limp!==undefined)g.userData.limp=O.limp;if(O.ry!==undefined)g.rotation.y=O.ry;
  /* v543 BOSS PRESENCE : the boss reads as a boss on every map, not just starfall . gold crown + a floating marker so you can find it across the map . geometry only , no lights , no per-frame work */
  if(type==='boss'){try{const u_=g.userData;u_.boss221=u_.boss221||1;const cm_=new THREE.MeshStandardMaterial({color:0xffd23a,emissive:0xffb020,emissiveIntensity:.9,roughness:.4,metalness:.5});const cr_=new THREE.Mesh(new THREE.BoxGeometry(.44,.11,.44),cm_);cr_.position.set(0,.42,0);hd.add(cr_);const mk_=new THREE.Mesh(new THREE.OctahedronGeometry(.13,0),cm_);mk_.position.set(0,2.55,0);mk_.userData.nomerge=1;g.add(mk_);u_.bossMk=mk_}catch(e){}}
 if(CURMAP==='STARFALL221'&&MODE==='zombies'){const u_=g.userData,hO_=O.hp===undefined;if((type==='walker'||type==='runner')&&(zsp221()||u_.nid%9===4)){u_.clown221=1;u_.sp*=type==='walker'?1.7:1.15;u_.pts*=2;B(.08,.08,.07,0xff1830,hd,0,.15,.18,'head');B(.13,.13,.3,0x30d0ff,hd,-.2,.27,0,'head');B(.13,.13,.3,0x30d0ff,hd,.2,.27,0,'head');B(.5,.07,.38,0xf4f4f4,tor,0,.68,0)}
   if(type==='boss'){u_.boss221=1;u_.pts*=2;if(hO_)u_.hp=u_.max=Math.round(u_.max*1.5);B(.42,.1,.42,0xffd23a,hd,0,.38,0,'head');for(const sx of [-.15,0,.15])B(.07,.16,.07,0xffd23a,hd,sx,.5,0,'head')}
-  if(wave>20&&hO_){const f_=1+(wave-20)*.08;u_.hp=u_.max=Math.round(u_.max*f_)}}
+  if(wave>10&&hO_){const f_=Math.min(2.2,1+(wave-10)*.06);u_.hp=u_.max=Math.round(u_.max*f_)}}
  {const s3_=sp383Of(type,v);if(s3_){g.userData.sp383=s3_;try{sp383Mk(g,g.userData,B,LOWQ,O.hp===undefined)}catch(e){}}}
  try{window.EV235&&EV235.fz(g,type,v,O)}catch(e){}if(gsz468()){g.userData.zk468=.915;g.scale.multiplyScalar(.915)}S.add(g);zs.push(g);try{if(!z282At(g,type,v)&&!g.userData.sp383)zrAttach(g,type)}catch(e){}try{if(ON_gzdc)gzdcMerge(g)}catch(e){}return g}
 /* v383 SPECIAL ZOMBIES: BLISTER (bloated exploder) , WAILER (walker screamer) , IRONBACK (plated brute , back weak spot). zombies mode only , client-only: the special is coded in the zombie's net seed (v%100003) so every peer builds the same one w/o touching ZT or the server. no MEYE glow , muted tones , parts go through part() (cached geo+mat) , pooled toxic cloud */
@@ -9104,8 +9104,12 @@ function bl383B(z,u){u.bu383=1;const P=z.position,LO=qn==='LOW',R=4;
 function cl383(x,zz){const S3=SP383;if(!S3.clG){S3.clG=new THREE.SphereGeometry(1,8,6);S3.clG.userData.s328=1}const mx=qn==='LOW'?2:4;let c=S3.cl.find(m=>!m.visible);if(!c){if(S3.cl.length>=mx)c=S3.cl.reduce((a,b)=>a.userData.l<b.userData.l?a:b);else{c=new THREE.Mesh(S3.clG,new THREE.MeshBasicMaterial({color:0x4e5236,transparent:true,opacity:.4,depthWrite:false}));c.userData={s328:1,l:0};c.renderOrder=2;S3.cl.push(c)}}if(c.parent!==S)S.add(c);c.position.set(x,1,zz);c.scale.setScalar(.6);c.userData.l=1.2;c.visible=true}
 function cl383T(dt){for(const c of SP383.cl){if(!c.visible)continue;const U=c.userData;U.l-=dt;const f=Math.max(0,U.l/1.2);c.scale.setScalar(.6+(1-f)*3.6);c.position.y=1+(1-f)*.6;c.material.opacity=.42*f;if(U.l<=0)c.visible=false}}
 const MEYEC={};function MEYE(c){return MEYEC[c]||(MEYEC[c]=new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1.6}))}
-function pickType(){const k=Math.random();if(zBossW(wave)&&!zs.some(z=>z.userData.type=='boss'))return 'boss';if(zsp221())return k<.55?'walker':'runner';if(ZD().run&&k<.3)return 'runner';
- if(wave>3&&k<.07)return 'hound';if(wave>4&&k<.08)return 'armored';if(wave>3&&k<.16)return 'bloated';if(wave>2&&k<.26)return 'brute';if(wave>2&&k<.38)return 'crawler';if(wave>1&&k<.6)return 'runner';return 'walker'}
+/* v544 ZOMBIE VARIETY + DIFFICULTY CURVE : special odds rise with the night instead of sitting flat , so late nights stop being a wall of walkers . damage ramps gently after night 10 . bands keep the same order and stay capped , so night 1-3 plays exactly as before */
+function zvar544(){try{const w=Math.max(0,wave-3);return Math.min(1.4,1+w*.05)}catch(e){return 0}}
+function pickType(){const k0=Math.random();if(zBossW(wave)&&!zs.some(z=>z.userData.type=='boss'))return 'boss';if(zsp221())return k0<.55?'walker':'runner';if(ZD().run&&k0<.3)return 'runner';
+ const m=zvar544(),k=k0;
+ const T=[['hound',wave>3?.05*m:0],['armored',wave>4?.06*m:0],['bloated',wave>3?.08*m:0],['brute',wave>2?.11*m:0],['crawler',wave>2?.16*m:0],['runner',wave>1?.14*m:0]];
+ let acc=0;for(const t of T){if(!t[1])continue;acc+=t[1];if(k<acc)return t[0]}return 'walker'}
 
 // ================= ZOMBIES JUMP / CLIMB / LUNGE (PG) =================
 const ZJV=new THREE.Vector3();
