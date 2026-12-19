@@ -3,7 +3,7 @@ const http=require('http'),fs=require('fs'),path=require('path'),os=require('os'
 const PORT=+process.env.PORT||8080,DIR=__dirname,CAP=8;const PFX278={};
 const IDX=(()=>{try{const a=fs.statSync(path.join(DIR,'0-index.html')).size;if(a>1000)return '0-index.html'}catch(e){}return 'index.html'})();
 const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.png':'image/png','.ico':'image/x-icon','.mp3':'audio/mpeg','.jpg':'image/jpeg','.glb':'model/gltf-binary','.hdr':'application/octet-stream'};
-const FILES=new Set(['index.html','three.module.min.js','br_layout.js','fx.js','loaders.js','webgpu.js','wgfx.js']);
+const FILES=new Set(['index.html','0-index.html','three.module.min.js','br_layout.js','fx.js','loaders.js','webgpu.js','wgfx.js']);
 let BUILD='0';try{BUILD=(fs.readFileSync(path.join(DIR,IDX),'utf8').match(/const BUILD='(\w+)'/)||[])[1]||'0'}catch(e){}
 const rooms=new Map();let nextId=1;const CD_MS=+process.env.DZ_TEST_CD||5000;
 // v367 AUTO TEST reports : POST /at367 (json <= 64 KB , per ip rate limit , last 30 in memory + appended to a small json file) , GET /at367?n=10 newest first . perf data only
