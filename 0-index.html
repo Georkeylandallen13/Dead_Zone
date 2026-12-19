@@ -7477,6 +7477,130 @@ const GOLD1=(function(){
  }catch(e){try{console.warn('wet1',e)}catch(_){}}
 })();
 /*/wet1*/
+/*night1*/ /* night readability pass : zombies read as silhouettes against near-black ground on night maps.
+ no new lights , no new draw calls , no per-frame cost , no shader recompile : every visible zombie material gets ONE
+ shared clone (cached , so roughly 10 clones total for a whole wave) with a faint cool emissive lift .
+ preset aware (LOW conservative , HIGH/ULTRA full) and eased back while the warm sun pass is active .
+ url : ?night1=0 = off   ?night1v=0..1 = strength multiplier
+ api : NIGHT1.set(bool) , NIGHT1.str(0..1) , NIGHT1.sync(true) , NIGHT1.state() */
+const NIGHT1=(function(){
+ const o={on:true,v:1,st:0,preset:'',coat:0,skip:0,gen:0,rest:0,sig:'',err:''};
+ const COOL=0x4d6480;
+ const TBL={LOW:.16,MEDIUM:.22,HIGH:.30,ULTRA:.36};
+ try{const q=String(location.search||'');
+  if(/[?&]night1=0(&|$)/.test(q))o.on=false;
+  const m=/[?&]night1v=([0-9.]+)/.exec(q);
+  if(m){const x=parseFloat(m[1]);if(isFinite(x))o.v=Math.max(0,Math.min(1,x))}
+ }catch(e){o.err='init '+e}
+ const CACHE=new Map();
+ function qp(){try{return (typeof qn!=='undefined'&&qn)?qn:''}catch(e){return ''}}
+ function ggain(){try{if(typeof GOLD1==='undefined'||!GOLD1||typeof GOLD1.act!=='function')return 1;if(!GOLD1.act())return 1;const v=Math.max(0,Math.min(1,+GOLD1.v||0));return 1-.34*v}catch(e){return 1}}
+ function strength(){try{if(!o.on||o.v<=0)return 0;const p=qp()||'HIGH';const b=(TBL[p]==null?TBL.HIGH:TBL[p]);const s=b*o.v*ggain();return s>0?Math.min(.5,s):0}catch(e){return 0}}
+ function cacheDrop(){
+  /* never dispose here : an old clone can still be attached to a live zombie , so only drop the references */try{let i=0;for(const kv of CACHE){if(i++>=48)break;try{if(typeof zmc420==='object'&&zmc420&&zmc420[kv[0]])delete zmc420[kv[0]]}catch(e){}CACHE.delete(kv[0])}}catch(e){}
+ }
+ function cloneFor(src,st){
+  try{
+   const k='n1|'+src.uuid+'|'+(src.vertexColors?1:0)+'|'+(src.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile?1:0)+'|'+st.toFixed(2);
+   const hit=CACHE.get(k);
+   if(hit)return hit;
+   if(CACHE.size>=96)cacheDrop();
+   const c=src.clone();
+   if(!c)return null;
+   c.emissive=new THREE.Color(COOL);
+   c.emissiveIntensity=st;
+   c.needsUpdate=true;
+   c.userData=c.userData||{};
+   c.userData.n1o=src;
+   c.name=(src.name||'')+'#n1';
+   try{
+    const pv=(src.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile)?src.onBeforeCompile:null;
+    if(pv){c.onBeforeCompile=pv;const pk=(src.customProgramCacheKey!==THREE.Material.prototype.customProgramCacheKey)?src.customProgramCacheKey:null;c.customProgramCacheKey=pk||function(){return 'n1'+String(src.uuid)}}
+   }catch(e){}
+   CACHE.set(k,c);
+   try{if(typeof zmc420==='object'&&zmc420)zmc420[k]=c}catch(e){}
+   o.gen++;
+   return c;
+  }catch(e){o.err='clone '+e;return null}
+ }
+ function ok(m){
+  try{
+   if(!m||m.isMeshStandardMaterial!==true)return false;
+   if(m.transparent||m.alphaMap||m.emissiveMap)return false;
+   if(m.emissive&&m.emissive.getHex()!==0)return false;
+   return true;
+  }catch(e){return false}
+ }
+ function one(mm,st){
+  try{
+   if(!mm||!mm.isMesh||!mm.material)return;
+   if(Array.isArray(mm.material))return;
+   const src=mm.material;
+   const ud=src.userData||{};
+   if(ud.n1o){const c=cloneFor(ud.n1o,st);if(c&&c!==src)mm.material=c;return}
+   if(ud.n1)return;
+   if(!ok(src))return;
+   if(mm.userData&&(mm.userData.s303||mm.userData.hbz303))return;
+   const c=cloneFor(src,st);
+   if(!c)return;
+   mm.material=c;
+   o.coat++;
+  }catch(e){o.skip++}
+ }
+ function coat(g){
+  try{
+   if(!g||typeof g.traverse!=='function')return;
+   const st=strength();
+   if(!(st>0))return;
+   g.traverse(function(mm){one(mm,st)});
+  }catch(e){o.err='coat '+e}
+ }
+ function uncoat(g){
+  try{
+   if(!g||typeof g.traverse!=='function')return;
+   g.traverse(function(mm){
+    try{const m=mm&&mm.material;if(!m||Array.isArray(m))return;const s=m.userData&&m.userData.n1o;if(!s)return;mm.material=s;o.rest++}catch(e){}
+   });
+  }catch(e){o.err='uncoat '+e}
+ }
+ function zlist(){try{if(typeof zs!=='undefined'&&zs&&zs.length)return zs}catch(e){}return null}
+ function all(off){
+  const A=zlist();if(!A)return 0;let n=0;
+  for(let i=0;i<A.length;i++){const g=A[i];if(!g)continue;if(off)uncoat(g);else coat(g);n++}
+  return n;
+ }
+ function sync(force){
+  try{
+   const st=strength();
+   const s=(o.on?1:0)+'|'+st.toFixed(2)+'|'+qp()+'|'+(typeof CURMAP!=='undefined'?CURMAP:'');
+   if(!force&&s===o.sig)return o.st;
+   o.sig=s;o.st=st;o.preset=qp();
+   all(st>0?0:1);
+  }catch(e){o.err='sync '+e}
+  return o.st;
+ }
+ o.set=function(b){o.on=!!b;return sync(true)};
+ o.str=function(v){o.v=Math.max(0,Math.min(1,+v||0));if(o.v>0)o.on=true;return sync(true)};
+ o.sync=sync;
+ o.state=function(){try{return {on:o.on,v:o.v,st:+o.st.toFixed(3),preset:o.preset,coat:o.coat,skip:o.skip,gen:o.gen,rest:o.rest,cached:CACHE.size,zs:(zlist()||[]).length,err:o.err}}catch(e){return {err:String(e)}}};
+ try{
+  if(typeof mkZombie==='function'){
+   const _n1mk=mkZombie;
+   mkZombie=function(){const r=_n1mk.apply(this,arguments);try{coat(r)}catch(e){}return r};
+  }
+ }catch(e){o.err='hook mk '+e}
+ try{
+  if(typeof zrAttach==='function'){
+   const _n1zr=zrAttach;
+   zrAttach=function(g){const r=_n1zr.apply(this,arguments);try{coat(g)}catch(e){}return r};
+  }
+ }catch(e){o.err='hook zr '+e}
+ try{window.NIGHT1=o}catch(e){}
+ try{setTimeout(function(){sync(false)},0)}catch(e){}
+ try{setInterval(function(){sync(false)},1200)}catch(e){}
+ return o;
+})();
+/*/night1*/
 try{buildMap(CURMAP)}catch(e){try{window.er246&&er246(e)}catch(_){}try{buildMap('STREETS')}catch(_){}}try{if(!running)localStorage.removeItem('dz_dbg')}catch(e){}
 // gun model
 const gun=new THREE.Group();const gm=new THREE.MeshStandardMaterial({color:0x222222,metalness:.75,roughness:.45,roughnessMap:DTX.scr});
