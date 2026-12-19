@@ -7783,6 +7783,13 @@ const NIGHT1=(function(){
    if(R)R.toneMappingExposure=Math.min(1.32,base.exT);/*v529*/
    if(S&&S.fog&&S.fog.color&&S.fog.color.isColor){var HZ=new THREE.Color(HZC);S.fog.color.lerp(HZ,Math.min(.5,.22*SM));if(S.fog.far<170){if(!o.ff0)o.ff0=S.fog.far;S.fog.far=Math.min(170,Math.max(o.ff0*3.4,110))}S.fog.near=Math.min(S.fog.near,6)}/*v529 far visibility*/
    if(typeof HEMI!=='undefined'&&HEMI&&HEMI.groundColor)HEMI.groundColor.lerp(new THREE.Color(GRC),.12*c.a);/*v528*/
+   /*v530 kill the brown wash at its source: warm sky dome, warm horizon glow and the warm atmospheric grade*/
+   try{ if(typeof DZS210!=='undefined'&&DZS210)DZS210.w=0; }catch(e){}
+   try{ var _sp=(typeof BGSPEC225!=='undefined'&&BGSPEC225&&BGSPEC225[CURMAP])?BGSPEC225[CURMAP]:null;
+     if(_sp){ _sp.glow=0x2b3a52; _sp.hor277=0x36435c; _sp.zen=0x111a2b; } }catch(e){}
+   try{ if(S&&S.background&&S.background.isColor){ var _b=S.background; if(_b.r>_b.b*1.05||_b.r>0.33||_b.g>0.33)_b.setHex(0x0b1320); } }catch(e){}
+   try{ if(typeof bgTint225==='function')bgTint225(true); }catch(e){}
+   try{ if(typeof HEMI!=='undefined'&&HEMI&&HEMI.color&&HEMI.color.isColor)HEMI.color.setHex(0xb9c6d6); }catch(e){}
    o.n++;o.last=pick();
   }catch(e){o.err='as '+String(e&&e.message||e).slice(0,50)}};
  var liftMats=function(){try{
