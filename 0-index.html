@@ -7773,15 +7773,15 @@ const NIGHT1=(function(){
    if(base||!mapNight())return;
    base={hc:HEMI&&HEMI.color?HEMI.color.getHex():0xc6cfda,hi:HEMI?HEMI.intensity:1,mc:moon?moon.color.getHex():0xdfe7ff,mi:moon?moon.intensity:1.15,ex:R?R.toneMappingExposure:1.1};
    var c=T[pick()];
-   base.hiT=base.hi*c.h*SM; base.miT=base.mi*c.m*SM; base.exT=Math.min(1.5,base.ex*(1+(c.h*0-0)+ (c.m-1)*0 + 0.12*SM)); base.exT=Math.min(1.5,base.ex*(1+0.12*SM));
+   base.hiT=base.hi*c.h*SM; base.miT=base.mi*c.m*SM; base.exT=Math.min(1.5,base.ex*(1+(c.h*0-0)+ (c.m-1)*0 + 0.12*SM)); base.exT=Math.min(1.28,base.ex*(1+0.06*SM));/*v529 tame glare*/
  }catch(e){o.err='cap '+String(e&&e.message||e).slice(0,50)}};
  var assert=function(){try{
    if(!ON||!base||!mapNight()){o.last=mapNight()?'night':'skip';return}
    var c=T[pick()];
    if(HEMI){if(HEMI.color&&HEMI.color.isColor)HEMI.color.setHex(0xc6cfda);HEMI.intensity=Math.min(7,base.hiT)}
    if(typeof moon!=='undefined'&&moon){moon.color.setHex(0xdfe7ff);moon.intensity=Math.min(7,base.miT)}
-   if(R)R.toneMappingExposure=Math.min(1.55,base.exT);
-   if(S&&S.fog&&S.fog.color&&S.fog.color.isColor){var HZ=new THREE.Color(HZC);S.fog.color.lerp(HZ,Math.min(.85,.5*SM));if(S.fog.far<95){if(!o.ff0)o.ff0=S.fog.far;S.fog.far=Math.min(94,Math.max(o.ff0*1.56,54))}S.fog.near=Math.max(S.fog.near,8)}
+   if(R)R.toneMappingExposure=Math.min(1.32,base.exT);/*v529*/
+   if(S&&S.fog&&S.fog.color&&S.fog.color.isColor){var HZ=new THREE.Color(HZC);S.fog.color.lerp(HZ,Math.min(.5,.22*SM));if(S.fog.far<170){if(!o.ff0)o.ff0=S.fog.far;S.fog.far=Math.min(170,Math.max(o.ff0*3.4,110))}S.fog.near=Math.min(S.fog.near,6)}/*v529 far visibility*/
    if(typeof HEMI!=='undefined'&&HEMI&&HEMI.groundColor)HEMI.groundColor.lerp(new THREE.Color(GRC),.12*c.a);/*v528*/
    o.n++;o.last=pick();
   }catch(e){o.err='as '+String(e&&e.message||e).slice(0,50)}};
