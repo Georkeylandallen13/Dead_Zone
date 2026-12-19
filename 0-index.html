@@ -2006,6 +2006,27 @@ try{if(!ON_v2c10)V2C10.why='off ?v210=0';else if(qn==='LOW')V2C10.why='boot pres
   for(const k in THREE.ShaderLib){const L=THREE.ShaderLib[k];if(L&&L.uniforms){if(!L.uniforms.dzSun210)L.uniforms.dzSun210={value:DZS210};if(!L.uniforms.dzSunC210)L.uniforms.dzSunC210={value:DZC210};V2C10.u++}}
   V2C10.on=1}else V2C10.why='fog chunk mismatch'}}catch(e){V2C10.why=String(e);console.warn('v210',e)}
 function lutUpd1(){if(!LUT1.on)return;let key='';try{key=CURMAP+'|'+qn}catch(e){return}if(key===LUT1.key)return;LUT1.key=key;let k=0;try{if(qn!=='LOW'){const M=(typeof MAPS!=='undefined'&&MAPS[CURMAP])||{};k=LUTT1[CURMAP]!=null?LUTT1[CURMAP]:(M.day?.7:.5)}}catch(e){k=0}k*=LUTQ1;LUT1.k=k;DZL1.x=k}function lutOP1(p){try{if(LUT1.on&&p&&p.uniforms&&!p.uniforms.dzLutK)p.uniforms.dzLutK={value:DZL1}}catch(e){}return p}R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=(G433OK&&qn==='LOW')?THREE.CustomToneMapping:THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;R.shadowMap.type=THREE.PCFSoftShadowMap;R.setSize(innerWidth,innerHeight);document.body.prepend(R.domElement);
+/*lgt1*/ /* B6.5 PART A : tone response. rides the existing grd433+lut1 tonemap chunk (no extra pass, no extra draw call, no texture) and adds one soft shoulder + a warm mid lift AFTER dzLut1, so the gold horizon keeps its detail instead of clipping and the mid tones come up a touch. one shared uniform (dzLgt1K.x), 0 on LOW. ?lgt1=0 / ?lgt1k=0..1.5 = strength. */
+const DZLGT1={x:0,y:0,z:0,w:0};const LGTD1={on:0,why:'',u:0};window.DZLGT1=DZLGT1;window.LGTD1=LGTD1;const LGTQ1=(()=>{try{const m=/[?&]lgt1k=([0-9.]+)/.exec(location.search);return m?Math.min(1.5,Math.max(0,+m[1]||0)):1}catch(e){return 1}})();
+try{
+ if(/[?&]lgt1=0(&|$)/.test(location.search))throw new Error('off by url');
+ const C_=THREE.ShaderChunk;
+ if(!C_)throw new Error('no chunk');
+ if(typeof LUT1==='undefined'||!LUT1.on)throw new Error('grade base off');
+ const t_=C_.tonemapping_pars_fragment;
+ const A_='return dzLut1( dzGrd433( saturate( color ) ) );';
+ const U_='uniform float toneMappingExposure;';
+ if(t_.split(A_).length!==2)throw new Error('pattern A');
+ if(t_.split(U_).length!==2)throw new Error('pattern U');
+ if(t_.indexOf('dzLgt1K')>=0)throw new Error('already');
+ const F_='vec3 dzLgt1( vec3 c ) {\n\tfloat k = dzLgt1K.x;\n\tif ( k <= 0.0 ) return c;\n\tfloat l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );\n\tfloat hi = smoothstep( 0.60, 0.97, l );\n\tvec3 q = c * ( 1.0 - 0.26 * hi * k );\n\tfloat mid = smoothstep( 0.02, 0.34, l ) * ( 1.0 - hi );\n\tq += vec3( 0.030, 0.023, 0.011 ) * k * mid;\n\tfloat sh = 1.0 - smoothstep( 0.0, 0.16, l );\n\tq += vec3( 0.013, 0.008, 0.002 ) * k * sh;\n\treturn clamp( q, 0.0, 1.0 );\n}\n';
+ let n_=t_.replace(U_,U_+'\nuniform float dzLgt1K;\n'+F_);
+ n_=n_.replace(A_,'return dzLgt1( dzLut1( dzGrd433( saturate( color ) ) ) );');
+ C_.tonemapping_pars_fragment=n_;
+ for(const k in THREE.ShaderLib){const L=THREE.ShaderLib[k];if(L&&L.uniforms&&!L.uniforms.dzLgt1K){L.uniforms.dzLgt1K={value:DZLGT1};LGTD1.u++}}
+ if(typeof lutOP1==='function'){const _op=lutOP1;lutOP1=function(p){const r=_op.apply(this,arguments);try{if(p&&p.uniforms&&!p.uniforms.dzLgt1K)p.uniforms.dzLgt1K={value:DZLGT1}}catch(e){}return r}}
+ LGTD1.on=1;
+}catch(e){LGTD1.why=String((e&&e.message)||e);try{console.warn('lgt1 grade off',e)}catch(_){}}
 // v438 sp438 : preset switch precompile . LOW lights one street lamp and no moon shadow , MEDIUM HIGH ULTRA light up to four lamps and the moon shadow , so r160 keys a second program per material (NUM_POINT_LIGHTS , NUM_DIR_LIGHT_SHADOWS , shadow map flag) and built them all the first time the preset flipped mid match (ULTRA to LOW 7.5 s on iPhone 12 mini) . the match loading screen now also builds the programs for the other preset light setups , in 9 ms slices with the light setup swapped only inside each slice and put back before any render , and forces each link so the cost lands on the loading screen . opening settings tops up anything spawned since . lights , shadows and materials per preset are unchanged . kill switch ?sp438=0
 const ON_sp438=!/[?&]sp438=0(&|$)/.test(location.search);const SP438={on:ON_sp438,cap:6000,n:0,ms:0,pg:0,lk:0,cf:0,to:0,ab:0,run:0,why:'',last:null};window.SP438=SP438;
 // v441 pw441 : preset prewarm in the background . the match loading screen warm now runs to the end (cap 15 s) and idle frames during play (and the pause menu) keep building the other presets light , shadow and tone programs (plus zombie outfits , heads , decals) in small steps , max 2 new shaders a step with KHR parallel compile , 1 shader a step spaced 400 ms apart without it , 4 ms slices , so the first switch finds every program already built . lights , shadows , materials per preset unchanged . kill switch ?pw441=0
@@ -7535,9 +7556,9 @@ const NIGHT1=(function(){
  }
  function cloneFor(src,st){
   try{
-   const k='n1|'+src.uuid+'|'+(src.vertexColors?1:0)+'|'+(src.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile?1:0)+'|'+st.toFixed(2);
-   const hit=CACHE.get(k);
-   if(hit)return hit;
+   /*pf1*/ const k='n1|'+src.uuid+'|'+(src.vertexColors?1:0)+'|'+(src.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile?1:0);
+   /*pf1*/ const hit=CACHE.get(k);
+   /*pf1*/ if(hit){if(hit.emissiveIntensity!==st)hit.emissiveIntensity=st;return hit}
    if(CACHE.size>=96)cacheDrop();
    const c=src.clone();
    if(!c)return null;
@@ -7635,6 +7656,134 @@ const NIGHT1=(function(){
  return o;
 })();
 /*/night1*/
+/*lgt1*/ /* B6.5 PART B : light shaft cards + warm shadow tint. cards come from the door openings the map already built (WAN.doors) , ONE merged geometry for every card on the map = ONE draw call total , additive , no lights , no shadow casters , no per-frame work . LOW gets none , MEDIUM 3 , HIGH/ULTRA 5 . golden-hour shadow tint only rides applyLight when the golden hour state is active . ?lgt1=0 = whole pass off */
+const LGT1=(function(){
+ const o={on:1,on2:0,cap:0,n:0,q:0,err:'',mesh:null,tex:null,mat:null,key:''};
+ const CL1=new THREE.Color(0xffc07a),CG1=new THREE.Color(0x5c3016);
+ function pre(){try{return (typeof qn!=='undefined'&&qn)?qn:''}catch(e){return ''}}
+ function cap(){const p=pre();return p==='LOW'?0:p==='MEDIUM'?3:5}
+ function gold(){try{return !!(typeof GOLD1!=='undefined'&&GOLD1&&GOLD1.on&&GOLD1.v>0&&(!GOLD1.act||GOLD1.act()))}catch(e){return false}}
+ function goldV(){try{return Math.max(0,Math.min(1,+GOLD1.v||0))}catch(e){return 0}}
+ function gradTex(){
+  const cv=document.createElement('canvas');cv.width=16;cv.height=64;const cx=cv.getContext('2d');
+  const id=cx.createImageData(16,64);const D=id.data;
+  for(let j=0;j<64;j++){const v=1-j/63;for(let i=0;i<16;i++){const hz=1-Math.abs((i/15)*2-1);const a=Math.pow(v,1.35)*Math.pow(hz,1.15);const q=(j*16+i)*4;D[q]=255;D[q+1]=232;D[q+2]=196;D[q+3]=Math.round(255*a)}}
+  cx.putImageData(id,0,0);
+  const t=new THREE.CanvasTexture(cv);t.minFilter=THREE.LinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;
+  return t;
+ }
+ function kill(){
+  try{if(o.mesh){if(o.mesh.parent)o.mesh.parent.remove(o.mesh);if(o.mesh.geometry)o.mesh.geometry.dispose()}}catch(e){}
+  o.mesh=null;o.n=0;o.q=0;
+ }
+ function build(){
+  kill();
+  const cp=cap();o.cap=cp;
+  if(!o.on||!cp)return;
+  let ds=null;try{ds=(typeof WAN!=='undefined'&&WAN&&WAN.doors)?WAN.doors:null}catch(e){}
+  if(!ds||!ds.length)return;
+  const arr=[],pick=[];
+  const lim=(typeof ARENA!=='undefined'?ARENA:40)*1.15;
+  for(let i=0;i<ds.length;i++){
+   const d=ds[i];
+   try{
+    if(!d||d.brk||!d.an)continue;
+    if(!(d.w>=.8)||!(d.h>=1.7))continue;
+    if(!isFinite(d.hx)||!isFinite(d.hz)||!isFinite(d.y))continue;
+    if(!isFinite(d.ry0))continue;
+    if(Math.abs(d.hx)>lim||Math.abs(d.hz)>lim)continue;
+    let ok=1;
+    for(let j=0;j<pick.length;j++){if(Math.hypot(pick[j][0]-d.hx,pick[j][1]-d.hz)<9){ok=0;break}}
+    if(!ok)continue;
+    pick.push([d.hx,d.hz]);arr.push(d);
+    if(arr.length>=cp)break;
+   }catch(e){}
+  }
+  if(!arr.length)return;
+  if(!o.tex)o.tex=gradTex();
+  if(!o.mat)o.mat=new THREE.MeshBasicMaterial({map:o.tex,transparent:true,depthWrite:false,depthTest:true,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,vertexColors:true,opacity:.5});
+  let sx=0,sz=-1;
+  try{const mp=moon.position;const L=Math.hypot(mp.x,mp.z)||1;sx=mp.x/L;sz=mp.z/L}catch(e){}
+  const N=arr.length*2;
+  const POS=new Float32Array(N*12),UV=new Float32Array(N*8),COL=new Float32Array(N*12),IDX=new Uint16Array(N*6);
+  let pu=0,pv=0,pc=0,pi=0;
+  const put=(c,ux,uy,uz,vx,vy,vz,it)=>{
+   const bv=(pu/3)|0;
+   const hux=ux*.5,huy=uy*.5,huz=uz*.5,hvx=vx*.5,hvy=vy*.5,hvz=vz*.5;
+   const xs=[c[0]-hux-hvx,c[0]+hux-hvx,c[0]+hux+hvx,c[0]-hux+hvx];
+   const ys=[c[1]-huy-hvy,c[1]+huy-hvy,c[1]+huy+hvy,c[1]-huy+hvy];
+   const zs=[c[2]-huz-hvz,c[2]+huz-hvz,c[2]+huz+hvz,c[2]-huz+hvz];
+   for(let k=0;k<4;k++){POS[pu++]=xs[k];POS[pu++]=ys[k];POS[pu++]=zs[k];COL[pc++]=it;COL[pc++]=it*.94;COL[pc++]=it*.82}
+   UV[pv++]=0;UV[pv++]=0;UV[pv++]=1;UV[pv++]=0;UV[pv++]=1;UV[pv++]=1;UV[pv++]=0;UV[pv++]=1;
+   IDX[pi++]=bv;IDX[pi++]=bv+1;IDX[pi++]=bv+2;IDX[pi++]=bv;IDX[pi++]=bv+2;IDX[pi++]=bv+3;
+  };
+  for(let i=0;i<arr.length;i++){
+   const d=arr[i];
+   const th=(d.ry0||0)+(d.base||0),sn=Math.sin(th),cs=Math.cos(th),os=(d.openSign>=0?1:-1);
+   const hw=d.w*1.5,hh=d.h*1.2,ln=.5;
+   const c=[d.hx+cs*d.w*.5+sn*.08*os,d.y+d.h*.62,d.hz-sn*d.w*.5+cs*.08*os];
+   const vx=sx*hh*ln,vy=hh,vz=sz*hh*ln;
+   const it=.62+.34*Math.abs(Math.sin(i*2.1+.7));
+   put(c,cs*hw,0,-sn*hw,vx,vy,vz,it);
+   put(c,sn*hw*.8,0,cs*hw*.8,vx*.8,vy,vz*.8,it*.72);
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(POS,3));
+  g.setAttribute('uv',new THREE.BufferAttribute(UV,2));
+  g.setAttribute('color',new THREE.BufferAttribute(COL,3));
+  g.setIndex(new THREE.BufferAttribute(IDX,1));
+  try{g.computeBoundingSphere()}catch(e){}
+  const m=new THREE.Mesh(g,o.mat);
+  m.name='lgt1s';m.frustumCulled=false;m.castShadow=false;m.receiveShadow=false;m.renderOrder=4;
+  m.raycast=function(){};
+  m.userData.nomerge=1;m.userData.lgt1=1;
+  m.visible=false;o.vis=m.visible;
+  try{if(typeof MAPG!=='undefined'&&MAPG)MAPG.add(m);else S.add(m)}catch(e){o.err='add '+e}
+  o.mesh=m;o.n=arr.length;o.q=N;
+  gold();
+ }
+ function setVis(){
+  try{
+   const v=!!o.mesh&&o.on&&o.cap>0&&gold();
+   if(o.mesh)o.mesh.visible=v;o.vis=v;
+  }catch(e){o.err='vis '+e}
+ }
+ function setK(){
+  try{
+   if(!LGTD1||!LGTD1.on){if(DZLGT1)DZLGT1.x=0;return}
+   const p=pre();let k=0;
+   if(o.on){if(p==='MEDIUM')k=.42;else if(p==='HIGH')k=.72;else if(p==='ULTRA')k=1}
+   DZLGT1.x=k*LGTQ1*(.45+.65*goldV());
+  }catch(e){o.err='k '+e}
+ }
+ function warm(){
+  try{
+   if(!gold())return;
+   const k=goldV();
+   HEMI.color.lerp(CL1,.16*k);
+   HEMI.groundColor.lerp(CG1,.26*k);
+  }catch(e){o.err='warm '+e}
+ }
+ function sync(){
+  try{
+   setK();
+   const kk=pre()+'|'+cap()+'|'+(gold()?1:0)+'|'+(typeof CURMAP!=='undefined'?CURMAP:'')+'|'+(o.on?1:0);
+   if(kk!==o.key){o.key=kk;build()}
+   else setVis();
+   setVis();
+  }catch(e){o.err='sync '+e}
+ }
+ o.sync=sync;o.rebuild=build;o.state=function(){try{return {on:o.on,cap:o.cap,n:o.n,quads:o.q,vis:o.vis,k:+DZLGT1.x.toFixed(3),grade:LGTD1.on,gradeWhy:LGTD1.why,err:o.err}}catch(e){return {err:String(e)}}};
+ try{if(/[?&]lgt1=0(&|$)/.test(location.search)){o.on=0;o.on2=1}}catch(e){}
+ try{const _b=buildMap;buildMap=function(){const r=_b.apply(this,arguments);try{sync()}catch(e){}return r}}catch(e){o.err='hook build '+e}
+ try{const _al=applyLight;applyLight=function(){const r=_al.apply(this,arguments);try{warm()}catch(e){}return r}}catch(e){o.err='hook light '+e}
+ try{const _gs=GOLD1.set;GOLD1.set=function(){const r=_gs.apply(this,arguments);try{sync()}catch(e){}return r}}catch(e){}
+ try{const _gv=GOLD1.str;GOLD1.str=function(){const r=_gv.apply(this,arguments);try{sync()}catch(e){}return r}}catch(e){}
+ try{setTimeout(function(){try{sync()}catch(e){}},0)}catch(e){}
+ try{window.LGT1=o}catch(e){}
+ return o;
+})();
+/*/lgt1*/
 try{buildMap(CURMAP)}catch(e){try{window.er246&&er246(e)}catch(_){}try{buildMap('STREETS')}catch(_){}}try{if(!running)localStorage.removeItem('dz_dbg')}catch(e){}
 // gun model
 const gun=new THREE.Group();const gm=new THREE.MeshStandardMaterial({color:0x222222,metalness:.75,roughness:.45,roughnessMap:DTX.scr});
@@ -16496,6 +16645,54 @@ if(ev.key==='ArrowUp'){pick(sel-1);ev.preventDefault()}else if(ev.key==='ArrowDo
 try{const _sp=showPage;showPage=function(p){const r=_sp.apply(this,arguments);try{if(p==='pgMain'){build();hub(0);refresh()}}catch(e){}return r}}catch(e){}
 const go=()=>{setTimeout(build,650)};if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();
 })()}catch(e){console.warn('g452',e)}
+/*pf1*/ /* performance stabilization pass (code only , no gameplay / ai / damage / net changes) .
+ 1. hard ceiling on the shared boom sprite pool : enforced every frame from the existing fx tick (in-place splice over the pool array , zero allocation) , preset aware , sprites are handed back to their own pool so nothing leaks .
+ 2. one-shot fx pool warm while the map-load screen is still up : the pooled boom / flash sprites and the realism smoke meshes are created and compiled once at load , so the first grenade or rocket mid-fight allocates and compiles nothing .
+ 3. LOW gets the cheapest path : smallest ceiling , warm skipped entirely .
+ ?pf1=0 = previous build . debug : PF1.state() */
+const PF1={on:!/[?&]pf1=0(&|$)/.test(String(location.search||'')),ceil:{LOW:14,MED:24,MEDIUM:24,HIGH:34,ULTRA:42},n:0,peak:0,trims:0,warmed:0,w:0,wms:0,inst:0,err:''};
+try{window.PF1=PF1}catch(e){}
+function pf1Q_(){try{return {LOW:0,MEDIUM:1,MED:1,HIGH:2,ULTRA:3}[qn]|0}catch(e){return 1}}
+function pf1Cap2(){try{const c=PF1.ceil[qn];return c==null?24:c|0}catch(e){return 24}}
+function pf1Trim(){try{
+ if(!PF1.on)return;
+ const b=(typeof BXP!=='undefined')?BXP:null;if(!b||!b.live||!b.live.length)return;
+  const A=b.live,L=pf1Cap2();let k=0;
+  /*pf1*/ /* oldest-first : the particles closest to expiring (already faded) go , the newest explosion keeps its full fireball instead of popping */
+  for(let i=0;i<A.length;){const o=A[i];if(!o||!o.s){i++;continue}k++;if(k<=L){i++;continue}
+   /* over budget : this sprite goes back to its own pool (parent cleared , so bxSprite / exs420 reuse it) , zero allocation */
+   try{S.remove(o.s)}catch(e){}A.splice(i,1);PF1.trims++}
+ const live=A.length;PF1.n=live;if(live>PF1.peak)PF1.peak=live;
+}catch(e){PF1.err='trim '+e}}
+function pf1Tick(){try{if(!PF1.on)return;const b=(typeof BXP!=='undefined')?BXP:null;if(!b||!b.live)return;if(b.live.length<=pf1Cap2())return;pf1Trim()}catch(e){}}
+function pf1Warm(cb){let hit=0;const fin=()=>{if(hit)return;hit=1;try{cb&&cb()}catch(e){}};
+ try{
+  if(!PF1.on||PF1.warmed){fin();return}
+  PF1.warmed=1;
+  if(!pf1Q_()){PF1.w=-1;fin();return}
+  const G=new THREE.Group();G.visible=true;let n=0;
+  const add=sp=>{try{if(!sp)return;sp.scale.set(.001,.001,1);if(sp.material)sp.material.opacity=0;G.add(sp);n++}catch(e){}};
+  try{if(typeof sm468==='function')sm468()}catch(e){}
+  try{if(typeof br468==='function')br468()}catch(e){}
+  try{const tf=bxTex(1),ts=bxTex(0);add(bxSprite(tf,0xffffff,true));add(bxSprite(tf,0xffb060,true));add(bxSprite(ts,0x9a8a74,false));add(bxSprite(ts,0x3a3634,false));add(bxSprite(ts,0x1a1612,false))}catch(e){}
+  try{add(exs420(0xffaa55));add(exs420(0x66ff88));add(exs420(0xff5522));add(exs420(0xffffff))}catch(e){}
+  if(!n){fin();return}
+  try{G.position.copy(cam.position)}catch(e){G.position.set(0,0,0)}
+  try{S.add(G)}catch(e){}
+  const end=()=>{if(hit)return;
+   /*pf1*/ /* hand every warm sprite back to its pool (parent cleared) so bxSprite / exs420 still find a free one instead of allocating */
+   const kids=[];try{G.traverse(o=>{if(o&&o.isSprite)kids.push(o)})}catch(e){}
+   for(let i=0;i<kids.length;i++){const o=kids[i];try{if(o.parent)o.parent.remove(o)}catch(e){}try{o.material.opacity=1;o.scale.set(1,1,1)}catch(e){}}
+   try{S.remove(G)}catch(e){}PF1.w=n;fin()};
+  const t0=performance.now();
+  setTimeout(end,1500);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(hit)return;
+   try{if(R.compile)R.compile(S,cam);else R.render(S,cam)}catch(e){PF1.err='warm cmp '+e}
+   PF1.wms=Math.round(performance.now()-t0);end()}));
+ }catch(e){PF1.err='warm '+e;fin()}}
+try{if(PF1.on&&typeof bxTick==='function'&&!bxTick.__pf1){const _pf1bx=bxTick;const _pf1bw=function(){const r=_pf1bx.apply(this,arguments);try{pf1Tick()}catch(e){}return r};_pf1bw.__pf1=1;bxTick=_pf1bw;PF1.inst++}}catch(e){PF1.err='wrap bx '+e}
+try{if(PF1.on&&typeof lw367==='function'&&!lw367.__pf1){const _pf1lw=lw367;const _pf1gw=function(done){return _pf1lw.call(this,function(){pf1Warm(done)})};_pf1gw.__pf1=1;lw367=_pf1gw;PF1.inst++}}catch(e){PF1.err='wrap lw '+e}
+PF1.state=function(){try{return {on:PF1.on,preset:qn,cap:pf1Cap2(),live:PF1.n,peak:PF1.peak,trims:PF1.trims,warm:PF1.w,wms:PF1.wms||0,inst:PF1.inst,err:PF1.err}}catch(e){return {err:String(e)}}};
 </script><script>setTimeout(function(){try{var d=(window.__dzPrev361!==undefined?window.__dzPrev361:localStorage.dz_dbg),er=localStorage.dz_err;if(d){var n=document.createElement('div');n.id='fz363';n.style.cssText='position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:99999;background:#000e;color:#fc3;border:1px solid #fc3;padding:6px 12px;font:700 12px system-ui;border-radius:6px;max-width:90vw';n.textContent='⚠ last game froze at: '+d+(er?' | err: '+er:'')+'  (tap to close)';n.onclick=function(){n.remove()};document.body.appendChild(n);setTimeout(function(){try{n.remove()}catch(_){}},8000);localStorage.removeItem('dz_dbg');localStorage.removeItem('dz_err')}}catch(e){}},1500)</script><style>
 #lgbtn{font-size:15px!important;border-color:#3cf;color:#3cf;background:#06141a;font-weight:900;letter-spacing:1px}
 @media (orientation:landscape) and (min-width:700px){#lgbtn{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 170px);left:calc(env(safe-area-inset-left,0px) + 14px);width:230px;border-radius:3px!important;margin:0!important;text-align:left}}

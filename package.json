@@ -1,1 +1,1 @@
-{"name":"deadzone-mp","version":"1.0.0","private":true,"main":"server.js","scripts":{"postinstall":"node extract.js","start":"node server.js"},"dependencies":{"ws":"^8.18.0","adm-zip":"^0.5.16"}}
+{"name":"deadzone-mp","version":"1.0.0","private":true,"main":"server.js","scripts":{"postinstall":"node extract.js","start":"node server.js"},"dependencies":{"adm-zip":"^0.5.16","ws":"^8.23.4"}}
