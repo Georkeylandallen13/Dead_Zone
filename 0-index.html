@@ -7722,6 +7722,42 @@ const NIGHT1=(function(){
  try{setInterval(function(){sync(false)},1200)}catch(e){}
  return o;
 })();
+/*nv523*/ /* N2N night readability pass (v523) . why this exists : the earlier night lift fires fine (it multiplies hemi intensity by 1.28 and lerps fog 10 percent toward one darker slate) but it tunes the wrong knob . at night the fog colour is the single biggest pixel in the frame : fog runs near 6 far ~40 so everything past roughly 40 m is pure fog , the sky background sits at 0x0b1020 and the fog lands at about 0x1a2231 , a handful of units apart and the same hue , so the far field reads as one flat blue mass with no silhouettes and the ground only reads inside about 20 m . this pass does the value separation instead : fog colour pulled toward a desaturated cool grey haze that is clearly brighter than the sky , fog far stretched so mid range zombie silhouettes survive , exposure lifted a touch , hemi ground bounce warmed so the floor reads as a surface . no new lights , no per frame cost , no shader edit , one shot per map build . ?nv523=0 turns it off */
+(function(){try{
+ const ON=!/[?&]nv523=0(&|$)/.test(location.search);
+ const o=window.NV523={on:ON?1:0,n:0,last:'',err:'',done:0};
+ const HZ=new THREE.Color(),GC=new THREE.Color();
+ /* h = how far the fog colour walks toward the haze , far = fog far multiplier , ex = exposure multiplier , g = ground bounce walk */
+ const TBL={LOW:{h:.50,far:1.30,ex:1.05,g:.16},MEDIUM:{h:.58,far:1.44,ex:1.09,g:.20},HIGH:{h:.64,far:1.56,ex:1.12,g:.24},ULTRA:{h:.60,far:1.50,ex:1.10,g:.22}};
+ const pick=function(){try{return qn&&TBL[qn]?qn:'HIGH'}catch(e){return 'HIGH'}};
+ o.run=function(){
+  if(!ON)return;
+  const k0=pick();
+  if(o.done&&o.q===k0)return;
+  o.done=1;o.q=k0;
+  try{
+   const M=(typeof MAPS!=='undefined'&&MAPS&&MAPS[CURMAP])?MAPS[CURMAP]:null;
+   if(!M)return;
+   if(M.day){o.last='day';return}
+   try{if(window.GOLD1&&GOLD1.act()){o.last='gold';return}}catch(e){}
+   /* gate on what the frame actually looks like : a map already rendering warm dusk (red over blue) keeps its palette , the flat blue nights get the pass */
+   try{const f0=S&&S.fog&&S.fog.color;if(f0&&f0.r>f0.b){o.last='warm';return}}catch(e){}
+   const k=k0,c=TBL[k];
+   HZ.setHex(0x3e434c);
+   GC.setHex(0x5b5344);
+   if(S&&S.fog&&S.fog.color&&S.fog.color.isColor)S.fog.color.lerp(HZ,c.h);
+   if(S&&S.fog&&'far' in S.fog&&S.fog.far<90){if(o.farbase==null)o.farbase=S.fog.far;S.fog.far=Math.min(92,Math.max(o.farbase*c.far,54))}
+   if(S&&S.fog&&'near' in S.fog)S.fog.near=Math.max(S.fog.near,8);
+   if(R&&R.toneMappingExposure)R.toneMappingExposure=Math.min(1.44,R.toneMappingExposure*c.ex);
+   if(typeof HEMI!=='undefined'&&HEMI&&HEMI.groundColor)HEMI.groundColor.lerp(GC,c.g);
+   o.n++;o.last=k;
+  }catch(e){o.err=String(e&&e.message||e).slice(0,80)}
+ };
+ o.hooks=0;
+ try{const _nvAl=applyLight;applyLight=function(){const r=_nvAl.apply(this,arguments);try{o.run()}catch(e){}return r};o.hooks++}catch(e){}
+ try{const _nvBm=buildMap;buildMap=function(){o.done=0;o.farbase=null;try{return _nvBm.apply(this,arguments)}finally{o.done=0}};o.hooks++}catch(e){}
+ o.state=function(){return {on:o.on,n:o.n,last:o.last,hooks:o.hooks,err:o.err,preset:pick(),exp:R?+R.toneMappingExposure.toFixed(3):0,fog:S&&S.fog?('#'+S.fog.color.getHexString()):'',near:S&&S.fog?+S.fog.near.toFixed(1):0,far:S&&S.fog?+S.fog.far.toFixed(1):0,grnd:HEMI?('#'+HEMI.groundColor.getHexString()):''}};
+}catch(e){try{window.NV523={on:0,n:0,err:String(e&&e.message||e),state:function(){return {err:this.err}}}}catch(e2){}}})();
 /*/night1*/
 /*lgt1*/ /* B6.5 PART B : light shaft cards + warm shadow tint. cards come from the door openings the map already built (WAN.doors) , ONE merged geometry for every card on the map = ONE draw call total , additive , no lights , no shadow casters , no per-frame work . LOW gets none , MEDIUM 3 , HIGH/ULTRA 5 . golden-hour shadow tint only rides applyLight when the golden hour state is active . ?lgt1=0 = whole pass off */
 const LGT1=(function(){
