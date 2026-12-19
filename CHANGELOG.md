@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v542 | spawn shield | pvp and 1v1: 1.2s of protection after respawn, cancelled the instant you fire. one timestamp, no timers, no draw calls | none (server never sees it) |
 | v541 | interior detail | every house gets a rug, and on HIGH and ULTRA a coffee table, wall art, stacked boxes and a side table. rug and art are non-collider so they cannot block a doorway | ?none, map rebuild clears it; LOW skips the furniture |
 | v540 | ammunition crates | the one zombie station type that never existed. up to 3 crates per zombies map, reused wall-buy prompt (HOLD F), 500 pts refills every gun you carry, refuses and charges nothing when already full. meshes disposed on map rebuild, no new timers, no new UI | none needed |
 | v538 | indoor/outdoor audio | one lowpass per audio bus; sounds dull through walls indoors, open back up outdoors. no per-frame cost (writes only on threshold cross) | none needed |
