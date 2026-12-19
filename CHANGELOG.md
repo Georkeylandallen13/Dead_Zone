@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v545 | remote player vertical sync | y was hard set from the newest packet while x and z were smoothed, so anyone on stairs or a ramp bobbed at packet rate. y now eases like the rest, snapping only on a real height change over 1.2 m (respawn, teleport). measured: worst single-frame vertical jump drops 0.70 m to 0.21 m | none needed |
 | v544 | zombie variety + difficulty curve | type odds are widths now, not nested thresholds, so armored stops being a 1% freak and every special scales with the night (caps at 1.4x, walker share never hits zero). damage ramps 3% per night after 10 capped 1.5x, health ramps 6% per night after 10 capped 2.2x (replaces the old night-20-only jump) | none needed |
 | v543 | boss presence | the boss now reads as a boss on every map, not just starfall: gold crown plus a floating gold marker you can spot across the map, and a BIG ONE INBOUND banner on every boss wave. geometry only, no lights, no per-frame work | none needed |
 | v542 | spawn shield | pvp and 1v1: 1.2s of protection after respawn, cancelled the instant you fire. one timestamp, no timers, no draw calls | none (server never sees it) |
