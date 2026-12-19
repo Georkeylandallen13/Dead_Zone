@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v540 | ammunition crates | the one zombie station type that never existed. up to 3 crates per zombies map, reused wall-buy prompt (HOLD F), 500 pts refills every gun you carry, refuses and charges nothing when already full. meshes disposed on map rebuild, no new timers, no new UI | none needed |
 | v538 | indoor/outdoor audio | one lowpass per audio bus; sounds dull through walls indoors, open back up outdoors. no per-frame cost (writes only on threshold cross) | none needed |
 | v537 | nuke cinematic wired | nkcTick was defined and never called; the blast started the cutscene overlay then froze. now the camera orbit ticks and self-terminates at 6.4s | none |
 | v536 | silent map-build failures | D404 and WAN state were declared after the code that resets them, so the first build threw and the reset was skipped. hoisted both, read CP via window, every build catch now records to window.DZC | ?dbg=1 shows window.DZC |
