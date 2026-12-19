@@ -7410,7 +7410,7 @@ const GOLD1=(function(){
   try{if(typeof SET!=='undefined'&&SET&&SET.gh===false)o.on=false}catch(e){}
  }catch(e){o.err='init '+e}
  const CGOLD=new THREE.Color();
- o.act=function(){ if(!o.on||o.v<=0)return false; if(o.force)return true; try{if(window.CP&&CP.on)return false}catch(e){} return true };
+ o.act=function(){ if(!o.on||o.v<=0)return false; if(o.force)return true; try{if(window.CP&&CP.on)return false}catch(e){} try{/*v527 golden hour is a sunset effect: never paint night maps with it, that was the flat warm-blue wash*/if(typeof CURMAP!=='undefined'&&typeof MAPS!=='undefined'&&MAPS[CURMAP]&&!MAPS[CURMAP].day)return false}catch(e){} return true };
  function save(){ if(o.sv)return o.sv; o.sv={hc:HEMI.color.clone(),hg:HEMI.groundColor.clone(),hi:HEMI.intensity,mc:moon.color.clone(),mi:moon.intensity,mp:moon.position.clone(),fc:S.fog.color.clone(),bg:(S.background&&S.background.isColor)?S.background.clone():null,ex:R.toneMappingExposure}; return o.sv }
  function push(){ try{ if(!S||!S.fog)return; const s=save(),k=o.v,t=o.t;
    HEMI.color.copy(s.hc).lerp(CGOLD.setHex(t.hemi),k);
@@ -7741,7 +7741,7 @@ const NIGHT1=(function(){
    if(M.day){o.last='day';return}
    /*v525 removed gold bail*/
    /* gate on what the frame actually looks like : a map already rendering warm dusk (red over blue) keeps its palette , the flat blue nights get the pass */
-   try{const f0=S&&S.fog&&S.fog.color;if(f0&&f0.r>f0.b){o.last='warm';return}}catch(e){}
+   /*v527c warm bail removed: night maps with designed warm variants still get the readability lift*/
    const k=k0,c=TBL[k];
    HZ.setHex(0x3e434c);
    GC.setHex(0x5b5344);
@@ -7766,7 +7766,7 @@ const NIGHT1=(function(){
  var T={LOW:{h:1.72,m:1.42,a:.38},MEDIUM:{h:1.9,m:1.5,a:.42},HIGH:{h:2.1,m:1.6,a:.46},ULTRA:{h:2.0,m:1.55,a:.44}};
  var pick=function(){try{return qn&&T[qn]?qn:'HIGH'}catch(e){return 'HIGH'}};
  var HZC=0x565b64, GRC=0x5b5344;
- var isNight=function(M){try{if(!M||M.day)return false;var f0=S&&S.fog&&S.fog.color;if(f0&&(f0.r>f0.b*1.05))return false;return true}catch(e){return false}};
+ var isNight=function(M){try{return !!M&&!M.day}catch(e){return false}};/*v527c every non-day map gets the night lift, warm sun variants on night maps were the murk source*/
  var mapNight=function(){try{var M=(typeof MAPS!=='undefined'&&MAPS&&MAPS[CURMAP])?MAPS[CURMAP]:null;return isNight(M)}catch(e){return false}};
  var base=null;
  var capture=function(){try{
