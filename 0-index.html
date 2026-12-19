@@ -7739,7 +7739,7 @@ const NIGHT1=(function(){
    const M=(typeof MAPS!=='undefined'&&MAPS&&MAPS[CURMAP])?MAPS[CURMAP]:null;
    if(!M)return;
    if(M.day){o.last='day';return}
-   try{if(window.GOLD1&&GOLD1.act()){o.last='gold';return}}catch(e){}
+   /*v525 removed gold bail*/
    /* gate on what the frame actually looks like : a map already rendering warm dusk (red over blue) keeps its palette , the flat blue nights get the pass */
    try{const f0=S&&S.fog&&S.fog.color;if(f0&&f0.r>f0.b){o.last='warm';return}}catch(e){}
    const k=k0,c=TBL[k];
@@ -7763,9 +7763,9 @@ const NIGHT1=(function(){
  var ON=!/[?&]nv524=0(&|$)/.test(location.search);
  var SM=1;try{var q=/[?&]nv524s=([\d.]+)/.exec(location.search);if(q){var v=parseFloat(q[1]);if(isFinite(v)&&v>0)SM=Math.min(3,Math.max(.1,v))}}catch(e){}
  var o=window.NV524={on:ON?1:0,n:0,last:'',err:'',mats:0,lit:0,state:function(){return {on:o.on,n:o.n,last:o.last,mats:o.mats,lit:o.lit,err:o.err}}};
- var T={LOW:{h:1.45,m:1.30,a:.30},MEDIUM:{h:1.75,m:1.45,a:.36},HIGH:{h:2.00,m:1.55,a:.42},ULTRA:{h:1.90,m:1.50,a:.40}};
+ var T={LOW:{h:1.72,m:1.42,a:.38},MEDIUM:{h:1.75,m:1.45,a:.36},HIGH:{h:2.00,m:1.55,a:.42},ULTRA:{h:1.90,m:1.50,a:.40}};
  var pick=function(){try{return qn&&T[qn]?qn:'HIGH'}catch(e){return 'HIGH'}};
- var isNight=function(M){try{if(!M||M.day)return false;if(window.GOLD1&&GOLD1.act&&GOLD1.act())return false;var f0=S&&S.fog&&S.fog.color;if(f0&&(f0.r>f0.b*1.05))return false;return true}catch(e){return false}};
+ var isNight=function(M){try{if(!M||M.day)return false;/*v525 gold no longer bails: gh on does not mean the frame is warm, the warm-pixel check below decides*/false;var f0=S&&S.fog&&S.fog.color;if(f0&&(f0.r>f0.b*1.05))return false;return true}catch(e){return false}};
  var liftLight=function(){
   try{
    var M=(typeof MAPS!=='undefined'&&MAPS&&MAPS[CURMAP])?MAPS[CURMAP]:null;
