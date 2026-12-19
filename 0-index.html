@@ -7758,55 +7758,57 @@ const NIGHT1=(function(){
  try{const _nvBm=buildMap;buildMap=function(){o.done=0;o.farbase=null;try{return _nvBm.apply(this,arguments)}finally{o.done=0}};o.hooks++}catch(e){}
  o.state=function(){return {on:o.on,n:o.n,last:o.last,hooks:o.hooks,err:o.err,preset:pick(),exp:R?+R.toneMappingExposure.toFixed(3):0,fog:S&&S.fog?('#'+S.fog.color.getHexString()):'',near:S&&S.fog?+S.fog.near.toFixed(1):0,far:S&&S.fog?+S.fog.far.toFixed(1):0,grnd:HEMI?('#'+HEMI.groundColor.getHexString()):''}};
 }catch(e){try{window.NV523={on:0,n:0,err:String(e&&e.message||e),state:function(){return {err:this.err}}}}catch(e2){}}})();
-/*nv524*//* v524 night albedo+light lift: the blue came from surfaces, not fog. night maps use HEMI 0x93a3b6 at ~0.95 and moon 0xb4c4ff at 1.15 while map albedos are near black (STREETS road 0x1c1c1e), so geometry renders as one dark blue mass under blue light. this lifts the light temperature to near neutral, raises hemi and moon, and lifts the darkest map surface albedos so the floor and walls read as surfaces. once per map build, no new lights, no per frame cost. ?nv524=0 disables, ?nv524s= scales strength */
+/*nv526*//* v526 night readability, rewritten to be self-healing: v523/v524 ran once per map build but anything that touches lights or fog after us (golden hour push, weather, story systems) overwrote them, and on the user's phone the frame stayed one flat blue. this version (1) captures the post-applyLight night baseline once, (2) re-asserts ABSOLUTE lifted values on a 2.5s interval so overwrites get corrected within one tick, (3) lifts near-black map albedos once, (4) ?nvd=1 shows a small debug chip with the live state. ?nv524=0 disables everything. strength ?nv524s= */
 (function(){try{
  var ON=!/[?&]nv524=0(&|$)/.test(location.search);
  var SM=1;try{var q=/[?&]nv524s=([\d.]+)/.exec(location.search);if(q){var v=parseFloat(q[1]);if(isFinite(v)&&v>0)SM=Math.min(3,Math.max(.1,v))}}catch(e){}
- var o=window.NV524={on:ON?1:0,n:0,last:'',err:'',mats:0,lit:0,state:function(){return {on:o.on,n:o.n,last:o.last,mats:o.mats,lit:o.lit,err:o.err}}};
- var T={LOW:{h:1.72,m:1.42,a:.38},MEDIUM:{h:1.75,m:1.45,a:.36},HIGH:{h:2.00,m:1.55,a:.42},ULTRA:{h:1.90,m:1.50,a:.40}};
+ var o=window.NV524={on:ON?1:0,n:0,last:'',err:'',mats:0,dbg:null,state:function(){return {on:o.on,n:o.n,last:o.last,mats:o.mats,base:o.base?{hi:o.base.hi,mi:o.base.mi,ex:o.base.ex,ff:o.base.ff,fn:o.base.fn}:null,err:o.err}}};
+ var T={LOW:{h:1.72,m:1.42,a:.38},MEDIUM:{h:1.9,m:1.5,a:.42},HIGH:{h:2.1,m:1.6,a:.46},ULTRA:{h:2.0,m:1.55,a:.44}};
  var pick=function(){try{return qn&&T[qn]?qn:'HIGH'}catch(e){return 'HIGH'}};
- var isNight=function(M){try{if(!M||M.day)return false;/*v525 gold no longer bails: gh on does not mean the frame is warm, the warm-pixel check below decides*/false;var f0=S&&S.fog&&S.fog.color;if(f0&&(f0.r>f0.b*1.05))return false;return true}catch(e){return false}};
- var liftLight=function(){
-  try{
-   var M=(typeof MAPS!=='undefined'&&MAPS&&MAPS[CURMAP])?MAPS[CURMAP]:null;
-   if(!isNight(M)){o.last='skip';return}
-   var c=T[pick()],s=SM;
-   if(HEMI&&HEMI.color&&HEMI.color.isColor){HEMI.color.setHex(0xc6cfda)}
-   if(HEMI){HEMI.intensity=Math.min(6,HEMI.intensity*(1+(c.h-1)*s))}
-   if(typeof moon!=='undefined'&&moon){moon.color.setHex(0xdfe7ff);moon.intensity=Math.min(6,moon.intensity*(1+(c.m-1)*s))}
-   if(typeof torch!=='undefined'&&torch&&torch.intensity)torch.intensity=torch.intensity*1.05
-   o.lit++;o.last=pick();
-  }catch(e){o.err=String(e&&e.message||e).slice(0,60)}
- };
- var liftMats=function(){
-  try{
-   var M=(typeof MAPS!=='undefined'&&MAPS&&MAPS[CURMAP])?MAPS[CURMAP]:null;
-   if(!isNight(M))return;
+ var HZC=0x565b64, GRC=0x5b5344;
+ var isNight=function(M){try{if(!M||M.day)return false;var f0=S&&S.fog&&S.fog.color;if(f0&&(f0.r>f0.b*1.05))return false;return true}catch(e){return false}};
+ var mapNight=function(){try{var M=(typeof MAPS!=='undefined'&&MAPS&&MAPS[CURMAP])?MAPS[CURMAP]:null;return isNight(M)}catch(e){return false}};
+ var base=null;
+ var capture=function(){try{
+   if(base||!mapNight())return;
+   base={hc:HEMI&&HEMI.color?HEMI.color.getHex():0xc6cfda,hi:HEMI?HEMI.intensity:1,mc:moon?moon.color.getHex():0xdfe7ff,mi:moon?moon.intensity:1.15,ex:R?R.toneMappingExposure:1.1};
+   var c=T[pick()];
+   base.hiT=base.hi*c.h*SM; base.miT=base.mi*c.m*SM; base.exT=Math.min(1.5,base.ex*(1+(c.h*0-0)+ (c.m-1)*0 + 0.12*SM)); base.exT=Math.min(1.5,base.ex*(1+0.12*SM));
+ }catch(e){o.err='cap '+String(e&&e.message||e).slice(0,50)}};
+ var assert=function(){try{
+   if(!ON||!base||!mapNight()){o.last=mapNight()?'night':'skip';return}
+   var c=T[pick()];
+   if(HEMI){if(HEMI.color&&HEMI.color.isColor)HEMI.color.setHex(0xc6cfda);HEMI.intensity=Math.min(7,base.hiT)}
+   if(typeof moon!=='undefined'&&moon){moon.color.setHex(0xdfe7ff);moon.intensity=Math.min(7,base.miT)}
+   if(R)R.toneMappingExposure=Math.min(1.55,base.exT);
+   if(S&&S.fog&&S.fog.color&&S.fog.color.isColor){var HZ=new THREE.Color(HZC);S.fog.color.lerp(HZ,Math.min(.85,.5*SM));if(S.fog.far<95){if(!o.ff0)o.ff0=S.fog.far;S.fog.far=Math.min(94,Math.max(o.ff0*1.56,54))}S.fog.near=Math.max(S.fog.near,8)}
+   if(typeof HEMI!=='undefined'&&HEMI&&HEMI.groundColor)HEMI.groundColor.lerp(new THREE.Color(GRC),.3*c.a*2.2);
+   o.n++;o.last=pick();
+  }catch(e){o.err='as '+String(e&&e.message||e).slice(0,50)}};
+ var liftMats=function(){try{
+   if(!mapNight())return;
    var c=T[pick()],k=1+(c.a*1.9)*SM,n=0;
    if(typeof MAPG==='undefined'||!MAPG)return;
-   MAPG.traverse(function(ob){
-    try{
-     if(!ob||!ob.material)return;
-     var ms=[].concat(ob.material);
-     for(var i=0;i<ms.length;i++){
-      var m=ms[i];
-      if(!m||!m.color||!m.color.isColor)continue;
-      if(m.transparent&&m.opacity<0.95)continue;
-      if(m.userData&&m.userData.n524)continue;
-      var r=m.color.r,g2=m.color.g,bl=m.color.b;
-      var lum=r*0.299+g2*0.587+bl*0.114;
-      if(lum>0.22)continue;
-      m.color.setRGB(Math.min(1,r*k),Math.min(1,g2*k),Math.min(1,bl*k*1.05));
-      m.userData.n524=1;m.needsUpdate=false;n++;
-     }
-    }catch(e){}
-   });
+   MAPG.traverse(function(ob){try{
+    if(!ob||!ob.material)return;
+    var ms=[].concat(ob.material);
+    for(var i=0;i<ms.length;i++){var m=ms[i];
+     if(!m||!m.color||!m.color.isColor)continue;
+     if(m.transparent&&m.opacity<0.95)continue;
+     if(m.userData&&m.userData.n524)continue;
+     var r=m.color.r,g2=m.color.g,bl=m.color.b;
+     if(r*0.299+g2*0.587+bl*0.114>0.22)continue;
+     m.color.setRGB(Math.min(1,r*k),Math.min(1,g2*k),Math.min(1,bl*k*1.04));
+     m.userData.n524=1;n++;
+    }
+   }catch(e){}});
    o.mats+=n;
-  }catch(e){o.err=String(e&&e.message||e).slice(0,60)}
- };
- try{var _al=applyLight;applyLight=function(){var r=_al.apply(this,arguments);try{liftLight()}catch(e){}try{liftMats()}catch(e){}return r};}catch(e){o.err='hookal '+e}
- try{var _bm=buildMap;buildMap=function(){try{o.mats=0}catch(e){}var r=_bm.apply(this,arguments);try{liftMats()}catch(e){}return r};}catch(e){o.err='hookbm '+e}
-}catch(e){try{window.NV524={on:0,err:String(e&&e.message||e),state:function(){return {err:this.err}}}}catch(e2){}}})();/*/nv524*/
+  }catch(e){o.err='mat '+String(e&&e.message||e).slice(0,50)}};
+ try{var _al=applyLight;applyLight=function(){var r=_al.apply(this,arguments);try{base=null;capture();assert();liftMats()}catch(e){}return r}}catch(e){o.err='hookal '+e}
+ try{var _bm=buildMap;buildMap=function(){try{base=null;o.ff0=null}catch(e){}var r=_bm.apply(this,arguments);try{capture();assert();liftMats()}catch(e){}return r}}catch(e){o.err='hookbm '+e}
+ try{setInterval(function(){try{assert()}catch(e){}},2500)}catch(e){}
+ try{if(/[?&]nvd=1(&|$)/.test(location.search)){var d=document.createElement('div');d.style.cssText='position:fixed;top:2px;left:2px;z-index:9999;background:#000c;color:#7f7;padding:2px 6px;font:10px monospace;pointer-events:none;white-space:pre';document.body.appendChild(d);setInterval(function(){try{d.textContent='NV '+(o.on?'on':'off')+' n'+o.n+' '+o.last+' m'+o.mats+'\nfog '+(S&&S.fog?'#'+S.fog.color.getHexString()+' '+Math.round(S.fog.far):'?')+'\nhemi '+(HEMI?HEMI.intensity.toFixed(2):'?')+' exp '+(R?R.toneMappingExposure.toFixed(2):'?')+(o.err?'\nERR '+o.err:'')}catch(e){}},1000)}}catch(e){}
+}catch(e){try{window.NV524={on:0,err:String(e&&e.message||e),state:function(){return {err:this.err}}}}catch(e2){}}})();/*/nv526*/
 /*/night1*/
 /*lgt1*/ /* B6.5 PART B : light shaft cards + warm shadow tint. cards come from the door openings the map already built (WAN.doors) , ONE merged geometry for every card on the map = ONE draw call total , additive , no lights , no shadow casters , no per-frame work . LOW gets none , MEDIUM 3 , HIGH/ULTRA 5 . golden-hour shadow tint only rides applyLight when the golden hour state is active . ?lgt1=0 = whole pass off */
 const LGT1=(function(){
