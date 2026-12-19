@@ -5431,7 +5431,7 @@ function centerpiece(kind){const B_=(w,h,d,x,z,m,c=true,y)=>box(w,h,d,x,z,m,c,y=
  else if(kind=='gazebo'){const wd=mat('gzw',{color:0x7a5a3a,map:wdtex}),sn=mat('snowm',{color:0xf4f8fc,roughness:.9});for(const x of [-2,2])for(const z of [-2,2])B_(.3,2.6,.3,x,z,wd);B_(4.8,.12,4.8,0,0,wd,false,2.65);vis(geo('gzr',()=>new THREE.ConeGeometry(3.6,1.4,8)),sn,0,3.4,0,Math.PI/8);
   for(const [x,z,w,d] of [[0,-2,3.4,.15],[-2,0,.15,3.4],[2,0,.15,1.2]])B_(w,.9,d,x,z,wd);B_(1.2,1,1.2,0,.3,crate);B_(1.2,1,1.2,3.6,3.2,crate);B_(2.4,.7,1,-3.8,-3,sn,true,.35)}
  else if(kind=='stack'){const cm=[0x5a2a1a,0x2a3a5a,0x4a4a3a];for(let k=0;k<3;k++){B_(4,.9,2,(k%2)*.3,0,mat('crush'+k,{color:cm[k],metalness:.5,roughness:.6}),k==0,.45+k*.9);}box(4,2.7,2,.15,0,crate,true,1.35).visible=false;B_(1.2,1,1.2,-3.2,2.6,crate);B_(1.2,1,1.2,3.4,-2.4,crate);B_(2.6,.9,.7,0,3.4,sandb)}}
-const OBJP={HELIX272:{b:[[0,29],[0,-29]],d:[[20,22],[0,-5],[-20,-22]],h:[[-20,2],[0,15],[20,-2],[0,-15]],s:[[-19,-11.5],[20,-20]]},OUTPOST270:{b:[[0,29],[0,-29]],d:[[22,18],[6.2,0],[-22,-18]],h:[[-20,3],[0,17],[20,-3],[0,-17]],s:[[-21,-18],[20,-20]]},CROSSING270:{b:[[0,40],[0,-40]],d:[[-12,24],[0,0],[12,-24]],h:[[-36,0],[0,20],[36,0],[0,-20]],s:[[-24,-24],[20,-34]]},SUBURB:/*gmap2*/(ON_gmap2?{b:[[-44,0],[44,0]],d:[[-34,0],[0,-31],[34,0]],h:[[-23,0],[0,23],[23,0],[0,-23]],s:[[37,-21],[37,21]]}:{b:[[-34,0],[34,0]],d:[[-26,0],[0,-24],[26,0]],h:[[-18,0],[0,18],[18,0],[0,-18]],s:[[26,-14],[26,22]]}),DESERT:{b:[[-34,0],[34,-4]],d:[[-32,0],[0,-24],[26,0]],h:[[-14,0],[0,14],[18,0],[0,-18]],s:[[26,-14],[26,16]]},SNOW:{b:[[-49,0],[49,0]],d:[[-36,0],[0,-32],[36,0]],h:[[0,-55],[0,54],[-18,0],[20,0]],s:[[0,-55],[0,54]]},SCRAPYARD:{b:[[-34,0],[34,0]],d:[[-26,0],[0,-30],[26,0]],h:[[-18,0],[0,18],[18,0],[0,-12]],s:[[26,-14],[26,16]]},HOME409:{b:[[-63,-28],[62,-28]],d:[[-30,0],[0,-2],[30,0]],h:[[-20,22],[20,22],[0,-30],[34,-22]],s:[[-24,24],[30,-24]]},STW411:{b:[[-50,58],[53,-61]],d:[[-40,8],[0,15],[36,8]],h:[[-22,-16],[20,-18],[-24,20],[6,-40]],s:[[-30,-10],[30,22]]},SVM413:{b:[[-56,5],[62,0]],d:[[-28,5],[0,-16],[34,4]],h:[[0,40],[33,-24],[-48,-6],[-3,-50]],s:[[-30,-6],[40,-4]]}};
+const OBJP={HELIX272:{b:[[0,29],[0,-29]],d:[[20,22],[0,-5],[-20,-22]],h:[[-20,2],[0,15],[20,-2],[0,-15]],s:[[-19,-11.5],[20,-20]]},OUTPOST270:{b:[[0,29],[0,-29]],d:[[22,18],[6.2,0],[-22,-18]],h:[[-20,3],[0,17],[20,-3],[0,-17]],s:[[-21,-18],[20,-20]]},CROSSING270:{b:[[0,40],[0,-40]],d:[[-12,24],[0,0],[12,-24]],h:[[-36,0],[0,20],[36,0],[0,-20]],s:[[-24,-24],[20,-34]]},SUBURB:/*gmap2*/(/*gm2*/typeof ON_gmap2==='undefined'||ON_gmap2?{b:[[-44,0],[44,0]],d:[[-34,0],[0,-31],[34,0]],h:[[-23,0],[0,23],[23,0],[0,-23]],s:[[37,-21],[37,21]]}:{b:[[-34,0],[34,0]],d:[[-26,0],[0,-24],[26,0]],h:[[-18,0],[0,18],[18,0],[0,-18]],s:[[26,-14],[26,22]]}),DESERT:{b:[[-34,0],[34,-4]],d:[[-32,0],[0,-24],[26,0]],h:[[-14,0],[0,14],[18,0],[0,-18]],s:[[26,-14],[26,16]]},SNOW:{b:[[-49,0],[49,0]],d:[[-36,0],[0,-32],[36,0]],h:[[0,-55],[0,54],[-18,0],[20,0]],s:[[0,-55],[0,54]]},SCRAPYARD:{b:[[-34,0],[34,0]],d:[[-26,0],[0,-30],[26,0]],h:[[-18,0],[0,18],[18,0],[0,-12]],s:[[26,-14],[26,16]]},HOME409:{b:[[-63,-28],[62,-28]],d:[[-30,0],[0,-2],[30,0]],h:[[-20,22],[20,22],[0,-30],[34,-22]],s:[[-24,24],[30,-24]]},STW411:{b:[[-50,58],[53,-61]],d:[[-40,8],[0,15],[36,8]],h:[[-22,-16],[20,-18],[-24,20],[6,-40]],s:[[-30,-10],[30,22]]},SVM413:{b:[[-56,5],[62,0]],d:[[-28,5],[0,-16],[34,4]],h:[[0,40],[33,-24],[-48,-6],[-3,-50]],s:[[-30,-6],[40,-4]]}};
 function rsvOK(x,z,r){const P=OBJP[CURMAP];if(!P)return true;for(const L of [P.b,P.d,P.h,P.s])for(const q of L)if(Math.hypot(x-q[0],z-q[1])<4.6+r)return false;return true}
 // IRONGATE ISLAND (v207) : compact RESURGENCE island , shared by client and server (same numbers on both sides)
 const IRT216=[[70,92,2,20,.7,7],[82,98,22,56,2.6,6],[-76,-56,-110,-90,2.6,6],[-114,-79,-69,-51,2.6,6],[-38,-22,-78,-62,6.2,7]],IRD216=[[66,50,.8],[28,50,3.6],[20,42,4.4],[58,30,7.6],[66,22,8.4],[24,15,11.2]].map(p=>[(p[0]+p[1])*.70711,(p[0]-p[1])*.70711,p[2]]);
@@ -7534,10 +7534,11 @@ const GOLD1=(function(){
 /*/wet1*/
 /*night1*/ /* night readability pass : zombies read as silhouettes against near-black ground on night maps.
  no new lights , no new draw calls , no per-frame cost , no shader recompile : every visible zombie material gets ONE
- shared clone (cached , so roughly 10 clones total for a whole wave) with a faint cool emissive lift .
+ shared clone (cached , so roughly 10 clones total for a whole wave) with a cool rim + soft form lift distributed by
+ surface normal (v522 shape reading : the old flat emissive washed the silhouette out , see the N2F/N2R/N2D block below) .
  preset aware (LOW conservative , HIGH/ULTRA full) and eased back while the warm sun pass is active .
- url : ?night1=0 = off   ?night1v=0..1 = strength multiplier
- api : NIGHT1.set(bool) , NIGHT1.str(0..1) , NIGHT1.sync(true) , NIGHT1.state() */
+ url : ?night1=0 = off   ?night1v=0..2.5 = strength multiplier
+ api : NIGHT1.set(bool) , NIGHT1.str(0..2.5) , NIGHT1.sync(true) , NIGHT1.state() */
 const NIGHT1=(function(){
  const o={on:true,v:1,st:0,preset:'',coat:0,skip:0,gen:0,rest:0,sig:'',err:''};
  const COOL=0x4d6480;
@@ -7545,7 +7546,7 @@ const NIGHT1=(function(){
  try{const q=String(location.search||'');
   if(/[?&]night1=0(&|$)/.test(q))o.on=false;
   const m=/[?&]night1v=([0-9.]+)/.exec(q);
-  if(m){const x=parseFloat(m[1]);if(isFinite(x))o.v=Math.max(0,Math.min(1,x))}
+  if(m){const x=parseFloat(m[1]);if(isFinite(x))o.v=Math.max(0,Math.min(2.5,x))}/*n22*/ /* was 0..1 , now 0..2.5 : the rim can be pushed harder than the old flat lift while testing */
  }catch(e){o.err='init '+e}
  const CACHE=new Map();
  function qp(){try{return (typeof qn!=='undefined'&&qn)?qn:''}catch(e){return ''}}
@@ -7554,16 +7555,54 @@ const NIGHT1=(function(){
  function cacheDrop(){
   /* never dispose here : an old clone can still be attached to a live zombie , so only drop the references */try{let i=0;for(const kv of CACHE){if(i++>=48)break;try{if(typeof zmc420==='object'&&zmc420&&zmc420[kv[0]])delete zmc420[kv[0]]}catch(e){}CACHE.delete(kv[0])}}catch(e){}
  }
+ /*n22*/ /* SHAPE READING (replaces the flat emissive blob) : the old pass set emissiveIntensity=st on a whole cool colour , which lifts every
+ pixel of the zombie by the same amount and flattens the silhouette : limbs , jaw and torso collapse into one round blob at distance .
+ now the material keeps only a tiny flat floor (N2F) and the readability budget goes into two normal dependent terms added in the
+ fragment shader right after the emissive include (material level only , no new lights , no extra draw calls , no per frame work) :
+   rim  : pow(1-NdotV,N2P)  -> edges only , so the OUTLINE lights up and the body stays dark inside = shape reads at distance
+   form : max(NdotL,0) with a fixed soft key direction -> one side of a limb / cheek / rib is lit , the other is not = form reads up close
+ colours come from the same COOL tint , so the night look is unchanged , just distributed by geometry instead of by area .
+ tiers are still preset driven through st (strength()) , the flats are just re-multiplied , the url strength multiplier scales it . */
+ /*n22*/ const N2F=.20,N2R=1.9,N2D=.40,N2P=2.6;
+ /*n22*/ const N22GL='uniform vec3 n22Col;\nuniform float n22Rim;\nuniform float n22Form;\nuniform float n22Pow;\n';
+ /*n22*/ const N22BLK='\n/*n22*/\n{\n float n22NV=clamp(dot(normalize(normal),normalize(vViewPosition)),0.0,1.0);\n float n22L=max(dot(normalize(normal),normalize(vec3(-0.45,0.62,0.64))),0.0);\n totalEmissiveRadiance+=n22Col*(n22Form*n22L+n22Rim*pow(1.0-n22NV,n22Pow));\n}\n';
+ /*n22*/ function n22set(c,st){
+  try{
+   const u=c&&c.userData&&c.userData.n22u;if(!u)return;
+   const s=Math.max(0,Math.min(2.5,+st||0));
+   u.n22Rim.value=N2R*s*n22rp();u.n22Form.value=N2D*s;/*n22*/
+  }catch(e){}
+ }
+ /*n22*/ function n22sh(c,st){
+  try{
+   const prev=(c.onBeforeCompile&&c.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile)?c.onBeforeCompile:null;
+   const s=Math.max(0,Math.min(2.5,+st||0));
+   const U={n22Col:{value:new THREE.Color(COOL)},n22Rim:{value:N2R*s*n22rp()},n22Form:{value:N2D*s},n22Pow:{value:N2P}};/*n22*/
+   c.userData=c.userData||{};c.userData.n22u=U;
+   c.onBeforeCompile=function(sh,rn){
+    try{if(prev)prev.call(this,sh,rn)}catch(e){}
+    try{
+     if(!sh||!sh.uniforms)return;
+     sh.uniforms.n22Col=U.n22Col;sh.uniforms.n22Rim=U.n22Rim;sh.uniforms.n22Form=U.n22Form;sh.uniforms.n22Pow=U.n22Pow;
+     const f=sh.fragmentShader;
+     if(typeof f!=='string'||f.indexOf('n22Rim')>=0)return;
+     const TN='#include <emissivemap_fragment>';
+     if(f.indexOf(TN)<0||f.indexOf('void main() {')<0)return;
+     sh.fragmentShader=f.replace('void main() {',N22GL+'void main() {').replace(TN,TN+N22BLK);
+    }catch(e){}
+   };
+  }catch(e){o.err='n22 '+e}
+ }
  function cloneFor(src,st){
   try{
    /*pf1*/ const k='n1|'+src.uuid+'|'+(src.vertexColors?1:0)+'|'+(src.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile?1:0);
    /*pf1*/ const hit=CACHE.get(k);
-   /*pf1*/ if(hit){if(hit.emissiveIntensity!==st)hit.emissiveIntensity=st;return hit}
+   /*pf1*/ if(hit){if(hit.emissiveIntensity!==st*N2F)hit.emissiveIntensity=st*N2F;/*n22*/ n22set(hit,st);return hit}
    if(CACHE.size>=96)cacheDrop();
    const c=src.clone();
    if(!c)return null;
    c.emissive=new THREE.Color(COOL);
-   c.emissiveIntensity=st;
+   c.emissiveIntensity=st*N2F;/*n22*/ /* was st : the flat glow is now only a small floor , the silhouette term lives in n22sh */
    c.needsUpdate=true;
    c.userData=c.userData||{};
    c.userData.n1o=src;
@@ -7572,6 +7611,8 @@ const NIGHT1=(function(){
     const pv=(src.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile)?src.onBeforeCompile:null;
     if(pv){c.onBeforeCompile=pv;const pk=(src.customProgramCacheKey!==THREE.Material.prototype.customProgramCacheKey)?src.customProgramCacheKey:null;c.customProgramCacheKey=pk||function(){return 'n1'+String(src.uuid)}}
    }catch(e){}
+   /*n22*/ n22sh(c,st);
+   /*n22*/ try{c.customProgramCacheKey=function(){return 'n22|'+String(c.uuid)};c.needsUpdate=true}catch(e){}
    CACHE.set(k,c);
    try{if(typeof zmc420==='object'&&zmc420)zmc420[k]=c}catch(e){}
    o.gen++;
@@ -7635,9 +7676,9 @@ const NIGHT1=(function(){
   return o.st;
  }
  o.set=function(b){o.on=!!b;return sync(true)};
- o.str=function(v){o.v=Math.max(0,Math.min(1,+v||0));if(o.v>0)o.on=true;return sync(true)};
+ o.str=function(v){o.v=Math.max(0,Math.min(2.5,+v||0));if(o.v>0)o.on=true;return sync(true)};/*n22*/ /* was 0..1 */
  o.sync=sync;
- o.state=function(){try{return {on:o.on,v:o.v,st:+o.st.toFixed(3),preset:o.preset,coat:o.coat,skip:o.skip,gen:o.gen,rest:o.rest,cached:CACHE.size,zs:(zlist()||[]).length,err:o.err}}catch(e){return {err:String(e)}}};
+ o.state=function(){try{return {on:o.on,v:o.v,st:+o.st.toFixed(3),preset:o.preset,coat:o.coat,skip:o.skip,gen:o.gen,rest:o.rest,cached:CACHE.size,zs:(zlist()||[]).length,shape:1,/*n22*/ flat:+(o.st*N2F).toFixed(3),rim:+(o.st*N2R).toFixed(3),dir:+(o.st*N2D).toFixed(3),pow:N2P,err:o.err}}catch(e){return {err:String(e)}}};
  try{
   if(typeof mkZombie==='function'){
    const _n1mk=mkZombie;
@@ -7650,6 +7691,32 @@ const NIGHT1=(function(){
    zrAttach=function(g){const r=_n1zr.apply(this,arguments);try{coat(g)}catch(e){}return r};
   }
  }catch(e){o.err='hook zr '+e}
+ /*n22*/ /* N2AG : the other half of the night report . the zombie lift fixed the shapes but night maps themselves were still
+ near featureless (flat dark blue , no ground or walls reading) . no new lights , no per frame work : applyLight() already writes an
+ ABSOLUTE night hemi intensity every time it runs , so multiplying it afterwards is idempotent and cannot compound . air / ground
+ tints are lerped , which converges instead of stacking . ULTRA is kept the mildest because that is the preset on the phone . ?n22a=0 = off */
+ const N2AG={on:!/[?&]n22a=0(&|$)/.test(location.search),f:{LOW:1.15,MEDIUM:1.22,HIGH:1.28,ULTRA:1.24},g:{LOW:.10,MEDIUM:.14,HIGH:.18,ULTRA:.15},n:0,err:''};
+ const N2GC=new THREE.Color(0x3d4252),N2FC=new THREE.Color(0x1b2433);
+ /*n22*/ const N2RP={LOW:.85,MEDIUM:.95,HIGH:1,ULTRA:.88};/*n22*/ /* rim gain per preset : ULTRA runs on the iPhone 12 mini , keep its outline lift the calmest */
+ /*n22*/ function n22rp(){try{const p=qp();return N2RP[p]||1}catch(e){return 1}}
+ /*n22*/ function n22amb(){
+  try{
+   if(!N2AG.on)return;
+   const p=qp();
+   const f=N2AG.f[p]||1.2,g=N2AG.g[p]||.14;
+   if(f>1&&HEMI&&HEMI.intensity>0)HEMI.intensity*=f;
+   if(g>0&&HEMI&&HEMI.groundColor)HEMI.groundColor.lerp(N2GC,g);
+   if(g>0&&S&&S.fog&&S.fog.color&&S.fog.color.isColor)S.fog.color.lerp(N2FC,g*.6);
+   N2AG.n++;
+  }catch(e){N2AG.err=String(e)}
+ }
+ o.amb=n22amb;o.ambState=function(){try{return {on:N2AG.on,n:N2AG.n,preset:qp(),hemi:+(HEMI&&HEMI.intensity||0).toFixed(3),fog:'#'+(S&&S.fog&&S.fog.color?S.fog.color.getHexString():''),err:N2AG.err}}catch(e){return {err:String(e)}}};
+ try{
+  if(typeof applyLight==='function'){
+   const _n22al=applyLight;
+   applyLight=function(M){const r=_n22al.apply(this,arguments);try{if(!M||!M.day)n22amb()}catch(e){}return r};
+  }
+ }catch(e){N2AG.err='hook '+e}
  try{window.NIGHT1=o}catch(e){}
  try{setTimeout(function(){sync(false)},0)}catch(e){}
  try{setInterval(function(){sync(false)},1200)}catch(e){}
