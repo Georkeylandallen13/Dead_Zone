@@ -5770,6 +5770,9 @@ const MAPS={
   for(const z of [-14.5,-18,-21.5])vis(geo('mnBm',()=>new THREE.BoxGeometry(20,.3,.35)),dk,0,5.2,z);
   const cg=geo('mnCnd',()=>new THREE.BoxGeometry(.1,.22,.1)),rg=geo('mnRng',()=>new THREE.TorusGeometry(1,.06,6,18)),ch=geo('mnChn',()=>new THREE.BoxGeometry(.05,1.1,.05));
   for(const z of [-15.5,-19.5]){const r_=vis(rg,ir,0,4.2,z);r_.rotation.x=Math.PI/2;vis(ch,ir,0,4.8,z);for(let k=0;k<6;k++){const an=k*Math.PI/3;vis(cg,fl,Math.cos(an),4.35,z+Math.sin(an))}}
+/* v555 great hall dressing: the hall had tables and a chandelier and nothing else on the walls or the boards. banners, candles down the tables, hanging chains, crates in the corners. ~22 small boxes, reuses the geometries and materials already in this build, none of it casts shadow */
+ try{for(const x of [-8,-4.4,4.4,8])box(1.5,2.7,.07,x,-12.42,cl,false,2.35);for(const x of [-3.5,3.5])for(const z of [-15.6,-17.5,-19.4]){vis(cg,fl,x,.98,z);vis(geo('mnPlt',()=>new THREE.CylinderGeometry(.16,.14,.03,8)),st,x+.34,.94,z)}for(const [x,z] of [[-6.2,-13.2],[6.2,-13.2],[-6.2,-22.2],[6.2,-22.2]]){vis(ch,ir,x,4.6,z);box(.9,.7,.9,x,.35,z,wd,false);box(.7,.55,.6,x,.98,z,wd,false)}for(const z of [-14.5,-18,-21.5])vis(ch,ir,-8.6,4.6,z)}catch(e){}
+
   // chapel (east): pews, altar, stained glass
   wz(-9,-2,12);wz(2,9,12);wx(12,24,-9);wx(12,24,9);
   for(let x=14;x<=20;x+=2)for(const z of [-3.2,3.2]){box(.6,.5,4,x,z,wd);box(.12,.6,4,x-.28,z,wd,false,.8)}

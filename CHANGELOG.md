@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v555 | great hall dressing | the hall had tables and a chandelier and bare walls. banners down both sides, candles and plates along the boards, hanging chains, crates in the corners. about 22 small boxes, reusing the geometries and materials already in that build, none cast shadow | delete the v555 block |
 | v554 | ministry + warehouse clutter | the castle shipped 4 prop types and the warehouse leaned on shelves alone. ministry now gets crates, tool chests, shelves, jerry cans, medboxes, a gen and bins; warehouse and farm got more types and more spots. same cap, same instancing path, skipped on LOW | revert the three DRESS_M lines |
 | v553 | gun tails | indoor shots get a short hard slapback, outdoor shots a longer quieter report that carries. one extra voice per unsuppressed shot, skipped on LOW. reload layering left alone, it already runs staged mag-out/mag-in sounds | delete tail553 and its one call |
 | v552 | wet footsteps | streets and dead street are wet but every footstep sample is dry concrete or grass. adds a short band-passed noise splash under each step on those two maps, skipped with ninja and silent steps | delete wet552 and its one call |
