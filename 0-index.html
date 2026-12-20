@@ -7078,7 +7078,7 @@ function rpGLB(t){return RP.G[t]||(RP.G[t]=rpLoader().then(L=>new Promise((ok,no
 const PR278={on:!/[?&]noprop278/.test(location.search),tok:0,
  Z:{wrecked_sedan:[3.01,1.74,4.67,1,1,0],wrecked_pickup:[2.24,1.83,5.65,1,1,0],wrecked_bus:[3.25,3.23,12.12,1,1,0],traffic_cone:[.38,.75,.38,1,0,1],police_barricade:[2.44,1.12,1.58,1,1,1],dumpster:[1.43,1.27,1.07,1.2,1,0],concrete_block_barricade:[1.74,.91,1.1,1,1,1],corrugated_sheet_barricade_fence:[4.14,2.35,1.25,1,1,0],rubble_heap_medium:[5.97,1.81,6.3,.7,1,0],burn_barrel:[1.08,1.15,1.1,.9,0,1],tyre_stack:[.7,.79,.7,1.1,0,0],pine_supply_crate_broken:[.64,.6,.64,1.5,0,1],steel_security_door:[1.12,2.26,.29,1,0,0]},
  T:{city:{wrecked_sedan:4,wrecked_bus:1,traffic_cone:5,police_barricade:3,dumpster:2},
-  dead:{wrecked_sedan:3,wrecked_pickup:2,traffic_cone:5,police_barricade:3,concrete_block_barricade:3},
+  dead:{wrecked_sedan:3,wrecked_pickup:2,wrecked_bus:1,traffic_cone:6,police_barricade:3,concrete_block_barricade:4,rubble_heap_medium:3,burn_barrel:3,tyre_stack:2,dumpster:2,pine_supply_crate_broken:2},/* v550 dead street clutter: the map shipped 5 prop types, now it pulls from the whole catalogue so the street reads as a place people left in a hurry instead of a strip of cones. data only, same cap, same instancing path */
   castle:{wrecked_sedan:2,traffic_cone:4,police_barricade:3,dumpster:2,steel_security_door:1},
   sub:{wrecked_pickup:3,wrecked_sedan:3,traffic_cone:4,dumpster:2,police_barricade:3},
   rural:{corrugated_sheet_barricade_fence:3,rubble_heap_medium:2,burn_barrel:4,tyre_stack:4,pine_supply_crate_broken:4},

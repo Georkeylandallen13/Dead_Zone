@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v550 | dead street clutter | the map shipped 5 prop types, now it pulls from 11: wrecked bus, rubble heaps, burn barrels, tyre stacks, dumpsters, broken crates on top of the cars and cones. data only, same cap, same instancing path | revert the dead:{} theme line |
 | v549 | interior graffiti | one shared spray-tag texture, two tags per house on the inner walls, world placed through the house transform, no collision, skipped on LOW | delete the v549 blocks (2) |
 | v548 | tutorial no longer skips itself | steps could pass instantly when their condition was already true before the step began (aim held, ammo reloading), and the hands-off timeout was 20s, which is how it walked from step 2 to 6 alone. conditions now need 0.4s inside the step, escape hatch is 45s, and tutTick can only run once per frame | none needed |
 | v547 | boss material cache | the boss crown and marker built a new MeshStandardMaterial plus two new geometries every time a boss spawned, so a GPU upload and possibly a shader compile landed mid-fight. built once and reused now | none needed |
