@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v548 | tutorial no longer skips itself | steps could pass instantly when their condition was already true before the step began (aim held, ammo reloading), and the hands-off timeout was 20s, which is how it walked from step 2 to 6 alone. conditions now need 0.4s inside the step, escape hatch is 45s, and tutTick can only run once per frame | none needed |
 | v547 | boss material cache | the boss crown and marker built a new MeshStandardMaterial plus two new geometries every time a boss spawned, so a GPU upload and possibly a shader compile landed mid-fight. built once and reused now | none needed |
 | v546 | freeze probe + texture memory | every canvas texture on HIGH was 512px, a 2.25x GPU memory jump over 384 for the same look on a 12 mini. HIGH now 384, ULTRA keeps 512. plus an opt-in freeze probe at ?nvd=1 showing live textures, geometries, heap MB, average frame and worst frame of the last 10s | none needed, probe is inert without the flag |
 | v545 | remote player vertical sync | y was hard set from the newest packet while x and z were smoothed, so anyone on stairs or a ramp bobbed at packet rate. y now eases like the rest, snapping only on a real height change over 1.2 m (respawn, teleport). measured: worst single-frame vertical jump drops 0.70 m to 0.21 m | none needed |
