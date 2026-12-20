@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v552 | wet footsteps | streets and dead street are wet but every footstep sample is dry concrete or grass. adds a short band-passed noise splash under each step on those two maps, skipped with ninja and silent steps | delete wet552 and its one call |
 | v551 | minimap ammo crates | crates shared the wall-buy blue square so they looked like a buyable gun. crates draw orange now, one colour test in the cache builder | revert the q.cr colour test |
 | v550 | dead street clutter | the map shipped 5 prop types, now it pulls from 11: wrecked bus, rubble heaps, burn barrels, tyre stacks, dumpsters, broken crates on top of the cars and cones. data only, same cap, same instancing path | revert the dead:{} theme line |
 | v549 | interior graffiti | one shared spray-tag texture, two tags per house on the inner walls, world placed through the house transform, no collision, skipped on LOW | delete the v549 blocks (2) |
