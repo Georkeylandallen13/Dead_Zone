@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v554 | ministry + warehouse clutter | the castle shipped 4 prop types and the warehouse leaned on shelves alone. ministry now gets crates, tool chests, shelves, jerry cans, medboxes, a gen and bins; warehouse and farm got more types and more spots. same cap, same instancing path, skipped on LOW | revert the three DRESS_M lines |
 | v553 | gun tails | indoor shots get a short hard slapback, outdoor shots a longer quieter report that carries. one extra voice per unsuppressed shot, skipped on LOW. reload layering left alone, it already runs staged mag-out/mag-in sounds | delete tail553 and its one call |
 | v552 | wet footsteps | streets and dead street are wet but every footstep sample is dry concrete or grass. adds a short band-passed noise splash under each step on those two maps, skipped with ninja and silent steps | delete wet552 and its one call |
 | v551 | minimap ammo crates | crates shared the wall-buy blue square so they looked like a buyable gun. crates draw orange now, one colour test in the cache builder | revert the q.cr colour test |
