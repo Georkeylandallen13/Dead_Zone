@@ -12020,6 +12020,24 @@ function hpTick(dt){const n=performance.now();if(!BM.hpz){let P=(OBJP[CURMAP]&&O
  const h=n0&&n1?2:n0?0:n1?1:-1;BM.hph=h;const col=h===2?0xffd23a:h<0?0xffffff:h===0?0x3fa8ff:0xff4040;BM.hpg.ring.material.color.setHex(col);BM.hpg.cy.material.color.setHex(col);BM.hpg.cy.material.opacity=.13+Math.sin(n/300)*.05;
  if(h===0||h===1){BM.hpAcc+=dt;while(BM.hpAcc>=1){BM.hpAcc-=1;BM.ts[h]++;if(h===0&&meIn){BM.hpMine=(BM.hpMine||0)+1;if(BM.hpMine%5===0)addXP(10)}if(BM.ts[h]>=BM.goal){botEnd(h===0?BM.me:(BOTS.find(b=>b.tm===1)||null));return}}try{botHud()}catch(e){}}else BM.hpAcc=0;
  BM.hpS=(BM.hpS||0)+dt;if(BM.hpS>1){BM.hpS=0;for(const b of BOTS){if(!b.al||!b.mesh||b.see)continue;if(Math.random()<.75){b.wp=[z[0]+(Math.random()-.5)*6,z[1]+(Math.random()-.5)*6];b.wpY=0;b.wpT=4}}}}
+/* v579 bots open doors: a bot whose route runs into a closed door inside 2.6m now opens it (and syncs it in MP) instead of walking into it. zombie door pushing is untouched */
+function botDoor579(m,gx,gz){
+ try{
+  if(typeof WAN==='undefined'||!WAN.doors||!WAN.doors.length)return;
+  const L=Math.hypot(gx,gz);if(L<1e-3)return;
+  const ux=gx/L,uz=gz/L,px=m.position.x,pz=m.position.z,py_=m.position.y;
+  for(const d of WAN.doors){
+   if(!d||!d.an||d.brk||d.man!==-1)continue;
+   const dx=d.hx-px,dz=d.hz-pz,dist=Math.hypot(dx,dz);
+   if(dist>2.6)continue;
+   if(dist>1e-3&&(dx*ux+dz*uz)/dist<.2)continue;
+   if(Math.abs((d.y||0)-py_)>2.2)continue;
+   dSet404(d,1,1);
+   try{dTx404(d)}catch(e){}
+   return;
+  }
+ }catch(e){}
+}
 function botTick(dt){if(!BM||BM.over)return;try{bStkTick(dt)}catch(e){}try{if(BM.kc)kfTagTick(dt)}catch(e){console.warn('kc',e)}try{if(BM.hp){hpTick(dt);if(!BM||BM.over)return}}catch(e){console.warn('hp',e)}try{if(BM.sd){sdbTick(dt);if(!BM||BM.over)return}}catch(e){console.warn('sd',e)}const n=performance.now(),D=BM.dif;if(n>BM.endAt){let best=[BM.me,...BOTS].sort((a,b)=>b.k-a.k)[0];if(BM.sub=='tdm')best=BM.ts[0]>=BM.ts[1]?(BM.ts[0]===BM.ts[1]?null:BM.me):BOTS.find(b=>b.tm===1);botEnd(best,true);return}
  const me=BM.me;if(!me.al){me.respT-=dt;if(BM.deathPos&&!KC){const kp=BM.killer&&BM.killer.mesh?BM.killer.mesh.position:BM.deathPos;cam.position.lerp(new THREE.Vector3(BM.deathPos.x,3.2,BM.deathPos.z+.01),Math.min(1,dt*3));cam.lookAt(kp.x,1.2,kp.z)}if(me.respT<=0)bRespawnMe()}
  else if(!cdLock()&&hp<100&&n-me.lastHit>(hasPk('quickfix')?2000:4000)){hp=Math.min(100,hp+(hasPk('quickfix')?24:14)*dt);$('hp').style.width=hp+'%';$('blood').style.opacity=Math.max(0,(100-hp)/160)}
@@ -12042,6 +12060,7 @@ function botTick(dt){if(!BM||BM.over)return;try{bStkTick(dt)}catch(e){}try{if(BM
   else if(b.tgt&&b.lastPos){gx=b.lastPos.x-m.position.x;gz=b.lastPos.z-m.position.z;if(Math.hypot(gx,gz)<1.5&&Math.abs((b.lastPos.y||0)-(b.tgt&&b.tgt.me?1.6:0)-m.position.y)<1.5){b.tgt=null}}
   else{b.wpT-=dt;if(HR227.t&&n-HR227.t<4000&&HR227.s!==b.id&&b.hr227!==HR227.t&&Math.hypot(HR227.x-m.position.x,HR227.z-m.position.z)<HR227.r&&!(HR227.s===-1&&sk392(b,n))){b.hr227=HR227.t;b.wp=[HR227.x+(Math.random()-.5)*3,HR227.z+(Math.random()-.5)*3];b.wpY=HR227.y>.5?HR227.y:0;b.wpT=6}if(!b.wp||b.wpT<=0||Math.hypot(b.wp[0]-m.position.x,b.wp[1]-m.position.z)<2){const ens=bEnemies(b);if(ens.length&&Math.random()<.85){let e=null,ed=1e9;const s392=sk392(b,n),w392=pw392();for(const x of ens){if(x.me&&s392)continue;const q=ePos(x);const d=Math.hypot(q.x-m.position.x,q.z-m.position.z)*(.6+Math.random()*.8)*(x.me?w392:1);if(d<ed){ed=d;e=x}}if(!e){if(!SPAWNS.length)spawnPts();b.wp=SPAWNS[Math.random()*SPAWNS.length|0];b.wpY=0}else{const p=ePos(e);const eY=e.me?py:p.y,inH=houseAt(p.x,p.z);b.wp=inH?[p.x,p.z]:[p.x+(Math.random()-.5)*10,p.z+(Math.random()-.5)*10];b.wpY=inH?eY:0}}else if(CURMAP==='RELAY242'&&Math.random()<.75){/*gmap7*/const lx=[g7q(-28),0,g7q(28)][Math.random()*3|0];b.wp=[lx+(Math.random()-.5)*7,(Math.random()-.5)*2*g7q(27)];b.wpY=0}else if(CURMAP==='HELIX272'&&Math.random()<.75){const lx=[-20,0,20][Math.random()*3|0];b.wp=[lx+(Math.random()-.5)*6,(Math.random()-.5)*50];b.wpY=0}else if(CURMAP==='OUTPOST270'&&Math.random()<.75){/*gmap6*/const lx=[g6q(-20),0,g6q(20)][Math.random()*3|0];b.wp=[lx+(Math.random()-.5)*6,(Math.random()-.5)*2*g6q(25)];b.wpY=0}else if(CURMAP==='TRILANE'&&Math.random()<.75){/*gmap5*/const lx=[-30*G5K,0,30*G5K][Math.random()*3|0];b.wp=[lx+(Math.random()-.5)*8,(Math.random()-.5)*56*G5K];b.wpY=0}else{if(!SPAWNS.length)spawnPts();b.wp=SPAWNS[Math.random()*SPAWNS.length|0];b.wpY=0}b.wpT=3.5+Math.random()*3.5;/*gop3*/if(GOP3)b.wp=gop3W(b.wp)}gx=b.wp[0]-m.position.x;gz=b.wp[1]-m.position.z}
   {const sT=b.see&&b.tgt?ePos(b.tgt):null;const sY=sT?(b.tgt.me?py:sT.y):0;if(!b.see||(sT&&Math.abs(sY-m.position.y)>1.5)){const gp=sT?sT:b.tgt&&b.lastPos?b.lastPos:(b.wp?{x:b.wp[0],z:b.wp[1],y:b.wpY||0}:null);if(gp){const ty=sT?sY:gp.y!==undefined?(b.tgt&&b.tgt.me&&gp===b.lastPos?Math.max(0,gp.y-1.6):Math.max(0,gp.y-0)):0;const w_=navWP(b,m.position,m.position.y,gp,ty);if(w_){gx=w_[0]-m.position.x;gz=w_[1]-m.position.z}}}}
+  if((gx||gz)&&b.al)try{botDoor579(m,gx,gz)}catch(e){}
   if(b.cov){if(n>b.cov.t||(b.hp>80&&!(b.rel>0)))b.cov=null;else{gx=b.cov.x-m.position.x;gz=b.cov.z-m.position.z;if(Math.hypot(gx,gz)<.8){gx=gz=0}}}
   /*gop3*/if(GOP3&&(gx||gz)){const r3=gop3R(m.position.x,m.position.z,gx,gz);if(r3){gx=r3[0];gz=r3[1]}}
   {let rx=0,rz=0;for(const o of BOTS){if(o===b||!o.al||!o.mesh)continue;const q=o.mesh.position,dx=m.position.x-q.x,dz=m.position.z-q.z,d=Math.hypot(dx,dz);if(d<1.8){if(d<1e-3){const a=Math.random()*6.283;rx+=Math.cos(a);rz+=Math.sin(a)}else{const k=(1.8-d)/1.8;rx+=dx/d*k;rz+=dz/d*k}}}if(rx||rz){const W_=Math.max(1,Math.hypot(gx,gz))*1.6;gx+=rx*W_;gz+=rz*W_}if(b.ss202&&b.ss202.t>0){b.ss202.t-=dt;const W_=Math.max(1,Math.hypot(gx,gz));gx+=b.ss202.x*W_;gz+=b.ss202.z*W_}}
