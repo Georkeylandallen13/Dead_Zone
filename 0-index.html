@@ -8949,10 +8949,26 @@ function surf215(h,qn){try{grw3Imp(h,qn)}catch(e){}const p=h.point,m=h.object&&h
  splat(p,0x888877,2);splat(p,0xffd27a,lo?1:2)}
 function hsT215(head){const n=performance.now();if(n-RC215.ht<45)return;RC215.ht=n;try{if(head){beep(2300,.07,'square',.045);thud(3200,.05,.26,'highpass')}else beep(1500,.025,'triangle',.022)}catch(e){}}
 function fsx215(w,att){if(!AC||!w)return;att=att===undefined?1:att;if(att<.15)return;const n=performance.now();if(n-RC215.ft<50)return;RC215.ft=n;const v=att*(w.sup?.45:1);try{switch(w.c){case 'SN':thud(170,.2,.34*v,'lowpass');break;case 'SG':thud(230,.15,.3*v,'lowpass');break;case 'LMG':thud(280,.1,.22*v,'lowpass');break;case 'MR':thud(480,.08,.18*v,'lowpass');break;case 'PST':thud(1300,.04,.12*v,'highpass');break;case 'SMG':thud(1700,.03,.1*v,'highpass');break;default:thud(720,.05,.14*v,'lowpass')}}catch(e){}}
-function impSnd(h){try{if(SET.rsnd===false||!h||!h.point)return;const d=h.point.distanceTo(cam.position);if(d>45)return;const m=h.object&&h.object.material;const met=m&&!Array.isArray(m)&&m.metalness>.5;const k=met?(Math.random()<.3?'ric':'imp_m'):(m&&m.map&&/wood|wd|plank/i.test((m.name||'')+(m.map.name||''))?'imp_w':'imp_c');sPlay(k,.32*Math.max(.15,1-d/45),.9+Math.random()*.25)}catch(e){}}
+function impSnd(h){try{if(SET.rsnd===false||!h||!h.point)return;const d=h.point.distanceTo(cam.position);if(d>60)return;const m=h.object&&h.object.material;const met=m&&!Array.isArray(m)&&m.metalness>.5;const wd=m&&!Array.isArray(m)&&m.map&&/wood|wd|plank/i.test((m.name||'')+(m.map.name||''));const k=met?(Math.random()<.3?'ric':'imp_m'):(wd?'imp_w':'imp_c');const v=.34*Math.max(.12,1-d/60),lp=d>9?(d>26?1500:3200):0,px=h.point.x,pz=h.point.z;try{if(typeof at226==='function'&&d>2.5)at226(px,pz,()=>{sPlay(k,v,.9+Math.random()*.25,lp||undefined)});else sPlay(k,v,.9+Math.random()*.25,lp||undefined)}catch(e){sPlay(k,v,.9+Math.random()*.25)}if(met&&d<26&&Math.random()<.22)try{at226(px,pz,()=>{sPlay('ric',v*.55,1.25+Math.random()*.3,0)})}catch(e){}}catch(e){}}
 /* v552 wet steps: streets and dead street are wet, but the footstep samples are all dry concrete and grass. adds a short filtered-noise splash under the step on wet maps only. two noise bursts through a band pass, no files, no new nodes held open */
 function wet552(){try{if(!AC)return;if(!/STREETS|DEADSTREET/.test(CURMAP))return;const t0=AC.currentTime;for(const q of [[2100,.055,.5],[780,.075,.32]]){const s=AC.createBufferSource();s.buffer=nbuf(q[1],7);const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=q[0];f.Q.value=.9;const g=AC.createGain();g.gain.value=q[2];s.connect(f);f.connect(g);g.connect(dst226(OUT()));s.start(t0+Math.random()*.012)}const b2=AC.createBufferSource();b2.buffer=nbuf(.05,9);const g2=AC.createGain();g2.gain.value=.18;const f2=AC.createBiquadFilter();f2.type='highpass';f2.frequency.value=5200;b2.connect(f2);f2.connect(g2);g2.connect(dst226(OUT()));b2.start(t0)}catch(e){}}
-function stepSmp(){const k=(CURMAP!=='SNOW'&&CURMAP!=='DESERT'&&(py>.2||(()=>{try{return groundAt(cam.position.x,cam.position.z,py,.2)>.05}catch(e){return false}})()))?'st_wd1':stK226();return st382(k,((typeof SR!=='undefined'&&srOn())?.03:(bc268Is('hush268')||hasPk('ninja'))?.08:.24)*(SET.ftv226==null?1:Math.min(1,SET.ftv226)),.9+Math.random()*.2)}
+/* v578 surface footsteps: the step sample follows what you are actually standing on (house floor, a crate or car roof, snow, sand, street) instead of wood-vs-map-guess, and impact sounds get panned and dulled by distance so a hit on metal to your left comes from your left */
+function srf578(){
+ try{
+  if(CURMAP==='SNOW')return 'st_sn1';
+  if(CURMAP==='DESERT')return 'st_sd1';
+  try{if(typeof houseAt==='function'&&houseAt(cam.position.x,cam.position.z))return Math.random()<.25?'st_cn1':'st_wd1'}catch(e){}
+  let on=0,hi=0;
+  try{for(const b of cover){const u=b.userData;if(!u||u.h==null)continue;if(Math.abs(cam.position.x-b.position.x)<u.hx&&Math.abs(cam.position.z-b.position.z)<u.hz&&Math.abs(py-u.h)<.3){on=1;if(u.h-(u.b||0)>1.1)hi=1;break}}}catch(e){}
+  if(on&&hi)return Math.random()<.5?'st_gv1':'st_cn2';
+  if(on)return Math.random()<.5?'st_wd1':'st_gv1';
+  const d=groundAt(cam.position.x,cam.position.z,py,.3);
+  if(py-d>.25)return stK226();
+ }catch(e){}
+ return stK226();
+}
+
+function stepSmp(){const k=srf578();return st382(k,((typeof SR!=='undefined'&&srOn())?.03:(bc268Is('hush268')||hasPk('ninja'))?.08:.24)*(SET.ftv226==null?1:Math.min(1,SET.ftv226)),.9+Math.random()*.2)}
 const AMBK={STREETS:'a_rain',FOREST:'a_forest',FARM:'a_forest',SNOW:'a_snow',WAREHOUSE:'a_ware',SCRAPYARD:'a_ware',SHIPMENT:'a_ware',DESERT:'a_desert',SUBURB:'a_sub',EMBER:'a_forest',IRON207:'a_forest',MINISTRY:'a_forest',STARFALL221:'a_forest',OUTPOST270:'a_ware',CROSSING270:'a_sub',HELIX272:'a_ware',BLACKSITE272:'a_ware',DEADSTREET273:'a_sub'};
 const LOOPS={amb:null,mus:null};
 function loopSet(slot,k,vol,bus){const L=LOOPS[slot];if(L&&L.k===k){L.g.gain.setTargetAtTime(vol,AC.currentTime,.4);return}if(L){const o=L;o.g.gain.setTargetAtTime(0,AC.currentTime,.5);setTimeout(()=>{try{o.s.stop()}catch(e){}},2500);LOOPS[slot]=null}if(!k)return;const b=SB[k];if(!b){sLoad(k).catch(()=>{});return}const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g);g.connect(bus);s.start();g.gain.setTargetAtTime(vol,AC.currentTime,.6);LOOPS[slot]={k,s,g}}
