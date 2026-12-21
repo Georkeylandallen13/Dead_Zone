@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v559 | weather ambience | the wind bed sat at one flat level and the distance was silent. wind now breathes on a slow swell and far thunder or a distant blast cracks behind the gunfire on outdoor maps, muffled and low. audio only, no frame cost. off with ?amb559=0 | add ?amb559=0 to the url |
 | v558 | pvp death + defeat card | dying in pvp played the zombie takedown: a crowd of zombies walked up and leaned over the body and the card read YOU DIED NIGHT x. pvp now gets its own cut, down on the ground with no zombies spawned, card reads ELIMINATED. the spectator panel said YOU GOT BIT in pvp, now says ELIMINATED. losing card said MATCH OVER, now DEFEAT | revert the v558 block and the DEFEAT title |
 | v557 | cover layout | the open maps had lane-to-lane sightlines with nothing to break them. chest high 1.05m cover boxes along the main lanes on six maps, with collision, kept out of the spawn ring. ?cv557=0 turns them off | add ?cv557=0 to the url |
 | v556 | phone ULTRA | ULTRA on a phone was still ULTRA: 2x pixel ratio, full fog and post, which is why picking it sat at 26 fps. on a phone ULTRA now runs the HIGH quality set with a longer view distance. ?ph556=0 restores old behaviour | add ?ph556=0 to the url |
