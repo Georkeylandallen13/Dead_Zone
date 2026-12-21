@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v565 | medal icon | the medal popup printed the name and XP but never the medal's own icon, so a DOUBLE KILL popped as bare text. the icon is rendered now, and the repeat counter line keeps it too | revert the v565 commit |
 | v564 | killfeed + pvp medals | the medal window only ran for bots and zombies, so a double or triple kill against real players passed in silence. pvp kills now go through the same window and pop DOUBLE KILL, TRIPLE KILL, RAMPAGE, HEADSHOT and LONGSHOT. killfeed rows also got their own dark pill so they read over a bright sky instead of bare text | revert the v564 commit |
 | v563 | damage numbers fix | v562 pinned each number to one screen spot, so as soon as recoil swung the camera the number drifted off the body. numbers now hold a world point and re-project every frame with the canvas rect, so they stay glued to what you hit and drift up from it. twelve pooled divs, one project each, off with ?dn562=0 | add ?dn562=0 to the url |
 | v562 | damage numbers | a hit only flashed the crosshair, so you never knew if a shot did 20 or 200. numbers now pop off what you hit and float up, gold and larger on a headshot. twelve pooled divs, one CSS animation each, pellets in the same frame add into one number, nothing created mid fight. off with ?dn562=0 | add ?dn562=0 to the url |
