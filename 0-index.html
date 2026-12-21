@@ -9103,7 +9103,7 @@ const skinBase=P580?P580.skin[rn()*P580.skin.length|0]:ZSKIN[rn()*ZSKIN.length|0
  const a=Math.random()*Math.PI*2,r=ARENA*.88;g.position.set(Math.cos(a)*r,0,Math.sin(a)*r);{const q_=zmSpn();if(q_)g.position.set(q_[0],0,q_[1])}if(!zmIn210(g.position.x,g.position.z)){const q2=zmSafe210();if(q2)g.position.set(q2[0],0,q2[1])}if(O.x!==undefined)g.position.set(O.x,0,O.z);
  const base={walker:{hp:4,sp:1.4,dmg:12,pts:20},runner:{hp:3,sp:3.6,dmg:10,pts:35},brute:{hp:14,sp:1.1,dmg:25,pts:60},boss:{hp:60+wave*6,sp:1.3,dmg:35,pts:600},crawler:{hp:3,sp:2.3,dmg:9,pts:30},bloated:{hp:11,sp:.95,dmg:16,pts:50},armored:{hp:9,sp:1.3,dmg:15,pts:70}}[type]||{hp:4,sp:1.4,dmg:12,pts:20};
  const zd_=ZD(),zh_=Math.max(1,Math.round((base.hp+Math.floor(wave/3))*zd_.hp));g.userData={z:1,type,hp:zh_,max:zh_,sp:base.sp*(1+wave*.03)*zd_.sp,dmg:Math.round(base.dmg*zd_.dmg*(wave>10?Math.min(1.5,1+(wave-10)*.03):1)),pts:Math.round(base.pts*zd_.xp),legs,arms,tor,hd,jaw,head,crawl,bloat,armor,
-  legL:legs[0].th,legR:legs[1].th,armL:arms[0].sh,armR:arms[1].sh,ph:rn()*6,wp:rn()*6,atk:0,sc,dying:0,v,hunch:type=='runner'?.42:RR(.1,.28),tilt:RR(-.12,.12),swing:0,nid:O.id!==undefined?O.id:(NET.id||0)*100000+(++ZN)};
+  legL:legs[0].th,legR:legs[1].th,armL:arms[0].sh,armR:arms[1].sh,g580:(type==='runner')?{thA:1.5,knA:1.25,armA:1.35,lean:.34,dip:.05,sway:1.5}:(type==='brute')?{thA:.72,knA:.8,armA:.5,lean:.16,dip:.13,sway:.75}:(type==='armored')?{thA:.8,knA:.55,armA:.32,lean:.1,dip:.08,sway:.5}:(type==='bloated')?{thA:.85,knA:.95,armA:.7,lean:.1,dip:.06,sway:1.9}:(type==='crawler')?{thA:1,knA:1,armA:1,lean:.2,dip:.04,sway:1}:(type==='boss')?{thA:.85,knA:.9,armA:.7,lean:.18,dip:.1,sway:1.1}:{thA:1,knA:1,armA:1,lean:.2,dip:.05,sway:1},ph:rn()*6,wp:rn()*6,atk:0,sc,dying:0,v,hunch:type=='runner'?.42:RR(.1,.28),tilt:RR(-.12,.12),swing:0,nid:O.id!==undefined?O.id:(NET.id||0)*100000+(++ZN)};
  if(O.hp!==undefined){g.userData.hp=O.hp;g.userData.max=O.max||O.hp}if(O.limp!==undefined)g.userData.limp=O.limp;if(O.ry!==undefined)g.rotation.y=O.ry;
  /* v543 BOSS PRESENCE : the boss reads as a boss on every map, not just starfall . gold crown + a floating marker so you can find it across the map . geometry only , no lights , no per-frame work */
  if(type==='boss'){try{const u_=g.userData;u_.boss221=u_.boss221||1;const B5=BOSS5();const cr_=new THREE.Mesh(B5.cg,B5.m);cr_.position.set(0,.42,0);hd.add(cr_);const mk_=new THREE.Mesh(B5.mg,B5.m);mk_.position.set(0,2.55,0);mk_.userData.nomerge=1;g.add(mk_);u_.bossMk=mk_}catch(e){}}
@@ -9235,8 +9235,10 @@ function zv360(u){let h=(((u.v|0)||(u.nid|0)||7)^0x9e3779b9)|0;const r=()=>{h^=h
 // v360: state crossfade (idle/walk/run/attack) + seeded variety + pose smoothing ; numbers only on u , no per-frame allocs
 function zr360a(z,u,dt,t,mf,rw){const L=u.legs,A=u.arms,T=u.tor;if(!L||!A||!T)return;const sw=u.swing>0;
  if(!u.crawl){const w=u.wp;
-  if(rw>.01){for(let k=0;k<2;k++){const ph=k?Math.PI:0;L[k].th.rotation.x-=Math.sin(w+ph)*.3*rw;L[k].kn.rotation.x+=Math.max(0,Math.sin(w+ph+1.4))*.45*rw;if(!sw){A[k].sh.rotation.x+=(.75+Math.sin(w+(k?0:Math.PI))*.38)*rw;A[k].el.rotation.x-=.55*rw}}T.rotation.x+=.2*rw;T.position.y-=Math.abs(Math.sin(w))*.03*rw}
-  T.rotation.z+=Math.sin(w)*.06*(u.sw360-1)*(1-rw*.5)+u.ls360;if(u.hd)u.hd.rotation.z*=u.sw360;
+  const G580=u.g580||{thA:1,knA:1,armA:1,lean:.2,dip:.05,sway:1};
+  if(rw>.01){for(let k=0;k<2;k++){const ph=k?Math.PI:0;L[k].th.rotation.x-=Math.sin(w+ph)*.3*G580.thA*rw;L[k].kn.rotation.x+=Math.max(0,Math.sin(w+ph+1.4))*.45*G580.knA*rw;if(!sw){A[k].sh.rotation.x+=(.75+Math.sin(w+(k?0:Math.PI))*.38)*G580.armA*rw;A[k].el.rotation.x-=Math.max(.12,.55*G580.armA)*rw}}T.rotation.x+=G580.lean*rw;T.position.y-=Math.abs(Math.sin(w))*G580.dip*rw;
+   if(G580.dip>.09)T.position.y-=.02*Math.max(0,-Math.cos(w*2))*rw}
+  T.rotation.z+=Math.sin(w)*.06*G580.sway*(u.sw360-1)*(1-rw*.5)+u.ls360;if(u.hd)u.hd.rotation.z*=u.sw360;
   if(!sw){const v_=1-rw;A[0].sh.rotation.x+=u.a0360*v_;A[1].sh.rotation.x+=u.a1360*v_;A[0].el.rotation.x+=u.e0360*v_;A[1].el.rotation.x+=u.e1360*v_}}
  const ks=Math.min(1,dt*(sw?22:12)),kt=Math.min(1,dt*8);
  if(u.sa360==null){u.sa360=A[0].sh.rotation.x;u.sb360=A[1].sh.rotation.x;u.ea360=A[0].el.rotation.x;u.eb360=A[1].el.rotation.x;u.tp360=T.rotation.x;u.ty360=T.position.y}
