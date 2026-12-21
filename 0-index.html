@@ -11954,6 +11954,28 @@ function ePos(e){return e.me?cam.position:e.mesh.position}
 function bName(e,html){if(e.me)return html?'<b style="color:#ffd23a">'+prEmb()+esc(myName())+'</b>':myName();const c=BM.sub=='tdm'?(e.tm===0?'#5ab4ff':'#ff5050'):'#fff';return html?'<b style="color:'+c+'">'+(FILL?'<span style="opacity:.7;font-size:.85em">[BOT]</span> ':'🤖 ')+esc(e.name)+'</b>':(FILL?'[BOT] ':'BOT ')+e.name}
 const SPU202=new Map();
 function bFarSpawn(tm){if(!SPAWNS.length)spawnPts();let best=SPAWNS[0],bd=-1;const nw_=performance.now();for(const sp of SPAWNS){let md=1e9;const ens=[BM.me,...BOTS].filter(e=>e.al&&(BM.sub!=='tdm'||e.tm!==tm));for(const e of ens){const p=ePos(e);md=Math.min(md,Math.hypot(p.x-sp[0],p.z-sp[1]))}if(md===1e9)md=Math.random()*50;md+=Math.random()*6;const u_=SPU202.get(sp);if(u_&&nw_-u_<4000)md-=25;if(md>bd){bd=md;best=sp}}SPU202.set(best,nw_);try{for(let k=0;k<8;k++){const a=Math.random()*6.283,r=1+Math.random()*2.4,x=best[0]+Math.cos(a)*r,z=best[1]+Math.sin(a)*r;if(Math.max(Math.abs(x),Math.abs(z))<ARENA-1.5&&!blocked(new THREE.Vector3(x,1,z),.6,0))return [x,z]}}catch(e){}return best}
+/* v590 base-game locomotion: shared gait helper for bots and remote players. longer stride on sprint, foot-plant dip, hip roll and torso counter-bob, head stays level. skips when crouched, sliding or vaulting so the existing poses own those frames */
+function loco590(U,ph,mv,sp,dt){
+ if(!U||!U.legL||!U.legR)return;
+ const held=U.ps221||U.vs232||U.zl231;
+ const s=Math.sin(ph);
+ const amp=.62+.3*sp;
+ U.legL.rotation.x=s*amp;
+ U.legR.rotation.x=-s*amp;
+ if(held){
+  if(U.body)U.body.rotation.z=Math.sin(ph)*.03*mv;
+  if(U.head)U.head.rotation.z=-Math.sin(ph)*.02*mv;
+  return;
+ }
+ U.legL.position.y=.86-Math.max(0,-s)*.05*mv;
+ U.legR.position.y=.86-Math.max(0,s)*.05*mv;
+ if(U.body){
+  U.body.position.y=.86+Math.abs(s)*.024*mv;
+  U.body.rotation.z=Math.sin(ph)*.045*mv;
+  if(sp>.5)U.body.rotation.x=(U.body.rotation.x||0)*.85-.1*mv;
+ }
+ if(U.head)U.head.rotation.z=-Math.sin(ph)*.028*mv;
+}
 function mkBot(i,tm){const nm=BNAMES[i%BNAMES.length];const look={sk:Math.random()*10|0,sh:Math.random()*16|0,pa:Math.random()*10|0,tp:Math.random()*5|0,hd:Math.random()*6|0,mk:Math.random()<.3?Math.random()*5|0:0,gl:Math.random()*5|0,bp:Math.random()*4|0,bd:Math.random()*3|0,md:Math.random()<.3?1:0,gr:Math.random()*4|0,bt:Math.random()*4|0};if(Math.random()<.55)look.hd=1;
  const m=mkChar(rndOp209(0,look));const U=m.userData;U.bot=1;U.head.traverse(o=>{if(o.isMesh)o.userData.tag='head'});if(qn=='LOW'||BS.n>7)m.traverse(o=>{o.castShadow=false});m.traverse(o=>{if(o.isMesh&&!o.userData.tag)o.userData.tag='body'});
  if(BM.sub=='tdm'){const tc=tm?0xff3030:0x3399ff;for(const a of [U.armL,U.armR])cpart(a,.13,.07,.13,tc,0,-.12,0,{emissive:tc,emissiveIntensity:.35});cpart(U.body,.2,.12,.02,tc,0,.55,.14,{emissive:tc,emissiveIntensity:.35})}
@@ -12089,7 +12111,7 @@ function botTick(dt){if(!BM||BM.over)return;try{bStkTick(dt)}catch(e){}try{if(BM
    const moved=Math.hypot(m.position.x-ox,m.position.z-oz);/*gnav*/if(ON_gnav)gnavP(b,m,moved,spd*dt,dt);b.moving=moved>.002;b.stk202=(b.stk202||0)+dt;if(b.stk202>1.5){const q=b.stp202;if(q&&Math.hypot(m.position.x-q[0],m.position.z-q[1])<.3){const a=Math.random()*6.283;b.ss202={x:Math.cos(a),z:Math.sin(a),t:.7};if(!b.see){b.wp=[m.position.x+Math.cos(a)*7,m.position.z+Math.sin(a)*7];b.wpT=2.5;b.cov=null}}b.stk202=0;b.stp202=[m.position.x,m.position.z]}if(face===null)face=Math.atan2(gx,gz);b.ph+=moved*3.2}else b.moving=false;
   if(U.flinch>0)U.flinch-=dt;
   if(face!==null){let dr=face-m.rotation.y;dr=Math.atan2(Math.sin(dr),Math.cos(dr));const st_=Math.sign(dr)*Math.min(Math.abs(dr)*Math.min(1,dt*7),dt*5.5);m.rotation.y+=st_;b.aErr=Math.abs(dr-st_)}else b.aErr=0
-  const sw=Math.sin(b.ph)*(b.moving?1:0);U.legL.rotation.x=sw*.7;U.legR.rotation.x=-sw*.7;U.armL.rotation.x=-1.45;U.armR.rotation.x=-1.5;{const n2_=performance.now();if(n2_>(b.pt221||0)){b.pt221=n2_+2500+Math.random()*3500;const r_=Math.random();b.pn221=b.see&&r_<.1?1:0;b.cr221=!b.pn221&&b.see&&r_<.35?1:0;b.ts221=!b.see&&r_>.65?1:0}pose221(U,b.dead?0:b.pn221?2:b.cr221?1:0,sw);if(b.zl231)zlPose231(U);else zlR231(U);{const y_=m.position.y;if(b.py232!=null&&y_-b.py232>.2&&!b.zl231&&vq233(m.position.x,m.position.z,y_,m.position.x-(b.px233??m.position.x),m.position.z-(b.pz233??m.position.z)))b.vt232=.45;b.py232=y_;b.px233=m.position.x;b.pz233=m.position.z;if(b.vt232>0)b.vt232-=dt;vsPose232(U,!b.dead&&!b.zl231&&b.vt232>0?1:0)}}
+  const sw=Math.sin(b.ph)*(b.moving?1:0);loco590(U,b.ph,(b.moving?1:0),((b.spr||b.run)?1:0),dt);U.armL.rotation.x=-1.45;U.armR.rotation.x=-1.5;{const n2_=performance.now();if(n2_>(b.pt221||0)){b.pt221=n2_+2500+Math.random()*3500;const r_=Math.random();b.pn221=b.see&&r_<.1?1:0;b.cr221=!b.pn221&&b.see&&r_<.35?1:0;b.ts221=!b.see&&r_>.65?1:0}pose221(U,b.dead?0:b.pn221?2:b.cr221?1:0,sw);if(b.zl231)zlPose231(U);else zlR231(U);{const y_=m.position.y;if(b.py232!=null&&y_-b.py232>.2&&!b.zl231&&vq233(m.position.x,m.position.z,y_,m.position.x-(b.px233??m.position.x),m.position.z-(b.pz233??m.position.z)))b.vt232=.45;b.py232=y_;b.px233=m.position.x;b.pz233=m.position.z;if(b.vt232>0)b.vt232-=dt;vsPose232(U,!b.dead&&!b.zl231&&b.vt232>0?1:0)}}
   // shooting
   if(b.rel>0){b.rel-=dt;if(b.rel<=0)b.mag=b.w.mag;continue}
   if(b.tgt&&b.see&&!b.zl231){b.react-=dt;b.aim227=Math.min(1,(b.aim227||0)+dt*(.32+(1-D.react)*.85));try{nade227(b,n,D)}catch(e){}b.cool-=dt;if(b.react<=0&&b.cool<=0&&(b.aErr||0)<.4&&!(b.flashU>n)){if(b.mag<=0){b.rel=(b.w.rl||2)*1.1;continue}b.mag--;bFire(b,b.tgt);b.burst++;b.cool=b.w.rate*D.rate*(b.w.auto?1:1.25);if(b.w.auto&&b.burst>=3+(Math.random()*5|0)){b.burst=0;b.cool+=.25+Math.random()*.45}}}
@@ -14163,7 +14185,7 @@ function netTick(dt){try{if(running&&DZB.on)brTickC(dt)}catch(e){console.warn('b
   const s_=p.st,M=p.mesh,U=M.userData;M.visible=true;if(!U.glS){U.glS=new THREE.Sprite(new THREE.SpriteMaterial({map:mfTex,color:0xdff0ff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));U.glS.position.set(0,1.62,0);M.add(U.glS)}U.glS.visible=!!(s_.gl&&PVP()&&isEnemy(p));if(U.glS.visible)U.glS.scale.setScalar(.7+Math.sin(n/70)*.35);p.tp.set(s_.x,Math.max(terH(s_.x,s_.z),s_.y||-99),s_.z);const k=Math.min(1,dt*12);const ox=M.position.x,oz=M.position.z;if(!(ON_g469&&ON_gp1n&&ni469(p,M,s_,n,dt))){M.position.x+=(s_.x-M.position.x)*k;M.position.z+=(s_.z-M.position.z)*k}
   /* v545 remote player Y smoothing : y was hard set from the newest packet while x and z were smoothed , so anyone on stairs or a ramp bobbed vertically at packet rate . now y eases too , snaps only on a real jump */
   {const ty545=Math.max(terH(M.position.x,M.position.z),s_.y!=null?s_.y:-99);M.position.y=Math.abs(ty545-M.position.y)>1.2?ty545:M.position.y+(ty545-M.position.y)*Math.min(1,dt*14)}let dr=s_.yw-(p.yw||0);dr=Math.atan2(Math.sin(dr),Math.cos(dr));p.yw=(p.yw||0)+dr*k;M.rotation.y=p.yw+Math.PI;
-  const spd=Math.hypot(M.position.x-ox,M.position.z-oz)/Math.max(dt,1e-3);p.ph=(p.ph||0)+dt*Math.min(10,spd*1.6);if(PVP()&&running&&s_.al&&isEnemy(p)){const dd=M.position.distanceTo(cam.position);if(spd>2.5&&!s_.sl&&dd<24&&!pPk(p,'ninja')){p.stp=(p.stp||0)-dt;if(p.stp<=0){p.stp=.36;if(!SFXG)thud(300,.05,.22*(1-dd/24));window.__fsteps=(window.__fsteps||0)+1}}if(U.tag)U.tag.visible=!(pPk(p,'coldblooded')&&dd>7)}else if(U.tag)U.tag.visible=true;const sw=Math.sin(p.ph)*Math.min(1,spd/2);U.legL.rotation.x=sw*.7;U.legR.rotation.x=-sw*.7;
+  const spd=Math.hypot(M.position.x-ox,M.position.z-oz)/Math.max(dt,1e-3);p.ph=(p.ph||0)+dt*Math.min(10,spd*1.6);if(PVP()&&running&&s_.al&&isEnemy(p)){const dd=M.position.distanceTo(cam.position);if(spd>2.5&&!s_.sl&&dd<24&&!pPk(p,'ninja')){p.stp=(p.stp||0)-dt;if(p.stp<=0){p.stp=.36;if(!SFXG)thud(300,.05,.22*(1-dd/24));window.__fsteps=(window.__fsteps||0)+1}}if(U.tag)U.tag.visible=!(pPk(p,'coldblooded')&&dd>7)}else if(U.tag)U.tag.visible=true;const sw=Math.sin(p.ph)*Math.min(1,spd/2);loco590(U,p.ph,Math.min(1,spd/2),(spd>4.6?1:0),dt);
   U.head.rotation.x=-s_.pt*.6;U.armL.rotation.x=-1.45-s_.pt;U.armR.rotation.x=-1.5-s_.pt;U.gunM.rotation.x=-s_.pt;U.gunM.position.y=.5+s_.pt*.25+(s_.a?.14:0);U.gunM.position.x=s_.a?.06:.12;if(s_.a){U.armL.rotation.x-=.2;U.armR.rotation.x-=.2}
   U.body.position.y=s_.sl?.5:.86;U.body.rotation.x=s_.sl?-.5:0;pose221(U,s_.sw||s_.sl?0:s_.pn221?2:s_.cr221?1:0,sw);if(s_.sw){U.body.rotation.x=-.9;U.legL.rotation.x*=.4;U.legR.rotation.x*=.4}if(rvc233(p,s_,dt)){M.visible=false;try{rh248(p)}catch(e){}}if(s_.zl231)zlPose231(U);else zlR231(U);vsPose232(U,s_.sw||s_.zl231?0:s_.sl?2:s_.vs232===1?1:0);
   if(DZB.on){const air=(s_.y||0)>2.5&&(p.air||!p.bot);if(!U.chute){U.chute=new THREE.Mesh(new THREE.SphereGeometry(3,10,5,0,Math.PI*2,0,Math.PI/2.6),BRM.chm||(BRM.chm=new THREE.MeshStandardMaterial({color:0x2a8aff,side:THREE.DoubleSide,roughness:.8})));U.chute.position.y=6;M.add(U.chute)}U.chute.visible=air&&!s_.zl231&&(s_.y||0)<60;if(p.dn&&s_.al){M.rotation.x=-1.3;M.position.y=Math.max(0,s_.y)+.3}else if(s_.al)M.rotation.x=0;if(U.tag&&isEnemy(p))U.tag.visible=M.position.distanceTo(cam.position)<22}
