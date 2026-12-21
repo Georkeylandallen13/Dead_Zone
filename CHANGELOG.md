@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v568 | medal style | the medal pop was a flat gold pill with the name next to an emoji. it is a cold war style medallion now: brushed metal disc with the icon struck into it, ribbon bar under it carrying the name, xp line under that, a light sweep across the metal as it lands, and a springy drop in. markup change plus css only, nothing per frame | revert the v568 commit |
 | v567 | bot retargeting | every bot you hit instantly dropped what it was doing and locked onto you with a 0.25s reaction, through walls, at any range, so each exchange pulled the whole lobby onto you. a bot now only locks on if it can see you and the focus cap allows it, otherwise it walks to where the shot came from. reaction floor is 0.5s | revert the v567 commit |
 | v566 | bot aiming | bots opened fire already locked on, so the first burst after spotting you hit as hard as the tenth. first half second on a fresh target is a settle burst now, aim ramps in slower, miss tracers spread wider, and the player is a less attractive target so they stop piling on. cap on how many bots may focus the player is 1 easy / 2 normal / 2 hard / 3 veteran instead of unlimited | revert the v566 commit |
 | v565 | medal icon | the medal popup printed the name and XP but never the medal's own icon, so a DOUBLE KILL popped as bare text. the icon is rendered now, and the repeat counter line keeps it too | revert the v565 commit |
