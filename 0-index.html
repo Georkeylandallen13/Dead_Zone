@@ -9030,9 +9030,10 @@ function lp597Add(kind,x,y,z){
  m.position.set(x,y+hh,z);
  m.rotation.y=Math.random()*6.283;
  m.castShadow=qn!=='LOW';
- m.userData.lp597=1;m.userData.lph=hh;
+ m.userData.lp597=1;m.userData.lph=hh;m.userData.hx=kind==='c'?.24:.3;m.userData.hz=kind==='c'?.24:.3;m.userData.b=0;m.userData.h=hh*2;
  S.add(m);
  LP597.L.push({m,v:new THREE.Vector3(),a:new THREE.Vector3(),h:hh,rest:1});
+ try{if(typeof cover!=='undefined'&&cover&&!cover.includes(m))cover.push(m)}catch(e){}
 }
 function lp597Build(n){
  lp597Off();
@@ -9040,7 +9041,7 @@ function lp597Build(n){
  if(typeof cover==='undefined'||!cover.length)return;
  if(!lp597Init())return;
  LP597.cap=lp597Cap();
- const seen=[];let made=0,sm=1;
+ const seen=[];let made=0;
  for(let i=0;i<cover.length&&made<LP597.cap;i++){
   if(Math.random()>.16)continue;
   const c=cover[i],u=c.userData;
@@ -9059,6 +9060,23 @@ function lp597Build(n){
   lp597Add(kind,x,bot,z);
   made++;
  }
+ const A599=(typeof ARENA==='function')?ARENA():((typeof ARENA==='number')?ARENA:60);
+ let guard=0;
+ while(made<LP597.cap&&guard<120){
+  guard++;
+  const ang=Math.random()*6.283,rad=4+Math.random()*Math.max(4,A*.55);
+  const x=Math.cos(ang)*rad,z=Math.sin(ang)*rad;
+  let clash=false;
+  for(const s of seen){if(Math.abs(s[0]-x)<1.4&&Math.abs(s[1]-z)<1.4){clash=true;break}}
+  if(clash)continue;
+  seen.push([x,z]);
+  let y=0;
+  try{y=(typeof terH==='function')?terH(x,z):0}catch(e){y=0}
+  const r=Math.random();
+  lp597Add(r<.42?'c':r<.72?'b':'k',x,y,z);
+  made++;
+ }
+ try{window.LP597N=made}catch(e){}
 }
 function lp597Blast(p,R){
  if(!ON_lp597||!LP597.L.length)return;
@@ -9867,7 +9885,7 @@ function phyMat(c){return PHY.M[c]||(PHY.M[c]=new THREE.MeshStandardMaterial({co
 function phyCap(){return BC391()}
 function phyAdd(p,v,gi,c,life,sc){phyInit();const m=new THREE.Mesh(PHY.G[gi],phyMat(c));m.position.copy(p);if(sc)m.scale.setScalar(sc);m.rotation.set(Math.random()*6,Math.random()*6,0);m.castShadow=qn!=='LOW'&&gi!==3;S.add(m);PHY.L.push({m,v,w:new THREE.Vector3((Math.random()-.5)*14,(Math.random()-.5)*14,(Math.random()-.5)*14),t:0,life,rest:0,r:gi===3?.025:.07*(sc||1)});while(PHY.L.length>phyCap()){const o=PHY.L.shift();S.remove(o.m)}}
 function phyCols(){const n=typeof CURMAP!=='undefined'?CURMAP:'';return n==='SNOW'?[0xe6ecf2,0x9aa3ad,0x6b6f74]:n==='FOREST'?[0x4a3a26,0x5d5a4e,0x2f2a20]:[0x6e6a62,0x8a7f6c,0x4a4540,0x5a3e2c]}
-function phyBoom(p,R){try{if(PHY.off)return;try{lp597Blast(p,R)}catch(e){}R=R||5;try{if(PHY.lt&&qn!=='LOW'){PHY.lt.position.set(p.x,p.y+1.4,p.z);PHY.lt.distance=Math.max(10,R*3.5);PHY.lt.userData.I=Math.min(40,10+R*3);PHY.lt.userData.t=0;PHY.lt.intensity=PHY.lt.userData.I}}catch(e){}for(const o of PHY.L){const dx=o.m.position.x-p.x,dz=o.m.position.z-p.z,dy=o.m.position.y-p.y;const d=Math.hypot(dx,dy,dz);if(d<R*1.4){const k=(1-d/(R*1.4))*9;o.v.x+=dx/(d||1)*k;o.v.z+=dz/(d||1)*k;o.v.y+=3+k*.6;o.rest=0;o.t=Math.min(o.t,1)}}
+function phyBoom(p,R){try{lp597Blast(p,R)}catch(e){}try{if(PHY.off)return;R=R||5;try{if(PHY.lt&&qn!=='LOW'){PHY.lt.position.set(p.x,p.y+1.4,p.z);PHY.lt.distance=Math.max(10,R*3.5);PHY.lt.userData.I=Math.min(40,10+R*3);PHY.lt.userData.t=0;PHY.lt.intensity=PHY.lt.userData.I}}catch(e){}for(const o of PHY.L){const dx=o.m.position.x-p.x,dz=o.m.position.z-p.z,dy=o.m.position.y-p.y;const d=Math.hypot(dx,dy,dz);if(d<R*1.4){const k=(1-d/(R*1.4))*9;o.v.x+=dx/(d||1)*k;o.v.z+=dz/(d||1)*k;o.v.y+=3+k*.6;o.rest=0;o.t=Math.min(o.t,1)}}
  const C=phyCols(),n=qn==='LOW'?5:qn==='MEDIUM'?10:16;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=3+Math.random()*R*1.3;const v=new THREE.Vector3(Math.cos(a)*sp,4+Math.random()*7,Math.sin(a)*sp);const q=p.clone();q.y+=.3;phyAdd(q,v,i%3,C[i%C.length],14+Math.random()*8,.7+Math.random()*.9)}}catch(e){}}
 function phyChip(pt,nn){try{if(PHY.off||qn==='LOW')return;const C=phyCols();for(let i=0;i<2;i++){const v=new THREE.Vector3((Math.random()-.5)*2.5,1.5+Math.random()*2.5,(Math.random()-.5)*2.5);if(nn)v.addScaledVector(nn,2.5);phyAdd(pt.clone(),v,3,C[(Math.random()*C.length)|0],1.4+Math.random(),1)}}catch(e){}}
 function phyTick(dt){try{const L_=PHY.lt;if(L_&&L_.intensity>0){L_.userData.t+=Math.min(.05,dt);const u=L_.userData.t/.45;L_.intensity=u>=1?0:L_.userData.I*(1-u)*(1-u)*(.85+Math.random()*.3)}}catch(e){}if(!PHY.L.length)return;if(!running){PHY.idle=(PHY.idle||0)+dt;if(PHY.idle>2){for(const o of PHY.L)S.remove(o.m);PHY.L.length=0}return}PHY.idle=0;dt=Math.min(.05,dt);for(let i=PHY.L.length-1;i>=0;i--){const o=PHY.L[i],m=o.m;o.t+=dt;if(o.t>o.life){const f=1-(o.t-o.life)/1.2;if(f<=0){S.remove(m);PHY.L.splice(i,1);continue}m.scale.multiplyScalar(f>.05?1-dt*1.6:0);continue}if(o.rest)continue;
@@ -12915,8 +12933,8 @@ function dPf404(){D404.pf=0;if(!D404.on||!dMP394())return;for(const k in D404.pd
 function wanReset(){D404.n=0;D404.by.length=0;D404.pf=1;WAN.cloth=[];WAN.doors=[];WAN.carDoors=[];WAN.fans=[];WAN.fires=[];WAN.lights=[];WAN.nudge.clear();WAN.cr=null;for(const cl of Array.from(WAN.fl))if(!cl.parent||!cl.parent.parent)WAN.fl.delete(cl)}
 function wanDoor(par,hx,y,hz,w,h,m,baseAng,openSign,ry0,kind){const piv=new THREE.Group();piv.position.set(hx,y,hz);piv.rotation.y=ry0+(baseAng||0);piv.userData.nomerge=1;
  /* v394 : doors render as ONE combined vertex-colour mesh per map (dBuild394) , rewritten on the CPU only when a door moves . the pivot keeps an invisible collider box for shots/aim */
- const K=kind==='m'?'m':'w';const sl=new THREE.Mesh(geo('d394c'+w.toFixed(2)+'x'+h.toFixed(2),()=>new THREE.BoxGeometry(w,h,.1)),dInv397());sl.position.set(w/2,h/2,0);sl.visible=false;sl.userData.nomerge=1;sl.userData.door394=1;piv.add(sl);
- par.add(piv);const hpM=K==='m'?260:100;const d={g:piv,hx,hz,y,ry0,base:baseAng||0,ang:baseAng||0,tgt:baseAng||0,openSign:openSign||1,hold:0,kick:0,sndT:0,kind:K,w,h,hp:hpM,hpM,vel:0,man:0,brk:0,bt:0,hole:0,body:sl,an:1,dd:0,np:0,nz:0,zp:0,ax:hx,az:hz,bx:hx,bz:hz,src:dv394(K,w,h),c0:K==='m'?0x5b6168:(m&&m.color?m.color.getHex():0x5a3a22),off:-1,wa:9,wf:1};sl.userData.d394=d;dSeg394(d);d.i404=D404.n++;D404.by[d.i404]=d;WAN.doors.push(d);D394.rb=1;return d}
+ const K=kind==='m'?'m':'w';const vw598=w*1.05,vh598=h*1.04;const sl=new THREE.Mesh(geo('d394c'+vw598.toFixed(2)+'x'+vh598.toFixed(2),()=>new THREE.BoxGeometry(vw598,vh598,.1)),dInv397());sl.position.set(vw598/2,vh598/2-.01,0);sl.visible=false;sl.userData.nomerge=1;sl.userData.door394=1;piv.add(sl);
+ par.add(piv);const hpM=K==='m'?260:100;const d={g:piv,hx,hz,y,ry0,base:baseAng||0,ang:baseAng||0,tgt:baseAng||0,openSign:openSign||1,hold:0,kick:0,sndT:0,kind:K,w,h,hp:hpM,hpM,vel:0,man:0,brk:0,bt:0,hole:0,body:sl,an:1,dd:0,np:0,nz:0,zp:0,ax:hx,az:hz,bx:hx,bz:hz,src:dv394(K,w*1.05,h*1.04),c0:K==='m'?0x5b6168:(m&&m.color?m.color.getHex():0x5a3a22),off:-1,wa:9,wf:1};sl.userData.d394=d;dSeg394(d);d.i404=D404.n++;D404.by[d.i404]=d;WAN.doors.push(d);D394.rb=1;return d}
 /* v394 : door helpers (pooled, no per-frame allocation) */
 var D394={tg:null,T:0,U:0,bs:'',v:new THREE.Vector3(),srt:[],rb:0,mesh:null,m:new THREE.Matrix4(),im:new THREE.Matrix4(),p:new THREE.Vector3(),ur:{start:0,count:0},lo:1e9,hi:-1,col:new THREE.Color()};
 /* v407 INTERACT : closed doors block the player (SP+MP) , one INTERACT button (#door394) . ?ia407=0 = v406 */

@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v598 | door leaf + prop spawn | door leaf is 5% wider and 4% taller than the opening so no gaps round the edges. loose props now always spawn (cover spots first, then arena ring) and register as obstacles so they block movement and bullets. blast push moved ahead of the debris physics early-out so it fires on every preset | ?lp597=0 off, revert the v598 commit |
 | v597 | loose props | a capped set of cones, barrels and crates (4/8/12/14 by preset) stay individual meshes instead of being baked into the merged map, so a blast or a bullet shoves them. gravity, ground bounce, drag, tumble, settle. ?lp597=0 off | revert the v597 commit |
 | v596 | wet impacts ripple | bullets and debris hitting the ground on a wet map now push the same water ring as a footstep, so shooting a puddle splashes. same pooled rings, no extra cost | ?rip595=0 off, revert the v596 commit |
 | v595 | puddle ripples | walking on a wet map now pushes a ring of water out from each footstep. small fixed pool (4/6/8 by preset, none on LOW), one shared ring texture, matrix work only while a ring is alive. ?rip595=0 off | revert the v595 commit |
