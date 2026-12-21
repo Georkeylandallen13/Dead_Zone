@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v566 | bot aiming | bots opened fire already locked on, so the first burst after spotting you hit as hard as the tenth. first half second on a fresh target is a settle burst now, aim ramps in slower, miss tracers spread wider, and the player is a less attractive target so they stop piling on. cap on how many bots may focus the player is 1 easy / 2 normal / 2 hard / 3 veteran instead of unlimited | revert the v566 commit |
 | v565 | medal icon | the medal popup printed the name and XP but never the medal's own icon, so a DOUBLE KILL popped as bare text. the icon is rendered now, and the repeat counter line keeps it too | revert the v565 commit |
 | v564 | killfeed + pvp medals | the medal window only ran for bots and zombies, so a double or triple kill against real players passed in silence. pvp kills now go through the same window and pop DOUBLE KILL, TRIPLE KILL, RAMPAGE, HEADSHOT and LONGSHOT. killfeed rows also got their own dark pill so they read over a bright sky instead of bare text | revert the v564 commit |
 | v563 | damage numbers fix | v562 pinned each number to one screen spot, so as soon as recoil swung the camera the number drifted off the body. numbers now hold a world point and re-project every frame with the canvas rect, so they stay glued to what you hit and drift up from it. twelve pooled divs, one project each, off with ?dn562=0 | add ?dn562=0 to the url |
