@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v577 | contact AO under props | one merged quad with a shared radial texture under every cover prop, so crates, barrels, walls and vehicles sit in a shadow instead of floating. it runs on LOW and MEDIUM too, where the older baked ground AO is skipped. one draw call per map, one 64px texture, cleared on rebuild. ?ao577=0 kills it | revert the v577 commit |
 | v576 | end card: real 3d weapon preview | the card now shows the actual armory gun with your camo and attachments, rendered live on a slow turntable at the top of the left column, instead of only the flat silhouette in the unlock cards. own small renderer freed the moment the card closes, so the armory preview is never touched and no context is left behind | revert the v576 commit |
 | v575 | zombies: horde flanking | every zombie now commits to a left or right lane and approaches wide from that side, then converges inside 5m for the strike. a wave now wraps and pinches instead of forming a single-file queue. data only, no new nav calls, no per-frame allocations | revert the v575 commit |
 | v574 | end card fit on the mini | the card was a fixed 860px wide on an 812px landscape screen, so both edges clipped, TOP PERFORMER lost its start and WAREHOUSE its end and the attachment pills got cut. card now never exceeds the screen and titles wrap instead of clipping | revert the v574 commit |
