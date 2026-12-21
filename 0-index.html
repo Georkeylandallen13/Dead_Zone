@@ -9067,14 +9067,19 @@ const skinBase=P580?P580.skin[rn()*P580.skin.length|0]:ZSKIN[rn()*ZSKIN.length|0
  const clothC=P580?P580.cloth[rn()*P580.cloth.length|0]:ZCLOTH[rn()*ZCLOTH.length|0];const cloth=qc(clothC,RR(.7,1)),clothD=qc(cloth,.6),pants=P580?P580.pant:ZPANT[rn()*ZPANT.length|0];
  const B=(w,h,d,c,par,x,y,z,tag)=>part(new THREE.BoxGeometry(+q468(w).toFixed(2),+q468(h).toFixed(2),+q468(d).toFixed(2)),c,par,x,y,z,tag||'body');
  const crawl=type=='crawler',bloat=type=='bloated',armor=type=='armored';
+ /* v583 crawler: splayed stance so it reads low and wide even before the crawl pose kicks in */
+ if(crawl){g.rotation.z=0}
+
  // legs
  const legs=[];for(const sd of [-1,1]){const th=new THREE.Group();th.position.set(sd*.12,.92,0);g.add(th);B(.19,.46,.2,pants,th,0,-.23,0);if(!LOWQ&&rn()<.4)B(.2,.12,.21,skinD,th,0,-.36+rn()*.1,0);
   const kn=new THREE.Group();kn.position.y=-.46;th.add(kn);B(.17,.44,.18,rn()<.3?skin:pants,kn,0,-.22,0);B(.19,.08,.28,0x1a1612,kn,0,-.44,.05);if(!LOWQ&&rn()<.3)B(.08,.1,.02,blood,kn,RR(-.04,.04),-.2,.095);legs.push({th,kn})}
  // torso
  const tor=new THREE.Group();tor.position.y=.92;g.add(tor);
  B(.44,.25,.26,cloth,tor,0,.12,0);B(.52,.45,.3,cloth,tor,0,.45,0);
- if(bloat){B(.72,.55,.62,qc(skin,.9),tor,0,.3,.08);if(!LOWQ)for(let k=0;k<5;k++)B(.1,.1,.06,qc(0x8a9a40,RR(.8,1.1)),tor,RR(-.3,.3),RR(.1,.5),.4)}
- if(armor){B(.58,.5,.36,0x3a3d40,tor,0,.42,0);B(.6,.08,.38,0x2a2c2e,tor,0,.2,0);for(const sd of [-1,1])B(.18,.1,.3,0x3a3d40,tor,sd*.3,.66,0)}
+ /* v583 bloated build: swollen belly pushed forward and down, lopsided shoulders, sagging skin folds, shorter legs so the mass sits low */
+ if(bloat){tor.scale.x=1.16;B(.78,.6,.66,qc(skin,.92),tor,0,.26,.1);B(.6,.3,.5,qc(skin,.8),tor,0,.02,.14);B(.34,.22,.3,qc(skin,.86),tor,.14,.5,.02);if(!LOWQ){for(let k=0;k<5;k++)B(.1,.1,.06,qc(0x8a9a40,RR(.8,1.1)),tor,RR(-.3,.3),RR(.1,.5),.4);for(let k=0;k<4;k++)B(RR(.3,.5),.04,.02,qc(skin,.62),tor,RR(-.2,.2),RR(.05,.35),.36);B(.16,.14,.03,qc(0x6a3a2a,1),tor,RR(-.18,.18),RR(.15,.4),.34)}for(const L of legs){L.th.scale.set(1.18,.82,1.12);L.kn.scale.set(1.14,.9,1.1)}}
+ /* v583 armored build: hard plate silhouette, square shoulders, tasset skirt, knee guards. deliberately boxy and tall next to the brute's round mass */
+ if(armor){tor.scale.x=1.1;tor.scale.z=1.06;B(.62,.52,.4,qc(0x34383c,1),tor,0,.44,0);B(.66,.1,.44,qc(0x22262a,1),tor,0,.3,0);B(.56,.16,.34,qc(0x2a2e32,1),tor,0,.18,0);for(const sd of [-1,1]){B(.24,.12,.34,qc(0x3a3d40,1),tor,sd*.32,.68,0);B(.16,.3,.3,qc(0x2e3236,1),tor,sd*.36,.5,0);B(.2,.12,.26,qc(0x2a2c2e,1),tor,sd*.24,.1,0)}for(const L of legs){L.th.scale.set(1.14,1,1.1);L.kn.scale.set(1.1,1,1.08);B(.24,.2,.1,qc(0x33383c,1),L.kn,0,-.16,.11)}for(const a_ of arms){a_.sh.scale.setScalar(1.06)}}
  if(!LOWQ&&!armor){// torn shirt: exposed skin, wounds, ribs, ragged hem
   const nT=1+(rn()*3|0);for(let k=0;k<nT;k++)B(RR(.08,.18),RR(.06,.16),.02,rn()<.5?skin:rot,tor,RR(-.18,.18),RR(.25,.6),.152);
   if(rn()<.5){B(.2,.18,.02,blood,tor,RR(-.1,.1),.42,.153);for(let k=0;k<3;k++)B(.16,.025,.02,bone,tor,0,.36+k*.05,.165)}
