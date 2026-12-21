@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v560 | ping markers | an off screen ping was dumped dead centre on the bottom edge whatever direction it was, so a marker to your left came up underneath you, and two markers landed on the same spot. markers now ride the screen edge in the direction they actually are and get nudged apart when they would overlap. NaN projection falls back to centre. ?pg560=0 restores the old placement | add ?pg560=0 to the url |
 | v559 | weather ambience | the wind bed sat at one flat level and the distance was silent. wind now breathes on a slow swell and far thunder or a distant blast cracks behind the gunfire on outdoor maps, muffled and low. audio only, no frame cost. off with ?amb559=0 | add ?amb559=0 to the url |
 | v558 | pvp death + defeat card | dying in pvp played the zombie takedown: a crowd of zombies walked up and leaned over the body and the card read YOU DIED NIGHT x. pvp now gets its own cut, down on the ground with no zombies spawned, card reads ELIMINATED. the spectator panel said YOU GOT BIT in pvp, now says ELIMINATED. losing card said MATCH OVER, now DEFEAT | revert the v558 block and the DEFEAT title |
 | v557 | cover layout | the open maps had lane-to-lane sightlines with nothing to break them. chest high 1.05m cover boxes along the main lanes on six maps, with collision, kept out of the spawn ring. ?cv557=0 turns them off | add ?cv557=0 to the url |
