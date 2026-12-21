@@ -9453,7 +9453,7 @@ function grw3Emit(p,n,kind){const cap=grw3PCap();if(!cap)return;const P=GRW3.pts
 function grw3Imp(h,q){if(!ON_grw3||!(ON_gimp||ON_gspk)||!h||!h.face||!h.point)return;if(!grw3Init())return;const o=h.object;if(o&&o.userData&&(o.userData.door394||o.userData.noHit))return;
  const n=GRW3.v2.copy(h.face.normal).transformDirection(o.matrixWorld);const k=grw3Kind(h);if(k==='x'){GRW3.imp++;if(ON_gspk)grw3Emit(h.point,n,4);try{if(ON_v206)v206Imp(h.point,n,1)}catch(e){}return}if(k==='v'){GRW3.imp++;if(ON_gspk)grw3Emit(h.point,n,5);return}const ki=k==='c'?0:k==='m'?1:k==='w'?2:3;GRW3.imp++;
  if(ON_gimp)grw3Dec(h.point,n,ki);if(ON_gspk)grw3Emit(h.point,n,ki===1?1:ki===2?2:ki===3?3:0);try{if(ON_v206)v206Imp(h.point,n,ki)}catch(e){}}
-function grw3Ter(p){if(!ON_grw3||!(ON_gimp||ON_gspk)||!p)return;if(!grw3Init())return;const n=GRW3.v2.set(0,1,0);if(ON_gimp)grw3Dec(p,n,3);if(ON_gspk)grw3Emit(p,n,3);try{if(ON_v206)v206Imp(p,n,3)}catch(e){}}
+function grw3Ter(p){if(!ON_grw3||!(ON_gimp||ON_gspk)||!p)return;if(!grw3Init())return;const n=GRW3.v2.set(0,1,0);try{if(window.WET424&&CURMAP&&(WET424[CURMAP]||0)>.65)rip595(p.x,p.z,p.y)}catch(e){}if(ON_gimp)grw3Dec(p,n,3);if(ON_gspk)grw3Emit(p,n,3);try{if(ON_v206)v206Imp(p,n,3)}catch(e){}}
 function grw3Tick(dt){if(!ON_grw3||GRW3.init<1)return;dt=Math.min(.05,Math.max(0,dt||0));
  const now=performance.now();if(GRW3.dec.visible&&now-GRW3.ft>250){GRW3.ft=now;const a=GRW3.dA.array,n=GRW3.dec.count;let live=0;const cap=grw3Cap();
   if(n>cap){GRW3.dec.count=GRW3.dn=cap;if(GRW3.di>=cap)GRW3.di=0}

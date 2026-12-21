@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v596 | wet impacts ripple | bullets and debris hitting the ground on a wet map now push the same water ring as a footstep, so shooting a puddle splashes. same pooled rings, no extra cost | ?rip595=0 off, revert the v596 commit |
 | v595 | puddle ripples | walking on a wet map now pushes a ring of water out from each footstep. small fixed pool (4/6/8 by preset, none on LOW), one shared ring texture, matrix work only while a ring is alive. ?rip595=0 off | revert the v595 commit |
 | v594 | glass and foliage impacts | the impact system already did concrete, metal, wood and dirt. shooting a window or a bush still threw a concrete chip. glass now bursts into bright shards with no chip decal, and vegetation throws a leaf puff that flutters down instead of debris. reuses the existing pooled impact points, no new meshes | ?grw3=0 kills the whole impact system, revert the v594 commit |
 | v593 | zombie turning weight | zombies snapped their heading at a fixed 8x per second, so a walker could flip 180 degrees in a frame and slide sideways while it turned. now each class turns at its own capped rate (runner fastest, brute and boss slowest), the body leans into the turn, and they bleed speed while their heading is still catching up instead of strafing round a corner. AI, navigation, targeting and net sync untouched | revert the v593 commit |
