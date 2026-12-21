@@ -6198,7 +6198,7 @@ const MAPS={
  }},
  SHIPMENT:{nm:'CRATE YARD',day:1,R:19,mp:1,sky:0xbcd0e0,fog:0xc8d6e2,fogMul:2.4,floor:atex,wall:wtex,build(){
   const ctex=(c)=>tex(g=>{g.fillStyle=c;g.fillRect(0,0,256,256);for(let x=0;x<256;x+=16){g.fillStyle='rgba(0,0,0,.28)';g.fillRect(x,0,5,256);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(x+6,0,3,256)}for(let i=0;i<300;i++){g.fillStyle='rgba(60,30,10,'+Math.random()*.25+')';g.fillRect(Math.random()*256,Math.random()*256,2+Math.random()*6,2+Math.random()*3)}g.fillStyle='rgba(255,255,255,.7)';g.font='bold 22px sans-serif';g.fillText('DZ-'+(Math.random()*9000+1000|0),14,40)},1);
-  const CC=[0xa83a26,0x2a5a9a,0x3a7a3a,0xd08a20,0x6a6a6a,0x7a2a5a];const cm_=CC.map((c,i)=>mat('ctn'+i,{color:0xffffff,map:ctex('#'+c.toString(16).padStart(6,'0')),roughness:.7,metalness:.25}));
+  const CC=[0xa83a26,0x2a5a9a,0x3a7a3a,0xd08a20,0x6a6a6a,0x7a2a5a];const cm_=CC.map((c,i)=>mat('ctn'+i,{color:0xffffff,map:ctex('#'+c.toString(16).padStart(6,'0')),roughness:.82,metalness:.34}));
   const C=(x,z,rot,stack,ci)=>{const L=6.1,W=2.45,H=2.6;const w=rot?W:L,d=rot?L:W;for(let s=0;s<stack;s++)box(w,H,d,x,z,cm_[(ci+s)%cm_.length],true,H/2+s*H)};
   // perimeter wall of containers (double stacked)
   for(let i=-3;i<=3;i++){C(i*6.2,-20.5,0,2,i+3);C(i*6.2,20.5,0,2,i+5);C(-20.5,i*6.2,1,2,i+4);C(20.5,i*6.2,1,2,i+6)}
