@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v597 | loose props | a capped set of cones, barrels and crates (4/8/12/14 by preset) stay individual meshes instead of being baked into the merged map, so a blast or a bullet shoves them. gravity, ground bounce, drag, tumble, settle. ?lp597=0 off | revert the v597 commit |
 | v596 | wet impacts ripple | bullets and debris hitting the ground on a wet map now push the same water ring as a footstep, so shooting a puddle splashes. same pooled rings, no extra cost | ?rip595=0 off, revert the v596 commit |
 | v595 | puddle ripples | walking on a wet map now pushes a ring of water out from each footstep. small fixed pool (4/6/8 by preset, none on LOW), one shared ring texture, matrix work only while a ring is alive. ?rip595=0 off | revert the v595 commit |
 | v594 | glass and foliage impacts | the impact system already did concrete, metal, wood and dirt. shooting a window or a bush still threw a concrete chip. glass now bursts into bright shards with no chip decal, and vegetation throws a leaf puff that flutters down instead of debris. reuses the existing pooled impact points, no new meshes | ?grw3=0 kills the whole impact system, revert the v594 commit |
