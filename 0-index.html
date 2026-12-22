@@ -7675,6 +7675,36 @@ try{buildMap(CURMAP)}catch(e){try{window.er246&&er246(e)}catch(_){}try{buildMap(
 // gun model
 const gun=new THREE.Group();const gm=new THREE.MeshStandardMaterial({color:0x222222,metalness:.75,roughness:.45,roughnessMap:DTX.scr});
 const gbody=new THREE.Mesh(RB(.1,.13,.55,.028),gm);gun.add(gbody);const gbar=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.4,qn=='LOW'?10:20),gm);gbar.rotation.x=Math.PI/2;gbar.position.set(0,.02,-.45);gun.add(gbar);
+/* v606 weapon detail: the first person gun was a body, a barrel and a muzzle, so it read as three boxes. rail ribs, ejection port, charging handle, trigger guard, grip, magwell flare, muzzle brake and a sling loop are added on the same material. ?wd606=0 off */
+function wd606(){
+ try{
+  if(/[?&]wd606=0(&|$)/.test(location.search))return;
+  if(!gun||gun.userData.wd606)return;
+  gun.userData.wd606=1;
+  const add=(w,hh,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),m||gm);o.position.set(x,y,z);gun.add(o);return o};
+  const cyl=(r1,r2,hh,x,y,z,m,ax)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,hh,12),m||gm);o.position.set(x,y,z);if(ax==='x')o.rotation.z=Math.PI/2;else if(ax==='z')o.rotation.x=Math.PI/2;gun.add(o);return o};
+  const dark=new THREE.MeshStandardMaterial({color:0x151618,metalness:.55,roughness:.55,roughnessMap:DTX.scr});
+  // top rail ribs
+  if(qn!=='LOW'){for(let i=0;i<9;i++)add(.026,.006,.012,0,.072,-.20+i*.032)}
+  // receiver detail
+  add(.012,.045,.16,.049,.0,.02,dark);          // ejection port plate
+  add(.006,.018,.05,.054,.02,-.02,dark);        // charging handle
+  add(.03,.012,.05,0,-.062,.03,dark);           // trigger guard base
+  const tg=new THREE.Mesh(new THREE.TorusGeometry(.022,.004,6,14),dark);
+  tg.rotation.y=Math.PI/2;tg.position.set(0,-.055,.03);gun.add(tg);
+  add(.026,.075,.03,0,-.06,.10,dark);           // grip
+  add(.045,.02,.03,0,-.055,.02,dark);           // magwell flare
+  // muzzle brake
+  cyl(.03,.033,.035,0,.02,-.645,gm,'z');
+  cyl(.033,.033,.008,0,.02,-.63,gm,'z');
+  cyl(.033,.033,.008,0,.02,-.66,gm,'z');
+  // sling loop
+  const sl=new THREE.Mesh(new THREE.TorusGeometry(.011,.0022,5,10),dark);
+  sl.position.set(-.05,-.02,-.1);sl.rotation.y=Math.PI/2;gun.add(sl);
+  if(qn==='LOW'){gun.userData.wd606L=1}
+ }catch(e){}
+}
+try{wd606()}catch(e){}
 const gsight=new THREE.Mesh(RB(.05,.05,.15,.015),new THREE.MeshStandardMaterial({color:0x111111,metalness:.6,roughness:.4,roughnessMap:DTX.scr}));gsight.position.set(0,.1,-.05);gun.add(gsight);gsight.visible=false;
 const IRNM=new THREE.MeshStandardMaterial({color:0x151515,metalness:.6,roughness:.45}),IRNG=new THREE.MeshBasicMaterial({color:0x66ff66}),IRNW=new THREE.MeshBasicMaterial({color:0xf4f4f4});
 const IRN=new THREE.Group();gun.add(IRN);const RDM=new THREE.Group();gun.add(RDM);

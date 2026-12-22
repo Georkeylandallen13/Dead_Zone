@@ -99,3 +99,5 @@ Debug switches that disable a pass live, without a file change:
 | v604 | operator showcase | the operator preview had a greenish fill and nothing under the feet, so the model floated. added a soft painted contact shadow, a warm key spot, a cool rim and a neutral fill, ground tint no longer green. ?pv603=0 off | revert the v604 commit |
 
 | v605 | operator detail | operator mesh was bare boxes. chest rig straps + buckle, collar, shoulder seams, thigh pouches, knee pads, boot soles, rolled sleeves (and stitch lines on MED+). Same shared materials, no new textures. md/op.glb now replaces the body when present | ?op605=0 off, revert the v605 commit |
+
+| v606 | weapon detail | first person gun was body + barrel + muzzle only. added top rail ribs (MED+), ejection port, charging handle, trigger guard and grip, magwell flare, 3-ring muzzle brake, sling loop. same material set, no new textures | ?wd606=0 off, revert the v606 commit |
