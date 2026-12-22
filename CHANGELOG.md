@@ -111,3 +111,5 @@ Debug switches that disable a pass live, without a file change:
 | v612 | MP setup panel + preview blend | removed the rectangular backdrop wall, solid floor disc and hot ring behind the operator, and the radial shadow disc is now opt-in (?pvshadow=1) so the card blends into the lobby. #pgSetup now scrolls with safe-area padding so every option is reachable, mp row wraps under 420px | revert the v612 commit |
 
 | v613 | lobby gun pose | operator card held the gun at a flat, stiff angle. now a low-ready pose: muzzle down about 17deg and canted in toward the body, with breathing and a slow weight shift moving the muzzle instead of the whole rig | revert the v613 commit |
+
+| v614 | lobby bar + real gun | removed the floating gold light strip above the operator (mine, from v611). the card now swaps the real CC0 g280 gun model over the blocky purple placeholder once it loads, same pipeline as in-game guns | ?lb614=0 off, revert the v614 commit |

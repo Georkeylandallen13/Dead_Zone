@@ -14095,9 +14095,7 @@ function pv611(){
 
 
    // hanging light strip behind him
-   const strip=new THREE.Mesh(new THREE.BoxGeometry(1.9,.05,.05),
-      new THREE.MeshBasicMaterial({color:0xffd9a8}));
-   strip.position.set(0,2.85,-2.6);PS.add(strip);
+   const strip=null;
    const gl=new THREE.PointLight(0xffc078,1.5,7,2);gl.position.set(0,2.6,-2.2);PS.add(gl);
    // dust motes
    if(qn!=='LOW'){
@@ -14715,8 +14713,37 @@ connect();
 // ---- 3D LOBBY OPERATOR : ur operator in the menu , holding ur equipped primary (camo + attachments) , idle anim , drag to rotate ----
 var LOBK='',LOBF=null;const PVR={rot:0,drag:false,lx:0,last:0,t0:performance.now()};
 function lobDisp365(U){try{const o=U&&U.lobG;if(!o)return;U.lobG=null;if(o.parent)o.parent.remove(o);o.traverse(q=>{if(q.geometry)q.geometry.dispose()});const m_=o.userData.bm;if(m_&&(typeof PBLK==='undefined'||m_!==PBLK))m_.dispose()}catch(e){}}
-function lobGun(){if(!PCH)return;if(PCH.userData.op){try{opSetGun(PCH,LO[0]|0,'',true);LOBK=(LO[0]|0)+'|'+JSON.stringify((typeof ATT!=='undefined'&&ATT[LO[0]|0])||{})}catch(e){}return}try{if(!a3init())return}catch(e){return}const gi=LO[0]|0;const w=eff(gi);const prev=A3G;A3G=null;let piv=null;try{a3gun(gi,w);piv=A3G}catch(e){console.warn('lobgun',e)}A3G=prev;if(!piv)return;A3S.remove(piv);
- const U=PCH.userData;const gm=U.gunM;if(!gm)return;lobDisp365(U);for(const c of gm.children)c.visible=false;const bb=new THREE.Box3().setFromObject(piv),sz=bb.getSize(new THREE.Vector3());const L=sz.z||Math.max(sz.x,sz.y)||1;piv.scale.setScalar(.95/L);piv.rotation.y=Math.PI;piv.position.set(0,0,.08);gm.add(piv);U.lobG=piv;U.armR.rotation.set(-.95,0,-.32);U.armL.rotation.set(-1.15,0,.62);gm.position.set(.08,.3,.36);gm.rotation.set(.42,.12,0);U.lobB=null;LOBK=gi+'|'+JSON.stringify((typeof ATT!=='undefined'&&ATT[gi])||{})}
+/* v614 lobby gun: the card was showing the procedural placeholder (blocky, purple-tinted). the real CC0 g280 model is swapped over it once loaded, same pipeline the in-game guns use. ?lb614=0 off */
+function lb614(){
+ try{
+  if(/[?&]lb614=0(&|$)/.test(location.search))return;
+  if(!PCH||!PCH.userData||!PCH.userData.gunM)return;
+  const U=PCH.userData,gm=U.gunM;
+  let gi=0;try{gi=LO[0]|0}catch(e){}
+  const n=(typeof gn280==='function')?gn280(gi):null;
+  if(!n||typeof ld280!=='function')return;
+  if(gm.userData.lb614===n)return;
+  gm.userData.lb614=n;
+  ld280(n).then(({s,bb})=>{
+   try{
+    if(!gm.parent)return;
+    const c=bb.getCenter(new THREE.Vector3());
+    const inner=s.clone(true);
+    inner.position.set(-c.x,-c.y,-c.z);
+    const sz=bb.getSize(new THREE.Vector3());
+    const L=Math.max(sz.x,sz.y,sz.z)||1;
+    const w=new THREE.Group();
+    w.add(inner);
+    w.scale.setScalar(.92/L);
+    w.traverse(q=>{if(q.isMesh){q.castShadow=false;q.receiveShadow=false;q.raycast=()=>{}}});
+    for(const ch of gm.children)if(!ch.userData.tp&&ch!==w)ch.visible=false;
+    gm.add(w);U.lobReal=w;
+   }catch(e){}
+  }).catch(()=>{});
+ }catch(e){}
+}
+function lobGun(){if(!PCH)return;if(PCH.userData.op){try{opSetGun(PCH,LO[0]|0,'',true);LOBK=(LO[0]|0)+'|'+JSON.stringify((typeof ATT!=='undefined'&&ATT[LO[0]|0])||{})}catch(e){}try{lb614()}catch(e){}return}try{if(!a3init())return}catch(e){return}const gi=LO[0]|0;const w=eff(gi);const prev=A3G;A3G=null;let piv=null;try{a3gun(gi,w);piv=A3G}catch(e){console.warn('lobgun',e)}A3G=prev;if(!piv)return;A3S.remove(piv);
+ const U=PCH.userData;const gm=U.gunM;if(!gm)return;lobDisp365(U);for(const c of gm.children)c.visible=false;const bb=new THREE.Box3().setFromObject(piv),sz=bb.getSize(new THREE.Vector3());const L=sz.z||Math.max(sz.x,sz.y)||1;piv.scale.setScalar(.95/L);piv.rotation.y=Math.PI;piv.position.set(0,0,.08);gm.add(piv);U.lobG=piv;U.armR.rotation.set(-.95,0,-.32);U.armL.rotation.set(-1.15,0,.62);gm.position.set(.08,.3,.36);gm.rotation.set(.42,.12,0);U.lobB=null;LOBK=gi+'|'+JSON.stringify((typeof ATT!=='undefined'&&ATT[gi])||{})}try{lb614()}catch(e){}
 (function(){if(!PS)return;try{const fl=new THREE.Mesh(new THREE.CircleGeometry(.95,40),new THREE.MeshStandardMaterial({color:0x101810,roughness:.9}));fl.rotation.x=-Math.PI/2;fl.position.y=0;PS.add(fl);const rg=new THREE.Mesh(new THREE.RingGeometry(.93,1,48),new THREE.MeshBasicMaterial({color:0x77ff33,transparent:true,opacity:.55}));rg.rotation.x=-Math.PI/2;rg.position.y=.005;PS.add(rg);const rim=new THREE.DirectionalLight(0x88ff66,1.4);rim.position.set(-2.5,2.5,-2.5);PS.add(rim);const rim2=new THREE.DirectionalLight(0xffc880,.8);rim2.position.set(2.5,1.5,-2);PS.add(rim2);PS.userData.lob={fl,rg,rim}}catch(e){}
  const el=pvEl;if(!el)return;const dn=x=>{PVR.drag=true;PVR.lx=x};const mv_=x=>{if(!PVR.drag)return;PVR.rot+=(x-PVR.lx)*.013;PVR.lx=x;PVR.last=performance.now()};const up=()=>{PVR.drag=false;PVR.last=performance.now()};
  const at402=c=>{c.addEventListener('touchstart',e=>{dn(e.touches[0].clientX)},{passive:true});c.addEventListener('touchmove',e=>{if(PVR.drag){e.preventDefault();mv_(e.touches[0].clientX)}},{passive:false});c.addEventListener('touchend',up);c.addEventListener('mousedown',e=>dn(e.clientX))};at402(el);pvDg402=at402;addEventListener('mousemove',e=>mv_(e.clientX));addEventListener('mouseup',up)})();
