@@ -115,3 +115,5 @@ Debug switches that disable a pass live, without a file change:
 | v614 | lobby bar + real gun | removed the floating gold light strip above the operator (mine, from v611). the card now swaps the real CC0 g280 gun model over the blocky purple placeholder once it loads, same pipeline as in-game guns | ?lb614=0 off, revert the v614 commit |
 
 | v614b | fp arm feel | hand rig now rolls into a turn (yaw-rate driven) and lags the gun's kick then settles, instead of snapping flat. arms only, gun behaviour untouched | ?fp614=0 off |
+
+| v615 | lobby gun purple fix | two bugs: the real model was added but the procedural placeholder stayed visible on top of it (my hide filter skipped anything flagged as third-person), so you saw the purple gun through the real one. and the real model's textures now get sRGB + a touch more env reflection. model pipeline unchanged | ?lb614=0 off, revert the v615 commit |

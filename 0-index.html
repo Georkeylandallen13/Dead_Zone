@@ -14756,9 +14756,9 @@ function lb614(){
     const w=new THREE.Group();
     w.add(inner);
     w.scale.setScalar(.92/L);
-    w.traverse(q=>{if(q.isMesh){q.castShadow=false;q.receiveShadow=false;q.raycast=()=>{}}});
-    for(const ch of gm.children)if(!ch.userData.tp&&ch!==w)ch.visible=false;
+    w.traverse(q=>{if(q.isMesh){q.castShadow=false;q.receiveShadow=false;q.raycast=()=>{};for(const m of [].concat(q.material)){if(!m)continue;if(m.map){try{m.map.colorSpace=THREE.SRGBColorSpace;m.map.needsUpdate=true}catch(e){}}try{m.envMapIntensity=1.15}catch(e){}m.needsUpdate=true}}});
     gm.add(w);U.lobReal=w;
+    for(const ch of gm.children)if(ch!==w)ch.visible=false;
    }catch(e){}
   }).catch(()=>{});
  }catch(e){}
