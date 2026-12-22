@@ -9060,23 +9060,30 @@ function lp597Build(n){
   lp597Add(kind,x,bot,z);
   made++;
  }
- const A599=(typeof ARENA==='function')?ARENA():((typeof ARENA==='number')?ARENA:60);
+ const A599=(typeof ARENA==='function')?ARENA():((typeof ARENA==='number')?ARENA:60);const PC599=(typeof cam!=='undefined'&&cam)?[cam.position.x,cam.position.z]:[0,0];
+ const SP599=(typeof SPAWNS!=='undefined'&&SPAWNS&&SPAWNS.length)?SPAWNS:null;
  let guard=0;
  while(made<lp597S().cap&&guard<120){
   guard++;
-  const ang=Math.random()*6.283,rad=4+Math.random()*Math.max(4,A599*.55);
-  const x=Math.cos(ang)*rad,z=Math.sin(ang)*rad;
+  const ang=Math.random()*6.283,rad=2.5+Math.random()*3;
+  let bx599=PC599[0],bz599=PC599[1];
+  if(SP599){const sp599=SP599[(Math.random()*SP599.length)|0];bx599=sp599[0];bz599=sp599[1]}
+  const x=bx599+Math.cos(ang)*rad,z=bz599+Math.sin(ang)*rad;
+  if(Math.abs(x)>A599-2||Math.abs(z)>A599-2)continue;
+  let inBox=false;
+  try{for(const c of cover){const u=c.userData;if(!u||!u.hx)continue;if(Math.abs(x-c.position.x)<u.hx+.6&&Math.abs(z-c.position.z)<(u.hz||u.hx)+.6){inBox=true;break}}}catch(e){}
+  if(inBox)continue;
   let clash=false;
   for(const s of seen){if(Math.abs(s[0]-x)<1.4&&Math.abs(s[1]-z)<1.4){clash=true;break}}
   if(clash)continue;
   seen.push([x,z]);
   let y=0;
-  try{y=(typeof terH==='function')?terH(x,z):0}catch(e){y=0}
+  try{y=(typeof groundAt==='function')?groundAt(x,z,3,.4):((typeof terH==='function')?terH(x,z):0)}catch(e){y=0}
   const r=Math.random();
   lp597Add(r<.42?'c':r<.72?'b':'k',x,y,z);
   made++;
  }
- try{window.LP597N=made}catch(e){}
+ try{window.LP597N=made;window.LP597P=lp597S().L.map(o=>[+o.m.position.x.toFixed(1),+o.m.position.y.toFixed(1),+o.m.position.z.toFixed(1)])}catch(e){}
 }
 function lp597Blast(p,R){
  if(!lp597On()||!lp597S().L.length)return;
