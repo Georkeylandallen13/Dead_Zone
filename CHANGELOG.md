@@ -125,3 +125,5 @@ Debug switches that disable a pass live, without a file change:
 | v618 | server: dbg.html served only with DZ_TEST=1 env | lets me run real two-client multiplayer tests locally against server.js (rooms, ws relay) without exposing the debug build on the live site. no client change | none needed |
 
 | v619 | first person gun scale | the real gun models were being scaled to 1.25x of the procedural gun's length (1.45 on pistols), so they sat small in the hands and shot small. now 1.50 and 1.70, about 20% bigger. add ?fpgs=1.2 to tune live, any value 0.3 to 4 | ?fpgs=1 restore, or revert the v619 commit |
+
+| v620 | crawler legs cut in the model | legs shortened in the actual build, thigh 0.72 to 0.46, shin 0.68 to 0.40, slightly narrower. the existing crawl anim already folds them back (1.45 rad) and drags the torso, so the trailing look stays. torso, arms, head and hips touched not at all | revert the v620 commit |

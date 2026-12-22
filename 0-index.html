@@ -9435,7 +9435,7 @@ const skinBase=P580?P580.skin[rn()*P580.skin.length|0]:ZSKIN[rn()*ZSKIN.length|0
   const el=new THREE.Group();el.position.y=-.36;sh_.add(el);const fl_=RR(.85,1.15)*(rn()<.07?.45:1);const fa=B(.12,.34,.12,skin,el,0,-.17*fl_,0);fa.scale.y=fl_;B(.13,.1,.11,skinD,el,0,-.34*fl_-.04,0);arms.push({sh:sh_,el})}
  if(bloat)for(const a_ of arms){a_.sh.position.x*=1.25}
  /* v584 crawler build: shoulders wider than the hips, arms longer than the legs, torso shortened, head pushed forward and down. reads as a low drag even in silhouette */
- if(crawl){tor.scale.set(1.14,.86,.92);tor.position.y=.86;for(const a_ of arms){a_.sh.position.x*=1.2;a_.sh.scale.set(1.08,1.34,1.08);a_.el.scale.set(1.02,1.3,1.02)}for(const L of legs){L.th.scale.set(.86,.72,.86);L.kn.scale.set(.82,.68,.82)}hd.position.z=.09;B(.34,.2,.26,qc(skin,.72),hd,0,-.02,.1);B(.5,.1,.2,qc(0x2a3a2a,1),tor,0,.66,-.08)}
+ if(crawl){tor.scale.set(1.14,.86,.92);tor.position.y=.86;for(const a_ of arms){a_.sh.position.x*=1.2;a_.sh.scale.set(1.08,1.34,1.08);a_.el.scale.set(1.02,1.3,1.02)}for(const L of legs){L.th.scale.set(.82,.46,.82);L.kn.scale.set(.78,.40,.78)}hd.position.z=.09;B(.34,.2,.26,qc(skin,.72),hd,0,-.02,.1);B(.5,.1,.2,qc(0x2a3a2a,1),tor,0,.66,-.08)}
  /* v580 silhouette: runner leaner and longer legged, brute wider with shoulder plates */
  if(type==='runner'){tor.scale.x=.8;tor.scale.z=.88;try{g.traverse(function(o_){if(o_.isMesh&&o_.material&&o_.material.isMeshStandardMaterial&&!o_.material.emissive){o_.material.emissive=new THREE.Color(0x1c1f22);o_.material.emissiveIntensity=.7}}) }catch(e){}
  tor.scale.x=.8;tor.scale.z=.88;for(const L of legs){L.th.scale.set(.86,1.14,.86);L.kn.scale.set(.84,1.12,.84)}for(const a_ of arms){a_.sh.scale.setScalar(.92);a_.sh.position.x*=.88;}
