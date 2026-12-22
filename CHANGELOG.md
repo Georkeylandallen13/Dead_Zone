@@ -103,3 +103,5 @@ Debug switches that disable a pass live, without a file change:
 | v606 | weapon detail | first person gun was body + barrel + muzzle only. added top rail ribs (MED+), ejection port, charging handle, trigger guard and grip, magwell flare, 3-ring muzzle brake, sling loop. same material set, no new textures | ?wd606=0 off, revert the v606 commit |
 
 | v608 | fps arms (flagged) | J-Toastie fps rig added as md/fp_arms.glb, 6837 tris, 41 bones, clips Armature|Idle / Grip / Shoot / Reload. Behind ?fpa=1 because its bone names (Hand.L, LowerArm.L, .R.001) dont match the game's rig regex, so it needs checking before it goes default. CC-BY 3.0, credit J-Toastie | drop ?fpa=1 to disable, revert the v608 commit |
+
+| v610 | real operator models on by default | v604 flipped SET.realM to false on the first touch-device visit, which turned OFF the 3D operator and gun models on phones. model files now exist (v607), so the default is true again. phones with a saved setting keep theirs until they toggle it | 3D OPERATOR MODELS checkbox in graphics, or revert the v610 commit |
