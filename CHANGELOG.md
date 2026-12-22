@@ -109,3 +109,5 @@ Debug switches that disable a pass live, without a file change:
 | v611 | lobby presentation | operator card was a model floating in grey. added a curved backdrop wall with a warm horizon band, floor disc with lit amber rim, hanging light strip with a point light, dust motes on MED+, and a slow camera drift. rebuiled on preview rebuild, ?pv611=0 off | ?pv611=0, revert the v611 commit |
 
 | v612 | MP setup panel + preview blend | removed the rectangular backdrop wall, solid floor disc and hot ring behind the operator, and the radial shadow disc is now opt-in (?pvshadow=1) so the card blends into the lobby. #pgSetup now scrolls with safe-area padding so every option is reachable, mp row wraps under 420px | revert the v612 commit |
+
+| v613 | lobby gun pose | operator card held the gun at a flat, stiff angle. now a low-ready pose: muzzle down about 17deg and canted in toward the body, with breathing and a slow weight shift moving the muzzle instead of the whole rig | revert the v613 commit |
