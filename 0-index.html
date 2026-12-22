@@ -13008,7 +13008,7 @@ function opHoldR(O,g,gm,dt,n,plOn){const B=O.B;const t=n/1000+O.ph;O.root=g;
  if(nk)nk.quaternion.multiply(_q1.setFromEuler(new THREE.Euler(hp*.5,hy*.5,0)));if(hd)hd.quaternion.multiply(_q1.setFromEuler(new THREE.Euler(hp*.5,hy*.5,0)));
  g.updateMatrixWorld(true);
  if(!gq){opRelax(O,t);return}
- if(g===PCH&&gm){const br2=Math.sin(t*1.7),sw2=Math.sin(t*.37);gm.rotation.set(.30+br2*.012+sw2*.008, .11+sw2*.02, .07+sw2*.012);gm.updateMatrixWorld(true);gm.getWorldQuaternion(gq)}
+ if(g===PCH&&gm){const br2=Math.sin(t*1.7),sw2=Math.sin(t*.37);let insp=0;try{const cyc=(t%13);if(cyc>9.6&&cyc<12.6){const u=(cyc-9.6)/3;insp=Math.sin(Math.PI*Math.min(1,u))}}catch(e){}gm.rotation.set(.30-insp*.22+br2*.012+sw2*.008, .11+insp*.30+sw2*.02, .07+insp*.34+sw2*.012);gm.updateMatrixWorld(true);gm.getWorldQuaternion(gq)}
  if(!O.hax){try{O.hax={r:O.bax.r,l:O.bax.l}}catch(e){}}
  const c=opGunCls(g);const P=OPGR[c];const tg=O.tg;if(tg&&tg.userData.cls!==c){tg.userData.cls=c;tg.scale.setScalar(P[4]/.92)}
  const fw=new THREE.Vector3(0,0,1).applyQuaternion(gq),up=new THREE.Vector3(0,1,0).applyQuaternion(gq),rt=new THREE.Vector3(-1,0,0).applyQuaternion(gq);// rt = the operator's RIGHT

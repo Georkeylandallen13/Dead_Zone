@@ -117,3 +117,5 @@ Debug switches that disable a pass live, without a file change:
 | v614b | fp arm feel | hand rig now rolls into a turn (yaw-rate driven) and lags the gun's kick then settles, instead of snapping flat. arms only, gun behaviour untouched | ?fp614=0 off |
 
 | v615 | lobby gun purple fix | two bugs: the real model was added but the procedural placeholder stayed visible on top of it (my hide filter skipped anything flagged as third-person), so you saw the purple gun through the real one. and the real model's textures now get sRGB + a touch more env reflection. model pipeline unchanged | ?lb614=0 off, revert the v615 commit |
+
+| v616 | lobby handling | the card did the same two sine wiggles forever. added a weapon inspect beat: every 13s he rolls the gun up and over to look at it, then settles back into low ready. breathing and weight shift unchanged | revert the v616 commit |
