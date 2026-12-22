@@ -13759,7 +13759,57 @@ function mkChar(L){L=L||{};const g=new THREE.Group();const pv_=!!window.__pvNext
  armL.rotation.set(-1.4,0,.35);armR.rotation.set(-1.5,0,-.1);
  const gunM=new THREE.Group();gunM.position.set(.12,.5,.45);body.add(gunM);const gB=cpart(gunM,.08,.12,.5,0x1d1d1d,0,0,0,{metalness:.6,roughness:.4});if(L.gc){const cc=ATTS.CAMO.find(o=>o.n===L.gc);if(cc&&cc.n!=='BLACK'){const k='rc_'+cc.n;gB.material=CM[k]||(CM[k]=new THREE.MeshStandardMaterial({color:cc.c,emissive:cc.em||0,emissiveIntensity:.8,metalness:cc.met?.9:.5,roughness:cc.met?.25:.5,map:cc.p?camoTex(cc.p):null,emissiveMap:cc.p&&cc.anim?camoTex(cc.p):null}))}}{const gBr=cpart(gunM,.04,.04,.3,0x111111,0,.02,.38);if(gB.material&&gB.material.map)gBr.material=gB.material}
  const bdS=[.85,1,1.2][L.bd===undefined?1:L.bd];body.scale.set(bdS,1,bdS);legL.scale.set(bdS,1,bdS);legR.scale.set(bdS,1,bdS);legL.position.x=-.12*bdS;legR.position.x=.12*bdS;
- /*gemb*/if(GEMB)try{gembRig([legL,legR,armL,armR,head,body])}catch(e){console.warn('gemb',e)}g.userData={legL,legR,armL,armR,head,body,gunM};if(pv_)g.userData.pv=1;try{opAttach(g,L)}catch(e){console.warn('opA',e)}return g}
+ /*gemb*/if(GEMB)try{gembRig([legL,legR,armL,armR,head,body])}catch(e){console.warn('gemb',e)}g.userData={legL,legR,armL,armR,head,body,gunM};if(pv_)g.userData.pv=1;try{op605(g,L)}catch(e){}try{opAttach(g,L)}catch(e){console.warn('opA',e)}return g}
+function op605On(){return !/[?&]op605=0(&|$)/.test(location.search)}
+function op605Sh(L){try{return LOOKS.SHIRT[(L&&L.sh)||0]||0x3a3a34}catch(e){return 0x3a3a34}}
+function op605(g,L){
+ try{
+  if(!op605On())return;
+  const U=g.userData||{};const body=U.body,legL=U.legL,legR=U.legR,armL=U.armL,armR=U.armR;
+  if(!body)return;
+  const sh=op605Sh(L);
+  const webbing=0x2a2a26, rubber=0x141414, metal=0x55575a;
+  cpart(body,.055,.34,.02,webbing,-.1,.52,.145);
+  cpart(body,.055,.34,.02,webbing,.1,.52,.145);
+  cpart(body,.2,.05,.03,metal,0,.36,.15,{metalness:.6,roughness:.45});
+  cpart(body,.03,.09,.025,metal,0,.42,.152,{metalness:.6,roughness:.45});
+  cpart(body,.3,.05,.2,qcol(sh,.7),0,.71,0);
+  for(const sd of [-1,1])cpart(body,.05,.06,.24,qcol(sh,.85),sd*.24,.68,0);
+  for(const lg of [legL,legR]){
+   cpart(lg,.13,.13,.08,webbing,0,-.3,.11);
+   cpart(lg,.15,.11,.13,rubber,0,-.56,.06);
+   if(qn!=='LOW')cpart(lg,.19,.04,.31,rubber,0,-.88,.03);
+  }
+  for(const ar of [armL,armR])cpart(ar,.13,.06,.13,qcol(sh,.7),0,-.05,0);
+  if(qn!=='LOW'){
+   for(const x of [-.16,-.055,.055,.16])cpart(body,.09,.1,.05,webbing,x,.28,.19);
+   cpart(body,.46,.015,.02,0x000000,0,.66,.142);
+  }
+ }catch(e){}
+}
+const OP605={st:0,T:null};
+function op605Glb(){
+ try{
+  if(OP605.st)return;OP605.st=1;
+  import('./loaders.js').then(M=>{
+   const l=new M.GLTFLoader();
+   try{if(M.MeshoptDecoder)l.setMeshoptDecoder(M.MeshoptDecoder)}catch(e){}
+   l.load('md/op.glb',G=>{
+    try{
+     const s=G.scene;s.updateMatrixWorld(true);
+     const bb=new THREE.Box3().setFromObject(s);
+     const hh=bb.max.y-bb.min.y;
+     if(!(hh>.3))throw new Error('size');
+     s.scale.setScalar(1.78/hh);
+     const bb2=new THREE.Box3().setFromObject(s);
+     s.position.y-=bb2.min.y;
+     s.traverse(c=>{if(c.isMesh)c.castShadow=false});
+     OP605.T=s;
+    }catch(e){}
+   },undefined,()=>{});
+  }).catch(()=>{});
+ }catch(e){}
+}
 function tagCol(p){if(typeof isEnemy=='function'&&isEnemy(p))return '#ff4a4a';return '#'+(LOOKS.TAG[(p.look&&p.look.tg)|0]||0x88ff66).toString(16).padStart(6,'0')}
 
 // ================= v130 EQUIPMENT : lethals + tacticals (throw w arc preview) , HOLD SWAP = melee , every field upgrade works · synced via server (eqt/eqx/mel/melo/fux) =================
@@ -13989,7 +14039,7 @@ function p286Live(k){for(const o of OP.list)if(o.parent&&o.userData.op&&o.userDa
 function p286Disp(T_){const tx=new Set();T_.sc.traverse(o=>{if(o.geometry)try{o.geometry.dispose()}catch(e){}const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){for(const p of ['map','normalMap','roughnessMap','metalnessMap','emissiveMap','aoMap','alphaMap'])if(m[p])tx.add(m[p]);try{m.dispose()}catch(e){}}});try{if(T_.wft)for(const q in T_.wft)if(T_.wft[q])tx.add(T_.wft[q])}catch(e){}for(const t of tx)try{t.dispose()}catch(e){}}
 function p286Ev(){if(typeof P285==='undefined'||P285.off)return;for(let i=P286.pv.length-1;i>=2;i--){const k=P286.pv[i],T_=OP.T[k];if(!T_){if(T_===undefined&&!OP.ld[k])P286.pv.splice(i,1);continue}if(p286Live(k))continue;if(OP.pend.some(e=>e[0]&&!(e[0].userData&&e[0].userData.pv)))continue;try{p286Disp(T_)}catch(e){console.warn('p286',e)}delete OP.T[k];delete OP.ld[k];P286.pv.splice(i,1)}}
 function p286Show(j){clearTimeout(P286.t);P286.t=setTimeout(()=>{if(P286.f===j)return;P286.f=j;try{rebuildPreview()}catch(e){}},250)}
-function rebuildPreview(){if(!PS)return;try{pv603()}catch(e){}if(PCH){PS.remove(PCH);lobDisp365(PCH.userData);try{const O_=PCH.userData.op;if(O_&&O_.real&&O_.m)O_.m.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material))try{o.material.dispose()}catch(e){}})}catch(e){}}window.__pvNext=1;let LK286=LOOK;try{const f=P286.f;if(f!=null&&P285.M[f]&&!P285.off)LK286=Object.assign({},LOOK,{op:f,md:P285.M[f].g})}catch(e){}PCH=mkChar(LK286);window.__pvNext=0;PS.add(PCH);try{lobGun()}catch(e){console.warn('lob',e)}}
+function rebuildPreview(){if(!PS)return;try{pv603()}catch(e){}if(PCH){PS.remove(PCH);lobDisp365(PCH.userData);try{const O_=PCH.userData.op;if(O_&&O_.real&&O_.m)O_.m.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material))try{o.material.dispose()}catch(e){}})}catch(e){}}window.__pvNext=1;let LK286=LOOK;try{const f=P286.f;if(f!=null&&P285.M[f]&&!P285.off)LK286=Object.assign({},LOOK,{op:f,md:P285.M[f].g})}catch(e){}PCH=mkChar(LK286);window.__pvNext=0;PS.add(PCH);try{op605Glb();if(OP605.T){try{PCH.add(OP605.T.clone(true))}catch(e){}}}catch(e){}try{lobGun()}catch(e){console.warn('lob',e)}}
 function p285Grid(box_){if(typeof P285==='undefined'||P285.off)return 0;try{clearTimeout(P286.t);P286.f=null}catch(e){}const lb=document.createElement('div');lb.className='lbl';lb.textContent='OPERATOR';box_.appendChild(lb);const w=document.createElement('div');w.className='g285';
  const cur=(LOOK.op!=null&&P285.M[+LOOK.op])?+LOOK.op:(LOOK.md===1?4:0);let on=false;try{on=p285On(1)}catch(e){}
  P285.M.forEach((o,j)=>{const b=document.createElement('button');b.className='op285'+(j===cur?' on285':'');b.innerHTML='<i style="background:#'+o.c.toString(16).padStart(6,'0')+'"></i><b>'+o.n+'</b><small>'+(o.g?'FEMALE':'MALE')+(on?'':' · CLASSIC')+'</small>';b.onfocus=()=>p286Show(j);b.onblur=()=>p286Show(null);b.onclick=()=>{LOOK.op=j;LOOK.md=o.g;try{localStorage.dz_look=JSON.stringify(LOOK)}catch(e){}for(const x of w.children)x.classList.toggle('on285',x===b);clearTimeout(P286.t);P286.t=setTimeout(()=>{P286.f=null;try{rebuildPreview()}catch(e){}sendLook()},250)};w.appendChild(b)});box_.appendChild(w);
