@@ -2190,7 +2190,8 @@ function mm319(m){try{if(!m||!m.isMaterial)return;if(m.alphaMap)mk319(m.alphaMap
 try{const MP=THREE.Material.prototype;if(!MP.__s319){MP.__s319=1;const sv=MP.setValues;if(typeof sv==='function')MP.setValues=function(v){const r=sv.apply(this,arguments);if(v&&(v.alphaMap||v.alphaTest>0))mm319(this);return r};const D=Object.getOwnPropertyDescriptor(MP,'alphaTest');if(D&&D.set)Object.defineProperty(MP,'alphaTest',{configurable:true,get:D.get,set(v){D.set.call(this,v);if(v>0){const m=this;try{queueMicrotask(()=>mm319(m))}catch(e){Promise.resolve().then(()=>mm319(m))}}}})}}catch(e){}
 let ARENA=34;const ZMA=60;
 /* v546 freeze probe: opt in with ?nvd=1. shows live textures, geometries, heap and worst frame of the last 10 s, so a freeze can be measured instead of guessed. inert unless the flag is set */
-try{if(/[?&]nvd=1/.test(location.search)){let ft=0,w10=0,lst=0,cn=null,up=0;const f=()=>{const n=performance.now();if(lst){const d=n-lst;ft+=(d-ft)*.1;if(d>w10)w10=d}lst=n;if(!cn){cn=document.createElement('div');cn.style.cssText='position:fixed;left:6px;top:6px;z-index:99999;font:10px monospace;background:#000a;color:#0f0;padding:3px 5px;border-radius:4px;white-space:pre;pointer-events:none';document.body.appendChild(cn)}if(n-up>500){up=n;let tx=0,ge=0,hm=0;try{tx=R.info.memory.textures;ge=R.info.memory.geometries}catch(e){}try{hm=performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):0}catch(e){}let lp='';
+try{if(!/[?&]upd602=0/.test(location.search))setTimeout(()=>{try{if(typeof upd602==='function')upd602()}catch(e){}},2500);
+if(/[?&]nvd=1/.test(location.search)){let ft=0,w10=0,lst=0,cn=null,up=0;const f=()=>{const n=performance.now();if(lst){const d=n-lst;ft+=(d-ft)*.1;if(d>w10)w10=d}lst=n;if(!cn){cn=document.createElement('div');cn.style.cssText='position:fixed;left:6px;top:6px;z-index:99999;font:10px monospace;background:#000a;color:#0f0;padding:3px 5px;border-radius:4px;white-space:pre;pointer-events:none';document.body.appendChild(cn)}if(n-up>500){up=n;let tx=0,ge=0,hm=0;try{tx=R.info.memory.textures;ge=R.info.memory.geometries}catch(e){}try{hm=performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):0}catch(e){}let lp='';
       try{if(/[?&]lp597dbg=1/.test(location.search)){const st=(typeof lp597S==='function')?lp597S():null;const L=st?st.L:[];let nd=-1;for(const o of L){const d=Math.hypot(o.m.position.x-cam.position.x,o.m.position.z-cam.position.z);if(nd<0||d<nd)nd=d}lp=' lp '+L.length+'/'+(st?st.cap:0)+' near '+(nd<0?'-':nd.toFixed(1))}}catch(e){lp=' lp err'}
       cn.textContent='q '+qn+' teks '+tx+' geo '+ge+' heap '+hm+'m f '+ft.toFixed(1)+'ms worst10s '+w10.toFixed(0)+'ms'+lp;w10=0}requestAnimationFrame(f)};requestAnimationFrame(f)}}catch(e){}
 function tex(draw,rep,big){let _R=256;try{let _q=(typeof qn!=='undefined'?qn:null)||'';if(!_q||_q==='MEDIUM'){try{_q=localStorage.dz_q||_q}catch(e){}}_R=_q==='ULTRA'?512:(_q==='HIGH'?384:256)}catch(e){_R=256}/* v546 tex mem: HIGH was 512 on every canvas texture, a 2.25x GPU memory jump over 384 for the same look on a 12 mini. ULTRA keeps 512 */if(big===0)_R=256;const c=document.createElement('canvas');c.width=c.height=_R;const g=c.getContext('2d');if(g){try{g.save();g.scale(_R/256,_R/256);draw(g);g.restore()}catch(e){try{draw(g)}catch(e2){}}}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
@@ -16789,6 +16790,36 @@ window.initAudio299=function(){initAudio();try{setTimeout(()=>{pr469(Object.keys
 const np301={k:null,sub:null,rg:null,busy:0,lt:0,sent:new WeakSet(),seen:new WeakMap()};
 function isSA301(){try{return !!(navigator.standalone||matchMedia('(display-mode: standalone)').matches)}catch(e){return false}}
 function iOS301(){try{return /iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}catch(e){return false}}
+/* v602 auto update: every open copy checks the server for a new build every 60 s and on resume. reloads itself at the menu, shows a tap to reload chip mid match. ?upd602=0 opt out */
+
+function upd602(){
+ try{
+  if(window.__u602)return;window.__u602=1;
+  let base=null,ready=0;
+  const chk=async()=>{
+   try{
+    if(document.visibilityState==='hidden')return;
+    const r=await fetch('/',{method:'HEAD',cache:'no-store'});
+    const tag=(r.headers.get('etag')||'')+'|'+(r.headers.get('last-modified')||'');
+    if(!tag||tag==='|')return;
+    if(base===null){base=tag;return}
+    if(tag===base||ready)return;
+    ready=1;
+    const b=document.body.classList;
+    if(b.contains('menu')&&!running){location.reload();return}
+    const n=document.createElement('button');
+    n.textContent='UPDATE READY · TAP TO RELOAD';
+    n.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:99998;background:#ffb400;color:#111;border:none;border-radius:10px;font:800 12px system-ui;letter-spacing:1px;padding:8px 12px';
+    n.onclick=()=>location.reload();
+    document.body.appendChild(n);
+    const tick=setInterval(()=>{try{if(document.body.classList.contains('menu')&&!running){clearInterval(tick);location.reload()}}catch(e){}},1500);
+   }catch(e){}
+  };
+  setTimeout(chk,4000);
+  setInterval(chk,60000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){ready=0;chk()}});
+ }catch(e){}
+}
 function ok301(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
 function ld301(){try{return JSON.parse(localStorage.dz_np301||'{}')||{}}catch(e){return {}}}
 function sv301(o){try{localStorage.dz_np301=JSON.stringify(o)}catch(e){}}

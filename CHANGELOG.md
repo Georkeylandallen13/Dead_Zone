@@ -91,3 +91,5 @@ Every commit on main is a working build. To go back, revert to an earlier commit
 
 Debug switches that disable a pass live, without a file change:
 `?nfz=1` night fixes off, `?lgt1k=0.5` lighting strength, `?pf1=0` perf pass off, `?wf1=0` weapon feel off, `?mm1=0` n/a, `?nv524=0` night lift off.
+
+| v602 | auto update | every open copy checks the server for a new build every 60 s and when the tab comes back. reloads itself if you are at the menu, shows a TAP TO RELOAD chip mid match. ?upd602=0 opt out | revert the v602 commit |
