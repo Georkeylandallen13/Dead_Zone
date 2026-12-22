@@ -105,3 +105,5 @@ Debug switches that disable a pass live, without a file change:
 | v608 | fps arms (flagged) | J-Toastie fps rig added as md/fp_arms.glb, 6837 tris, 41 bones, clips Armature|Idle / Grip / Shoot / Reload. Behind ?fpa=1 because its bone names (Hand.L, LowerArm.L, .R.001) dont match the game's rig regex, so it needs checking before it goes default. CC-BY 3.0, credit J-Toastie | drop ?fpa=1 to disable, revert the v608 commit |
 
 | v610 | real operator models on by default | v604 flipped SET.realM to false on the first touch-device visit, which turned OFF the 3D operator and gun models on phones. model files now exist (v607), so the default is true again. phones with a saved setting keep theirs until they toggle it | 3D OPERATOR MODELS checkbox in graphics, or revert the v610 commit |
+
+| v611 | lobby presentation | operator card was a model floating in grey. added a curved backdrop wall with a warm horizon band, floor disc with lit amber rim, hanging light strip with a point light, dust motes on MED+, and a slow camera drift. rebuiled on preview rebuild, ?pv611=0 off | ?pv611=0, revert the v611 commit |

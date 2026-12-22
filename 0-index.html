@@ -14021,7 +14021,7 @@ function nameTag(name,col){const c=document.createElement('canvas');c.width=256;
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.scale.set(1.5,.375,1);sp.renderOrder=9;sp.raycast=()=>{};return sp}
 // ---- character preview ----
 let PR=null,PS=null,PC=null,PCH=null;const pvEl=$('pv');const PVC402={c:0,d:0,p:0,f:0};window.PVC402=PVC402;let pvDg402=null;
-try{PR=new THREE.WebGLRenderer({canvas:pvEl,antialias:true,alpha:true});PR.setPixelRatio(Math.min(2,devicePixelRatio));PR.setSize(220,260,false);PR.outputColorSpace=THREE.SRGBColorSpace;PS=new THREE.Scene();PS.add(new THREE.HemisphereLight(0xffffff,0x334433,1.4));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(2,3,3);PS.add(dl);PC=new THREE.PerspectiveCamera(36,220/260,.1,20);PC.position.set(0,1.08,4.15);PC.lookAt(0,.95,0);pvEnv402();try{pv603()}catch(e){};}catch(e){/*gdis1*/try{if(PR){dzFreeRenderer(PR)}}catch(_){}PR=null}if(PR)PVC402.c=1;
+try{PR=new THREE.WebGLRenderer({canvas:pvEl,antialias:true,alpha:true});PR.setPixelRatio(Math.min(2,devicePixelRatio));PR.setSize(220,260,false);PR.outputColorSpace=THREE.SRGBColorSpace;PS=new THREE.Scene();PS.add(new THREE.HemisphereLight(0xffffff,0x334433,1.4));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(2,3,3);PS.add(dl);PC=new THREE.PerspectiveCamera(36,220/260,.1,20);PC.position.set(0,1.08,4.15);PC.lookAt(0,.95,0);pvEnv402();try{pv603()}catch(e){}try{pv611()}catch(e){};}catch(e){/*gdis1*/try{if(PR){dzFreeRenderer(PR)}}catch(_){}PR=null}if(PR)PVC402.c=1;
 function pvEnv402(){try{const es=new THREE.Scene();const sm=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 vd;void main(){vd=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec3 vd;void main(){float y=vd.y;vec3 c=y>0.0?mix(vec3(.32,.33,.35),vec3(.75,.78,.82),pow(y,.7)):mix(vec3(.32,.33,.35),vec3(.06,.06,.06),pow(-y,.5));c+=vec3(2.2)*pow(max(dot(vd,normalize(vec3(.6,.7,.4))),0.),40.)+vec3(1.0)*pow(max(dot(vd,normalize(vec3(-.8,.3,-.5))),0.),24.);gl_FragColor=vec4(c,1.);}'});es.add(new THREE.Mesh(new THREE.SphereGeometry(10,32,16),sm));const pm=new THREE.PMREMGenerator(PR);PS.environment=pm.fromScene(es,.02).texture;pm.dispose();sm.dispose();try{es.children[0].geometry.dispose()}catch(e){}}catch(e){console.warn('psenv',e)}}
 /* v604 operator showcase: the preview sat in empty space with a greenish fill light and nothing grounding the character, so it read like a floating model. a soft contact shadow is painted under the feet, a warm key and a cool rim light the figure, and the fill no longer tints them green. ?pv603=0 off */
 function pv603(){
@@ -14057,9 +14057,80 @@ function pv603(){
   }catch(e){}
  }catch(e){}
 }
+/* v611 lobby presentation: the operator card was a model floating in grey nothing. backdrop wall with a warm horizon glow, a floor disc so he stands on something, hanging light strip, drifting dust, and a slow camera drift so it is not a frozen still. ?pv611=0 off */
+function pv611(){
+ try{
+  if(/[?&]pv611=0(&|$)/.test(location.search))return;
+  if(!PS||PS.userData.p611)return;
+  PS.userData.p611=1;
+  // backdrop: big curved wall, dark slate with a warm band low down
+  try{
+   const c=document.createElement('canvas');c.width=256;c.height=256;
+   const x=c.getContext('2d');
+   if(x){
+    const g=x.createLinearGradient(0,0,0,256);
+    g.addColorStop(0,'#12161a');g.addColorStop(.55,'#1b2026');g.addColorStop(.72,'#2a2018');g.addColorStop(.8,'#3a2a1c');g.addColorStop(1,'#0d0f11');
+    x.fillStyle=g;x.fillRect(0,0,256,256);
+    // soft vertical panel seams
+    for(let i=0;i<8;i++){x.fillStyle='rgba(255,255,255,.03)';x.fillRect(i*32,0,1,256)}
+    // warm bloom near the horizon line
+    const rg=x.createRadialGradient(128,190,4,128,190,150);
+    rg.addColorStop(0,'rgba(255,150,60,.35)');rg.addColorStop(1,'rgba(255,150,60,0)');
+    x.fillStyle=rg;x.fillRect(0,0,256,256);
+   }
+   const t=new THREE.CanvasTexture(c);
+   try{t.colorSpace=THREE.SRGBColorSpace}catch(e){}
+   const wall=new THREE.Mesh(new THREE.CylinderGeometry(7.2,7.2,9,24,1,true),
+      new THREE.MeshStandardMaterial({map:t,side:THREE.BackSide,roughness:.95,metalness:.05}));
+   wall.position.y=3.4;PS.add(wall);
+   // floor disc
+   const fl=new THREE.Mesh(new THREE.CylinderGeometry(2.05,2.05,.06,32),
+      new THREE.MeshStandardMaterial({color:0x22262b,roughness:.55,metalness:.35}));
+   fl.position.y=-.03;PS.add(fl);
+   const ring=new THREE.Mesh(new THREE.TorusGeometry(2.03,.022,6,40),
+      new THREE.MeshStandardMaterial({color:0xffa54a,roughness:.35,metalness:.6,emissive:0x94500f,emissiveIntensity:.9}));
+   ring.rotation.x=Math.PI/2;ring.position.y=.012;PS.add(ring);
+   // hanging light strip behind him
+   const strip=new THREE.Mesh(new THREE.BoxGeometry(1.9,.05,.05),
+      new THREE.MeshBasicMaterial({color:0xffd9a8}));
+   strip.position.set(0,2.85,-2.6);PS.add(strip);
+   const gl=new THREE.PointLight(0xffc078,1.5,7,2);gl.position.set(0,2.6,-2.2);PS.add(gl);
+   // dust motes
+   if(qn!=='LOW'){
+    const N=18,pos=new Float32Array(N*3);
+    for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*2.6;pos[i*3+1]=Math.random()*2.2;pos[i*3+2]=-1.2-Math.random()*1.6}
+    const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    const m2=new THREE.PointsMaterial({color:0xffd0a0,size:.022,transparent:true,opacity:.5,depthWrite:false});
+    const pts=new THREE.Points(g2,m2);pts.userData.drift=1;PS.add(pts);PS.userData.dust=pts;
+   }
+  }catch(e){}
+  // slow camera drift + dust rise, only while the card is on screen
+  try{
+   if(!PS.userData.d611){
+    PS.userData.d611=1;
+    const base=PC.position.clone(),lk=new THREE.Vector3(0,.98,0);
+    let t0=performance.now();
+    const tick=()=>{
+     try{
+      if(!PR||!PS){return}
+      const on=document.getElementById('pv');
+      if(!on||on.offsetParent===null){requestAnimationFrame(tick);return}
+      const t=(performance.now()-t0)*.001;
+      PC.position.set(base.x+Math.sin(t*.32)*.055,base.y+Math.sin(t*.23)*.02,base.z);
+      PC.lookAt(lk);
+      const d=PS.userData.dust;
+      if(d){d.rotation.y=t*.05;d.position.y=(t*.045)%1.2}
+      requestAnimationFrame(tick);
+     }catch(e){}
+    };
+    requestAnimationFrame(tick);
+   }
+  }catch(e){}
+ }catch(e){}
+}
 function pvD402(){if(!PR||!PV398)return;const r=PR;PR=null;pvOn398=0;try{if(PS&&PS.environment){PS.environment.dispose();PS.environment=null}}catch(e){}try{r.dispose()}catch(e){}try{r.forceContextLoss()}catch(e){}PVC402.d++;PVC402.p=1;try{CC.w=CC.h=0}catch(e){}}
 function pvR402(){if(PR||!PVC402.p)return;const o=$('pv');let c=o;try{c=o.cloneNode(false);if(o.parentNode)o.parentNode.replaceChild(c,o);else c=o}catch(e){c=o}
- try{PR=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});PR.setPixelRatio(Math.min(2,devicePixelRatio));PR.setSize(220,260,false);PR.outputColorSpace=THREE.SRGBColorSpace;pvEnv402()}catch(e){PR=null;PVC402.f++;return}
+ try{PR=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});PR.setPixelRatio(Math.min(2,devicePixelRatio));PR.setSize(220,260,false);PR.outputColorSpace=THREE.SRGBColorSpace;pvEnv402();try{pv603();pv611()}catch(e){}}catch(e){PR=null;PVC402.f++;return}
  PVC402.p=0;PVC402.c++;try{CC.w=CC.h=0}catch(e){}try{c.addEventListener('webglcontextlost',e=>e.preventDefault(),false)}catch(e){}try{if(pvDg402&&c!==o)pvDg402(c)}catch(e){}try{if(BRL.on)brSize()}catch(e){}}
 // ---- v286: preview memory (max 2 preview operator models kept , 250ms focus delay) ----
 const P286={pv:[],t:0,f:null};
@@ -14069,7 +14140,7 @@ function p286Live(k){for(const o of OP.list)if(o.parent&&o.userData.op&&o.userDa
 function p286Disp(T_){const tx=new Set();T_.sc.traverse(o=>{if(o.geometry)try{o.geometry.dispose()}catch(e){}const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){for(const p of ['map','normalMap','roughnessMap','metalnessMap','emissiveMap','aoMap','alphaMap'])if(m[p])tx.add(m[p]);try{m.dispose()}catch(e){}}});try{if(T_.wft)for(const q in T_.wft)if(T_.wft[q])tx.add(T_.wft[q])}catch(e){}for(const t of tx)try{t.dispose()}catch(e){}}
 function p286Ev(){if(typeof P285==='undefined'||P285.off)return;for(let i=P286.pv.length-1;i>=2;i--){const k=P286.pv[i],T_=OP.T[k];if(!T_){if(T_===undefined&&!OP.ld[k])P286.pv.splice(i,1);continue}if(p286Live(k))continue;if(OP.pend.some(e=>e[0]&&!(e[0].userData&&e[0].userData.pv)))continue;try{p286Disp(T_)}catch(e){console.warn('p286',e)}delete OP.T[k];delete OP.ld[k];P286.pv.splice(i,1)}}
 function p286Show(j){clearTimeout(P286.t);P286.t=setTimeout(()=>{if(P286.f===j)return;P286.f=j;try{rebuildPreview()}catch(e){}},250)}
-function rebuildPreview(){if(!PS)return;try{pv603()}catch(e){}if(PCH){PS.remove(PCH);lobDisp365(PCH.userData);try{const O_=PCH.userData.op;if(O_&&O_.real&&O_.m)O_.m.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material))try{o.material.dispose()}catch(e){}})}catch(e){}}window.__pvNext=1;let LK286=LOOK;try{const f=P286.f;if(f!=null&&P285.M[f]&&!P285.off)LK286=Object.assign({},LOOK,{op:f,md:P285.M[f].g})}catch(e){}PCH=mkChar(LK286);window.__pvNext=0;PS.add(PCH);try{op605Glb();if(OP605.T){try{PCH.add(OP605.T.clone(true))}catch(e){}}}catch(e){}try{lobGun()}catch(e){console.warn('lob',e)}}
+function rebuildPreview(){if(!PS)return;try{pv603()}catch(e){}try{if(PS.userData){PS.userData.p611=0;pv611()}}catch(e){}if(PCH){PS.remove(PCH);lobDisp365(PCH.userData);try{const O_=PCH.userData.op;if(O_&&O_.real&&O_.m)O_.m.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material))try{o.material.dispose()}catch(e){}})}catch(e){}}window.__pvNext=1;let LK286=LOOK;try{const f=P286.f;if(f!=null&&P285.M[f]&&!P285.off)LK286=Object.assign({},LOOK,{op:f,md:P285.M[f].g})}catch(e){}PCH=mkChar(LK286);window.__pvNext=0;PS.add(PCH);try{op605Glb();if(OP605.T){try{PCH.add(OP605.T.clone(true))}catch(e){}}}catch(e){}try{lobGun()}catch(e){console.warn('lob',e)}}
 function p285Grid(box_){if(typeof P285==='undefined'||P285.off)return 0;try{clearTimeout(P286.t);P286.f=null}catch(e){}const lb=document.createElement('div');lb.className='lbl';lb.textContent='OPERATOR';box_.appendChild(lb);const w=document.createElement('div');w.className='g285';
  const cur=(LOOK.op!=null&&P285.M[+LOOK.op])?+LOOK.op:(LOOK.md===1?4:0);let on=false;try{on=p285On(1)}catch(e){}
  P285.M.forEach((o,j)=>{const b=document.createElement('button');b.className='op285'+(j===cur?' on285':'');b.innerHTML='<i style="background:#'+o.c.toString(16).padStart(6,'0')+'"></i><b>'+o.n+'</b><small>'+(o.g?'FEMALE':'MALE')+(on?'':' · CLASSIC')+'</small>';b.onfocus=()=>p286Show(j);b.onblur=()=>p286Show(null);b.onclick=()=>{LOOK.op=j;LOOK.md=o.g;try{localStorage.dz_look=JSON.stringify(LOOK)}catch(e){}for(const x of w.children)x.classList.toggle('on285',x===b);clearTimeout(P286.t);P286.t=setTimeout(()=>{P286.f=null;try{rebuildPreview()}catch(e){}sendLook()},250)};w.appendChild(b)});box_.appendChild(w);
