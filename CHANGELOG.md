@@ -123,3 +123,5 @@ Debug switches that disable a pass live, without a file change:
 | v617 | lobby gun position | the real model was landing at identity transform inside the gun mount, so it floated in front of his hands (my hide-then-add in v615 never copied the placeholder transform). now it copies the procedural gun's exact position, rotation and scale before the placeholder is hidden, so the real gun sits in the grip | revert the v617 commit |
 
 | v618 | server: dbg.html served only with DZ_TEST=1 env | lets me run real two-client multiplayer tests locally against server.js (rooms, ws relay) without exposing the debug build on the live site. no client change | none needed |
+
+| v619 | first person gun scale | the real gun models were being scaled to 1.25x of the procedural gun's length (1.45 on pistols), so they sat small in the hands and shot small. now 1.50 and 1.70, about 20% bigger. add ?fpgs=1.2 to tune live, any value 0.3 to 4 | ?fpgs=1 restore, or revert the v619 commit |
