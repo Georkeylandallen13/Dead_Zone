@@ -4,6 +4,7 @@ Maintained per the project rules: version number, what changed, rollback.
 
 | version | area | what changed | rollback |
 |---|---|---|---|
+| v601 | prop debug readout | the ?nvd=1 chip now also prints how many loose props are alive, their cap, and the distance to the nearest one, when you add ?lp597dbg=1 | revert the v601 commit |
 | v600 | props near you | loose props now build 700ms after the map (so spawn points exist) and cluster within 2.5-5.5m of a player spawn instead of anywhere on the map. headless check: 6-8 built, a bullet hit gives 2.4 m/s and 0.95m of travel | ?lp597=0 off, revert the v600 commit |
 | v599 | props actually spawn | two real bugs in v597/v598: the prop state was declared after the first map build so every build threw a ReferenceError, and the spread-out spawn path referenced an undefined variable so it threw too. state moved to a window singleton, variable fixed. now verified in a headless browser: 8 props built, a blast gives one 5.6 m/s and it moves 0.9m | revert the v599 commit |
 | v598 | door leaf + prop spawn | door leaf is 5% wider and 4% taller than the opening so no gaps round the edges. loose props now always spawn (cover spots first, then arena ring) and register as obstacles so they block movement and bullets. blast push moved ahead of the debris physics early-out so it fires on every preset | ?lp597=0 off, revert the v598 commit |
