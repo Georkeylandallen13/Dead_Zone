@@ -119,3 +119,5 @@ Debug switches that disable a pass live, without a file change:
 | v615 | lobby gun purple fix | two bugs: the real model was added but the procedural placeholder stayed visible on top of it (my hide filter skipped anything flagged as third-person), so you saw the purple gun through the real one. and the real model's textures now get sRGB + a touch more env reflection. model pipeline unchanged | ?lb614=0 off, revert the v615 commit |
 
 | v616 | lobby handling | the card did the same two sine wiggles forever. added a weapon inspect beat: every 13s he rolls the gun up and over to look at it, then settles back into low ready. breathing and weight shift unchanged | revert the v616 commit |
+
+| v617 | lobby gun position | the real model was landing at identity transform inside the gun mount, so it floated in front of his hands (my hide-then-add in v615 never copied the placeholder transform). now it copies the procedural gun's exact position, rotation and scale before the placeholder is hidden, so the real gun sits in the grip | revert the v617 commit |

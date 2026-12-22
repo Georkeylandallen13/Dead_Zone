@@ -14755,8 +14755,11 @@ function lb614(){
     const L=Math.max(sz.x,sz.y,sz.z)||1;
     const w=new THREE.Group();
     w.add(inner);
-    w.scale.setScalar(.92/L);
+    w.scale.setScalar(.95/L);
     w.traverse(q=>{if(q.isMesh){q.castShadow=false;q.receiveShadow=false;q.raycast=()=>{};for(const m of [].concat(q.material)){if(!m)continue;if(m.map){try{m.map.colorSpace=THREE.SRGBColorSpace;m.map.needsUpdate=true}catch(e){}}try{m.envMapIntensity=1.15}catch(e){}m.needsUpdate=true}}});
+    // land exactly where the procedural gun sat: copy its local transform, then hide it
+    let ph=U.lobG||null;if(!ph)for(const ch of gm.children){if(ch!==w&&ch.visible!==false&&(ch.userData&&(ch.userData.tp||ch===U.lobG))){ph=ch;break}}if(!ph)for(const ch of gm.children)if(ch!==w&&ch.visible!==false){ph=ch;break}
+    if(ph){w.position.copy(ph.position);w.quaternion.copy(ph.quaternion);w.scale.multiplyScalar(ph.scale.x||1)}
     gm.add(w);U.lobReal=w;
     for(const ch of gm.children)if(ch!==w)ch.visible=false;
    }catch(e){}
