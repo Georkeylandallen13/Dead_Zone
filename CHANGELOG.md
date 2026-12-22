@@ -101,3 +101,5 @@ Debug switches that disable a pass live, without a file change:
 | v605 | operator detail | operator mesh was bare boxes. chest rig straps + buckle, collar, shoulder seams, thigh pouches, knee pads, boot soles, rolled sleeves (and stitch lines on MED+). Same shared materials, no new textures. md/op.glb now replaces the body when present | ?op605=0 off, revert the v605 commit |
 
 | v606 | weapon detail | first person gun was body + barrel + muzzle only. added top rail ribs (MED+), ejection port, charging handle, trigger guard and grip, magwell flare, 3-ring muzzle brake, sling loop. same material set, no new textures | ?wd606=0 off, revert the v606 commit |
+
+| v608 | fps arms (flagged) | J-Toastie fps rig added as md/fp_arms.glb, 6837 tris, 41 bones, clips Armature|Idle / Grip / Shoot / Reload. Behind ?fpa=1 because its bone names (Hand.L, LowerArm.L, .R.001) dont match the game's rig regex, so it needs checking before it goes default. CC-BY 3.0, credit J-Toastie | drop ?fpa=1 to disable, revert the v608 commit |
