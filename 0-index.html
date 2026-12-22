@@ -8570,6 +8570,27 @@ function fphN(B,sd){const wp=n=>{const b=B[fk(n)];return b?b.getWorldPosition(ne
  if(!FPH.n0)FPH.n0={};if(FPH.n0[sd])return FPH.n0[sd].clone();let acc=new THREE.Vector3();for(const f of ['index','middle','ring','pinky']){const a=wp('f_'+f+'.01.'+sd),b=wp('f_'+f+'.02.'+sd),c=wp('f_'+f+'.03.'+sd);if(!a||!b||!c)continue;const d1=b.clone().sub(a).normalize(),d2=c.clone().sub(b);d2.addScaledVector(d1,-d2.dot(d1));acc.add(d2)}acc.addScaledVector(vf,-acc.dot(vf));let out=n;if(acc.length()>1e-5){acc.normalize();out=acc.dot(n)>=0?n:n.clone().multiplyScalar(-1)}else if(sd==='L')out=n.clone().multiplyScalar(-1);if(/*gfpa3*//[?&]fphf=1(?:&|$)/.test(location.search))out.multiplyScalar(-1);FPH.n0[sd]=out.clone();return out}
 function fphApply(){try{const P=ARM.P;if(!P||!FPH.G)return;const A=armMats();for(const [h,sd] of [[P.hR,'R'],[P.hL,'L']]){if(!h||h.userData.real)continue;const mt=A.fl?A.sk:A.gl;for(const c of h.children)if(!c.geometry||c.geometry.type!=='CylinderGeometry')c.visible=false;const m=new THREE.Mesh(FPH.G[sd],mt);m.castShadow=false;m.raycast=()=>{};m.userData.fph=1;h.add(m);h.userData.real=1}}catch(e){console.warn('fphA',e)}}
 const AQ=new THREE.Vector3(),AW=new THREE.Vector3();const AW428=new THREE.Vector3(),AV428=new THREE.Vector3();
+/* v614b fp arms feel: the hand rig only followed position, so turns had no wrist roll and a shot snapped back flat. the rig now rolls into a turn and lags the gun on the way back. ?fp614=0 off */
+const FP614={y:0,r:0,x:0,t:0};
+function fp614(dt){
+ try{
+  if(/[?&]fp614=0(&|$)/.test(location.search))return;
+  if(qn==='LOW')return;
+  const A=typeof ARMS!=='undefined'?ARMS:null;
+  if(!A||!A.parent)return;
+  const P=ARM.P;if(!P||!P.fa||!P.fa[0])return;
+  const y0=(typeof yaw==='number')?yaw:0;
+  if(!FP614.t){FP614.t=1;FP614.y=y0;return}
+  let dy=y0-FP614.y;if(dy>Math.PI)dy-=Math.PI*2;if(dy<-Math.PI)dy+=Math.PI*2;FP614.y=y0;
+  const rate=Math.max(-1,Math.min(1,dy/Math.max(.0001,dt)*.09));
+  FP614.r+=(rate-FP614.r)*Math.min(1,dt*9);
+  // settle: the arms lag the gun kick and come back a beat later
+  let gx=0;try{gx=(typeof gun!=='undefined'&&gun)?gun.rotation.x:0}catch(e){}
+  FP614.x+=(gx*.45-FP614.x)*Math.min(1,dt*11);
+  A.rotation.z=-FP614.r*.16;
+  A.rotation.x=FP614.x*.5;
+ }catch(e){}
+}
 function armsPose(rp){const P=ARM.P;if(!P)return;let _mt=null,_cs=null,_ml=null;try{if(MEL&&MEL.on){_mt=P.tR.clone();_ml=P.tL.clone();melPose(P)}else if(CI.on)_cs=ciPose(P)}catch(e){}try{return armsPose0(rp,P)}finally{if(_mt)P.tR.copy(_mt);if(_ml)P.tL.copy(_ml);if(_cs)ciPoseEnd(P,_cs)}}
 function armsPose0(rp,P){let t=P.tL;if(rp>0&&rp<1&&!P.pst&&!P.akl&&ON_rl428&&rl428h(rp,P)/*grhc*/&&(!ON_grhc||grhc(rp,P)))t=AQ;else if(rp>0&&rp<1&&!P.pst&&!P.akl){const m=P.mag;if(rp<.25)AQ.lerpVectors(P.tL,m,rp/.25);else if(rp<.45)AQ.lerpVectors(m,AW.set(m.x-.05,m.y-.25,m.z+.1),(rp-.25)/.2);else if(rp<.65)AQ.lerpVectors(AW.set(m.x-.05,m.y-.25,m.z+.1),m,(rp-.45)/.2);else if(rp<.85)AQ.copy(m);else AQ.lerpVectors(m,P.tL,(rp-.85)/.15);t=AQ}
  P.hL.position.copy(t);fj325(rp,P);fore(P.fR,E325R,P.tR);fore(P.fL,E325L,t);fore(P.uR,S325R,E325R);fore(P.uL,S325L,E325L);P.jR.position.copy(E325R);P.jL.position.copy(E325L);if(P.fa){try{const SR=FPA.sR||(FPA.sR=new THREE.Vector3(.4,-.68,.62)),SL=FPA.sL||(FPA.sL=new THREE.Vector3(-.38,-.76,.58));fpaSolve(P.fa[0],S325A.copy(SR).add(D325SR),FV_HR.copy(P.tR).add(P.hoR||FV_Z).add(gfO('R',rp)),E325R,P.hR.quaternion,-1);if(P.fa[1].visible)fpaSolve(P.fa[1],S325B.copy(SL).add(D325SL),FV_HL.copy(t).add(P.hoL||FV_Z).add(gfO('L',rp)).add(P.pst?(FPA.oP||FV_Z):(FPA.oL||(FPA.oL=new THREE.Vector3(0,0,0)))),E325L,P.hL.quaternion,1)}catch(e){console.warn('fpaS',e)}}}
@@ -8613,7 +8634,7 @@ function fj325(rp,P){D325R.set(0,0,0);D325L.set(0,0,0);D325SR.set(0,0,0);D325SL.
  if(!live)return;const lo=qn==='LOW';for(let i=0;i<2;i++){const h=i?P.hL:P.hR;if(!h)continue;const q=h.userData.q325||(h.userData.q325=h.quaternion.clone());if(lo){h.quaternion.copy(q);continue}h.quaternion.copy(q).multiply(Q325.setFromEuler(EU325.set(wx*(i?.6:1),0,wz*(i?.7:1))))}}
 let FV_ZA=null;const FV_HR=new THREE.Vector3(),FV_HL=new THREE.Vector3(),FV_Z=new THREE.Vector3();
 function fore(f,from,to){f.position.copy(from);AV1.copy(to).sub(from);const L=Math.max(.05,AV1.length()-.03);f.userData.m.scale.z=L;AV1.normalize();f.quaternion.setFromUnitVectors(AV2.set(0,0,1),AV1)}
-function armsTick(rp){try{const on=SET.arms!==false&&ARM.P&&!(typeof scopeOv!=='undefined'&&scopeOv);ARMS.visible=!!on&&gun.visible;if(on)armsPose(rp)}catch(e){}}
+function armsTick(rp){try{const on=SET.arms!==false&&ARM.P&&!(typeof scopeOv!=='undefined'&&scopeOv);ARMS.visible=!!on&&gun.visible;if(on){armsPose(rp);try{fp614(DTMX||.016)}catch(e){}}}catch(e){}}
 const gmag=new THREE.Mesh(RB(.06,.17,.08,.018),new THREE.MeshStandardMaterial({color:0x151515,metalness:.6,roughness:.5,roughnessMap:DTX.scr}));gmag.position.set(0,-.13,-.06);gmag.rotation.x=.15;gun.add(gmag);
 const GPT=new THREE.Vector3(),HIP=new THREE.Vector3(.145,-.14,-.40),ADSP=new THREE.Vector3(0,-.15,-.42);gun.position.copy(HIP);cam.add(gun);S.add(cam);
 const flash=new THREE.PointLight(0xffcc66,0,8);if(ON_g448)flash.color.setHex(0xffb45c);flash.position.set(0,0,-1);cam.add(flash);
