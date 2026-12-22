@@ -9035,7 +9035,7 @@ function lp597Add(kind,x,y,z){
  m.castShadow=qn!=='LOW';
  m.userData.lp597=1;m.userData.lph=hh;m.userData.hx=kind==='c'?.24:.3;m.userData.hz=kind==='c'?.24:.3;m.userData.b=0;m.userData.h=hh*2;
  S.add(m);
- lp597S().L.push({m,v:new THREE.Vector3(),a:new THREE.Vector3(),h:hh,rest:1});
+ lp597S().L.push({m,v:new THREE.Vector3(),a:new THREE.Vector3(),h:hh,rest:1,k:kind,tip:0,tipT:0,roll:0,st:0,f:0});
  try{if(typeof cover!=='undefined'&&cover&&!cover.includes(m))cover.push(m)}catch(e){}
 }
 function lp597Build(n){
@@ -9070,7 +9070,7 @@ function lp597Build(n){
   guard++;
   const ang=Math.random()*6.283,rad=2.5+Math.random()*3;
   let bx599=PC599[0],bz599=PC599[1];
-  if(SP599){const sp599=SP599[(Math.random()*SP599.length)|0];bx599=sp599[0];bz599=sp599[1]}
+  if(SP599){const ns599=Math.min(SP599.length,8),sp599=SP599[(made+guard)%ns599];bx599=sp599[0];bz599=sp599[1]}
   const x=bx599+Math.cos(ang)*rad,z=bz599+Math.sin(ang)*rad;
   if(Math.abs(x)>A599-2||Math.abs(z)>A599-2)continue;
   let inBox=false;
@@ -9088,47 +9088,141 @@ function lp597Build(n){
  }
  try{window.LP597N=made;window.LP597P=lp597S().L.map(o=>[+o.m.position.x.toFixed(1),+o.m.position.y.toFixed(1),+o.m.position.z.toFixed(1)])}catch(e){}
 }
+/* v603 prop physics: per material mass, restitution and friction so a traffic cone flicks away and rings out, a barrel tips and rolls on its side, a crate slides heavy and stops. spin comes from the actual travel, not dice, wall hits bounce, and each prop settles into a stable pose before it sleeps */
+function lp597Ph(k){
+ if(k==='c')return{m:.35,r:.24,mu:7.5,e:.32,roll:0,up:.31};
+ if(k==='b')return{m:2.6,r:.3,mu:1.5,e:.18,roll:1,up:.46};
+ return{m:4.4,r:.28,mu:9.5,e:.1,roll:0,up:.25};
+}
+function lp597Q(a,b,c,d){try{return new THREE.Quaternion(a,b,c,d)}catch(e){return null}}
 function lp597Blast(p,R){
  if(!lp597On()||!lp597S().L.length)return;
  R=R||5;
  for(const o of lp597S().L){
   const dx=o.m.position.x-p.x,dz=o.m.position.z-p.z,dy=o.m.position.y-p.y;
-  const d=Math.hypot(dx,dy,dz);
-  if(d>R*1.6)continue;
-  const k=(1-d/(R*1.6))*7;
-  o.v.x+=dx/(d||1)*k;o.v.z+=dz/(d||1)*k;o.v.y+=1.8+k*.55;
-  o.a.set((Math.random()-.5)*8,(Math.random()-.5)*4,(Math.random()-.5)*8);
-  o.rest=0;
+  const d=Math.hypot(dx,dy,dz)||.001;
+  if(d>R*1.8)continue;
+  const ph=lp597Ph(o.k);
+  const fall=1-Math.min(1,d/(R*1.8));
+  const k=fall*3.45/Math.sqrt(ph.m)*(ph.roll?1.55:1);
+  o.v.x+=dx/d*k;o.v.z+=dz/d*k;
+  o.v.y+=fall*(ph.m<1?3.4:ph.m<3?1.6:.7);
+  o.a.set((Math.random()-.5)*12,(Math.random()-.5)*7,(Math.random()-.5)*12);
+  if(ph.roll&&fall>.22){o.tip=1;o.tipT=Math.min(o.tipT,.25)}
+  o.rest=0;o.st=0;
  }
 }
 function lp597Hit(point,n){
  if(!lp597On()||!lp597S().L.length)return;
+ let best=null,bd=1.4;
  for(const o of lp597S().L){
-  if(o.m.position.distanceToSquared(point)>1.2)continue;
-  o.v.x+=n.x*2.4;o.v.z+=n.z*2.4;o.v.y+=1.1;
-  o.a.set((Math.random()-.5)*5,(Math.random()-.5)*3,(Math.random()-.5)*5);
-  o.rest=0;return;
+  const d=o.m.position.distanceToSquared(point);
+  if(d<bd){bd=d;best=o}
+ }
+ if(!best)return;
+ const ph=lp597Ph(best.k);
+ const L=Math.hypot(n.x,n.y,n.z)||1,nx=n.x/L,nz=n.z/L;
+ const k=2.2/Math.max(.6,ph.m);
+ best.v.x+=nx*k;best.v.z+=nz*k;best.v.y+=ph.m<1?.9:ph.m<3?.4:.12;
+ best.a.set((Math.random()-.5)*9,(Math.random()-.5)*4,(Math.random()-.5)*9);
+ if(ph.roll&&k>1.1)best.tip=1;
+ best.rest=0;best.st=0;
+}
+function lp597Wall(o,ph){
+ const lim=(typeof ARENA!=='undefined'?ARENA:60)*.94;
+ const p=o.m.position;
+ if(Math.abs(p.x)>lim){p.x=Math.sign(p.x)*lim;o.v.x*=-.35;o.a.z*=-.4}
+ if(Math.abs(p.z)>lim){p.z=Math.sign(p.z)*lim;o.v.z*=-.35;o.a.x*=-.4}
+ if(o.v.x*o.v.x+o.v.z*o.v.z<.6)return;
+ try{
+  if(typeof cover==='undefined'||!cover||!cover.length)return;
+  const hx=ph.roll&&o.tipT>.5?ph.up:ph.r+.02,hz=hx;
+  for(const c of cover){
+   if(c===o.m)continue;
+   const u=c.userData;
+   if(!u||!u.hx)continue;
+   const dx=p.x-c.position.x,dz=p.z-c.position.z;
+   const ex=u.hx+hx,ez=(u.hz||u.hx)+hz;
+   if(dx>ex||dx<-ex||dz>ez||dz<-ez)continue;
+   const px=ex-Math.abs(dx),pz=ez-Math.abs(dz);
+   if(px<pz){p.x=c.position.x+Math.sign(dx||1)*ex;o.v.x*=-.32;o.a.z*=-.35}
+   else{p.z=c.position.z+Math.sign(dz||1)*ez;o.v.z*=-.32;o.a.x*=-.35}
+   break;
+  }
+ }catch(e){}
+}
+function lp597Settle(o,ph){
+ const m=o.m;
+ if(ph.roll){
+  const q=m.quaternion;
+  const ty=(o.tip&&Math.abs(o.v.x)+Math.abs(o.v.z)<.35)?1:0;
+  if(ty)return;
+  const e=new THREE.Euler().setFromQuaternion(q,'YXZ');
+  const t=Math.round((m.rotation.y)/1.5708)*1.5708;
+  q.slerp(lp597Q().setFromEuler(new THREE.Euler(0,t,0,'YXZ')),.25);
+ }else if(o.k==='k'){
+  const e=new THREE.Euler().setFromQuaternion(m.quaternion,'YXZ');
+  const tx=Math.round(e.x/1.5708)*1.5708,tz=Math.round(e.z/1.5708)*1.5708,ty=m.rotation.y;
+  m.quaternion.slerp(lp597Q().setFromEuler(new THREE.Euler(tx,ty,tz,'YXZ')),.28);
+ }else{
+  const e=new THREE.Euler().setFromQuaternion(m.quaternion,'YXZ');
+  const tx=Math.round(e.x/1.5708)*1.5708,tz=Math.round(e.z/1.5708)*1.5708;
+  m.quaternion.slerp(lp597Q().setFromEuler(new THREE.Euler(tx,m.rotation.y,tz,'YXZ')),.3);
  }
 }
 function lp597Tick(dt){
  if(!lp597S().L.length)return;
- dt=Math.min(.05,dt);
- for(const o of lp597S().L){
+ dt=Math.min(.04,dt);
+ const S_=lp597S();S_.f=(S_.f||0)+1;
+ const probe=(S_.f&3)===0;
+ for(const o of S_.L){
   if(o.rest)continue;
-  o.v.y-=17*dt;
-  o.m.position.x+=o.v.x*dt;o.m.position.y+=o.v.y*dt;o.m.position.z+=o.v.z*dt;
-  const gy=o.h;
-  if(o.m.position.y<gy){
-   o.m.position.y=gy;
-   if(Math.abs(o.v.y)>1.2){o.v.y=-o.v.y*.28}else{o.v.y=0}
-   o.v.x*=Math.pow(.12,dt*8);o.v.z*=Math.pow(.12,dt*8);
-   o.a.multiplyScalar(Math.pow(.05,dt*10));
+  const ph=lp597Ph(o.k),m=o.m,p=m.position;
+  const onG=p.y<=ph.up+.02;
+  o.v.y-=18*dt;
+  const steps=1;
+  p.x+=o.v.x*dt;p.y+=o.v.y*dt;p.z+=o.v.z*dt;
+  if(p.y<ph.up){
+   p.y=ph.up;
+   const imp=Math.abs(o.v.y);
+   o.v.y=imp>1.1?-imp*ph.e:0;
+   const mu=ph.mu*dt;
+   const damp=Math.exp(-mu);
+   o.v.x*=damp;o.v.z*=damp;
+   o.a.multiplyScalar(Math.exp(-(ph.roll?1.4:6)*dt));
+  }else{
+   const ad=Math.exp(-.35*dt);
+   o.v.x*=ad;o.v.z*=ad;
   }
-  const lim=typeof ARENA!=='undefined'?ARENA*.92:60;
-  if(Math.abs(o.m.position.x)>lim){o.m.position.x=Math.sign(o.m.position.x)*lim;o.v.x*=-.4}
-  if(Math.abs(o.m.position.z)>lim){o.m.position.z=Math.sign(o.m.position.z)*lim;o.v.z*=-.4}
-  o.m.rotation.x+=o.a.x*dt;o.m.rotation.y+=o.a.y*dt;o.m.rotation.z+=o.a.z*dt;
-  if(o.m.position.y<=gy+.01&&o.v.lengthSq()<.05){o.rest=1;o.a.set(0,0,0);o.v.set(0,0,0)}
+  if(probe)lp597Wall(o,ph);
+  const sp=Math.hypot(o.v.x,o.v.z);
+  if(ph.roll){
+   if(o.tip){
+    o.tipT=Math.min(1,o.tipT+dt*3.4);
+    if(sp>.05){
+     const ax=new THREE.Vector3(o.v.z,0,-o.v.x).normalize();
+     const qb=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),ax);
+     o.roll+=sp*dt/ph.r;
+     const qs=new THREE.Quaternion().setFromAxisAngle(ax,o.roll);
+     const qt=new THREE.Quaternion().copy(qs).multiply(qb);
+     if(o.tipT<1)m.quaternion.slerp(qt,Math.min(1,dt*9));
+     else m.quaternion.copy(qt);
+    }
+   }else{
+    m.rotation.x+=o.a.x*dt;m.rotation.y+=o.a.y*dt;m.rotation.z+=o.a.z*dt;
+   }
+  }else if(o.k==='k'){
+   m.rotation.x+=o.a.x*dt;m.rotation.y+=o.a.y*dt;m.rotation.z+=o.a.z*dt;
+   if(onG){const g=Math.exp(-7*dt);o.a.x*=g;o.a.z*=g}
+  }else{
+   m.rotation.x+=o.a.x*dt;m.rotation.y+=o.a.y*dt;m.rotation.z+=o.a.z*dt;
+   o.a.multiplyScalar(Math.exp(-1.1*dt));
+  }
+  if(p.y<=ph.up+.02&&sp<.16&&Math.abs(o.v.y)<.12&&(!ph.roll||o.tipT>=1||o.tip===0)){
+   o.st+=dt;
+   if(o.st>.22){o.rest=1;o.v.set(0,0,0);o.a.set(0,0,0);p.y=ph.up;lp597Settle(o,ph)}
+  }else o.st=0;
+  if(!isFinite(p.x)||!isFinite(p.y)||!isFinite(p.z)){o.rest=1;o.v.set(0,0,0);o.a.set(0,0,0);p.set(0,ph.up,0)}
  }
 }
 function wet552(){try{if(!AC)return;if(!/STREETS|DEADSTREET/.test(CURMAP))return;const t0=AC.currentTime;for(const q of [[2100,.055,.5],[780,.075,.32]]){const s=AC.createBufferSource();s.buffer=nbuf(q[1],7);const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=q[0];f.Q.value=.9;const g=AC.createGain();g.gain.value=q[2];s.connect(f);f.connect(g);g.connect(dst226(OUT()));s.start(t0+Math.random()*.012)}const b2=AC.createBufferSource();b2.buffer=nbuf(.05,9);const g2=AC.createGain();g2.gain.value=.18;const f2=AC.createBiquadFilter();f2.type='highpass';f2.frequency.value=5200;b2.connect(f2);f2.connect(g2);g2.connect(dst226(OUT()));b2.start(t0)}catch(e){}}
