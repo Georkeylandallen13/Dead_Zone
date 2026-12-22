@@ -822,6 +822,14 @@ html body.hud460.v207 :is(.btn,#gear,#srB,#door394,#eqLB,#eqTB){text-shadow:0 1p
 html body.v207 .hicb .hic{shape-rendering:geometricPrecision;filter:drop-shadow(0 1px 1px rgba(0,0,0,.85)) drop-shadow(0 0 2px rgba(0,0,0,.45))}
 html body.v207 .ic465{shape-rendering:geometricPrecision;filter:drop-shadow(0 1px 1px rgba(0,0,0,.85)) drop-shadow(0 0 2px rgba(0,0,0,.4))}
 </style>
+<style id="mp612">/* v612 MP setup panel: options were cut off on small screens and the operator card had a hard rectangle behind it. the setup page scrolls now, safe-area padding, and the preview canvas blends into the lobby */
+#pgSetup{max-height:calc(100vh - 8px);max-height:calc(100dvh - 8px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
+#pgSetup #go,#pgSetup #sback{position:relative;z-index:3}
+#pvlbl,#pvBox{background:transparent!important;box-shadow:none!important;border:0!important}
+#pv{background:transparent!important}
+@media (orientation:landscape) and (max-height:520px){#pgSetup{max-height:calc(100vh - 4px);overflow-y:auto}#pgSetup #go{margin:8px auto 26px!important}}
+@media (max-width:420px){#pgSetup{max-height:calc(100vh - 4px)}#mp{flex-wrap:wrap!important;justify-content:center!important}}
+</style>
 </head><body class="menu">
 <style id="boot299css">
 /* ===== v299 BOOT INTRO · HEARTBEAT (swap this whole block to restyle) ===== */
@@ -14043,7 +14051,7 @@ function pv603(){
    const m=new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,opacity:.85});
    const p=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.5),m);
    p.rotation.x=-Math.PI/2;p.position.y=.004;p.renderOrder=2;
-   PS.add(p);
+   if(/[?&]pvshadow=1(&|$)/.test(location.search))PS.add(p);
   }catch(e){}
   try{
    const key=new THREE.SpotLight(0xffffff,2.6,14,.9,.55,1.4);
@@ -14080,16 +14088,12 @@ function pv611(){
    }
    const t=new THREE.CanvasTexture(c);
    try{t.colorSpace=THREE.SRGBColorSpace}catch(e){}
-   const wall=new THREE.Mesh(new THREE.CylinderGeometry(7.2,7.2,9,24,1,true),
+   const wall=null;if(0)new THREE.Mesh(new THREE.CylinderGeometry(7.2,7.2,9,24,1,true),
       new THREE.MeshStandardMaterial({map:t,side:THREE.BackSide,roughness:.95,metalness:.05}));
-   wall.position.y=3.4;PS.add(wall);
+   if(wall){wall.position.y=3.4;PS.add(wall)}
    // floor disc
-   const fl=new THREE.Mesh(new THREE.CylinderGeometry(2.05,2.05,.06,32),
-      new THREE.MeshStandardMaterial({color:0x22262b,roughness:.55,metalness:.35}));
-   fl.position.y=-.03;PS.add(fl);
-   const ring=new THREE.Mesh(new THREE.TorusGeometry(2.03,.022,6,40),
-      new THREE.MeshStandardMaterial({color:0xffa54a,roughness:.35,metalness:.6,emissive:0x94500f,emissiveIntensity:.9}));
-   ring.rotation.x=Math.PI/2;ring.position.y=.012;PS.add(ring);
+
+
    // hanging light strip behind him
    const strip=new THREE.Mesh(new THREE.BoxGeometry(1.9,.05,.05),
       new THREE.MeshBasicMaterial({color:0xffd9a8}));

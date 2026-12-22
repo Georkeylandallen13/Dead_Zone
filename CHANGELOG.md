@@ -107,3 +107,5 @@ Debug switches that disable a pass live, without a file change:
 | v610 | real operator models on by default | v604 flipped SET.realM to false on the first touch-device visit, which turned OFF the 3D operator and gun models on phones. model files now exist (v607), so the default is true again. phones with a saved setting keep theirs until they toggle it | 3D OPERATOR MODELS checkbox in graphics, or revert the v610 commit |
 
 | v611 | lobby presentation | operator card was a model floating in grey. added a curved backdrop wall with a warm horizon band, floor disc with lit amber rim, hanging light strip with a point light, dust motes on MED+, and a slow camera drift. rebuiled on preview rebuild, ?pv611=0 off | ?pv611=0, revert the v611 commit |
+
+| v612 | MP setup panel + preview blend | removed the rectangular backdrop wall, solid floor disc and hot ring behind the operator, and the radial shadow disc is now opt-in (?pvshadow=1) so the card blends into the lobby. #pgSetup now scrolls with safe-area padding so every option is reachable, mp row wraps under 420px | revert the v612 commit |
