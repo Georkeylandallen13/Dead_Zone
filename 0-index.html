@@ -13941,8 +13941,42 @@ function nameTag(name,col){const c=document.createElement('canvas');c.width=256;
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.scale.set(1.5,.375,1);sp.renderOrder=9;sp.raycast=()=>{};return sp}
 // ---- character preview ----
 let PR=null,PS=null,PC=null,PCH=null;const pvEl=$('pv');const PVC402={c:0,d:0,p:0,f:0};window.PVC402=PVC402;let pvDg402=null;
-try{PR=new THREE.WebGLRenderer({canvas:pvEl,antialias:true,alpha:true});PR.setPixelRatio(Math.min(2,devicePixelRatio));PR.setSize(220,260,false);PR.outputColorSpace=THREE.SRGBColorSpace;PS=new THREE.Scene();PS.add(new THREE.HemisphereLight(0xffffff,0x334433,1.4));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(2,3,3);PS.add(dl);PC=new THREE.PerspectiveCamera(36,220/260,.1,20);PC.position.set(0,1.08,4.15);PC.lookAt(0,.95,0);pvEnv402()}catch(e){/*gdis1*/try{if(PR){dzFreeRenderer(PR)}}catch(_){}PR=null}if(PR)PVC402.c=1;
+try{PR=new THREE.WebGLRenderer({canvas:pvEl,antialias:true,alpha:true});PR.setPixelRatio(Math.min(2,devicePixelRatio));PR.setSize(220,260,false);PR.outputColorSpace=THREE.SRGBColorSpace;PS=new THREE.Scene();PS.add(new THREE.HemisphereLight(0xffffff,0x334433,1.4));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(2,3,3);PS.add(dl);PC=new THREE.PerspectiveCamera(36,220/260,.1,20);PC.position.set(0,1.08,4.15);PC.lookAt(0,.95,0);pvEnv402();try{pv603()}catch(e){};}catch(e){/*gdis1*/try{if(PR){dzFreeRenderer(PR)}}catch(_){}PR=null}if(PR)PVC402.c=1;
 function pvEnv402(){try{const es=new THREE.Scene();const sm=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,vertexShader:'varying vec3 vd;void main(){vd=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec3 vd;void main(){float y=vd.y;vec3 c=y>0.0?mix(vec3(.32,.33,.35),vec3(.75,.78,.82),pow(y,.7)):mix(vec3(.32,.33,.35),vec3(.06,.06,.06),pow(-y,.5));c+=vec3(2.2)*pow(max(dot(vd,normalize(vec3(.6,.7,.4))),0.),40.)+vec3(1.0)*pow(max(dot(vd,normalize(vec3(-.8,.3,-.5))),0.),24.);gl_FragColor=vec4(c,1.);}'});es.add(new THREE.Mesh(new THREE.SphereGeometry(10,32,16),sm));const pm=new THREE.PMREMGenerator(PR);PS.environment=pm.fromScene(es,.02).texture;pm.dispose();sm.dispose();try{es.children[0].geometry.dispose()}catch(e){}}catch(e){console.warn('psenv',e)}}
+/* v604 operator showcase: the preview sat in empty space with a greenish fill light and nothing grounding the character, so it read like a floating model. a soft contact shadow is painted under the feet, a warm key and a cool rim light the figure, and the fill no longer tints them green. ?pv603=0 off */
+function pv603(){
+ try{
+  if(/[?&]pv603=0(&|$)/.test(location.search))return;
+  if(!PS||PS.userData.p603)return;
+  PS.userData.p603=1;
+  try{
+   const c=document.createElement('canvas');c.width=c.height=128;
+   const x=c.getContext('2d');
+   if(x){
+    const g=x.createRadialGradient(64,64,4,64,64,62);
+    g.addColorStop(0,'rgba(0,0,0,.72)');
+    g.addColorStop(.45,'rgba(0,0,0,.34)');
+    g.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=g;x.fillRect(0,0,128,128);
+   }
+   const t=new THREE.CanvasTexture(c);
+   const m=new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,opacity:.85});
+   const p=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.5),m);
+   p.rotation.x=-Math.PI/2;p.position.y=.004;p.renderOrder=2;
+   PS.add(p);
+  }catch(e){}
+  try{
+   const key=new THREE.SpotLight(0xffffff,2.6,14,.9,.55,1.4);
+   key.position.set(1.9,3.1,2.6);key.target.position.set(0,1,0);
+   PS.add(key);PS.add(key.target);
+   const rim=new THREE.DirectionalLight(0xffb877,1.35);
+   rim.position.set(-2.4,2.1,-2.2);PS.add(rim);
+   const fill=new THREE.DirectionalLight(0x9fb4cc,.5);
+   fill.position.set(-1.2,1.1,2.4);PS.add(fill);
+   PS.traverse(o=>{if(o.isHemisphereLight){o.groundColor.setHex(0x2a2a2c)}});
+  }catch(e){}
+ }catch(e){}
+}
 function pvD402(){if(!PR||!PV398)return;const r=PR;PR=null;pvOn398=0;try{if(PS&&PS.environment){PS.environment.dispose();PS.environment=null}}catch(e){}try{r.dispose()}catch(e){}try{r.forceContextLoss()}catch(e){}PVC402.d++;PVC402.p=1;try{CC.w=CC.h=0}catch(e){}}
 function pvR402(){if(PR||!PVC402.p)return;const o=$('pv');let c=o;try{c=o.cloneNode(false);if(o.parentNode)o.parentNode.replaceChild(c,o);else c=o}catch(e){c=o}
  try{PR=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});PR.setPixelRatio(Math.min(2,devicePixelRatio));PR.setSize(220,260,false);PR.outputColorSpace=THREE.SRGBColorSpace;pvEnv402()}catch(e){PR=null;PVC402.f++;return}
@@ -13955,7 +13989,7 @@ function p286Live(k){for(const o of OP.list)if(o.parent&&o.userData.op&&o.userDa
 function p286Disp(T_){const tx=new Set();T_.sc.traverse(o=>{if(o.geometry)try{o.geometry.dispose()}catch(e){}const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){for(const p of ['map','normalMap','roughnessMap','metalnessMap','emissiveMap','aoMap','alphaMap'])if(m[p])tx.add(m[p]);try{m.dispose()}catch(e){}}});try{if(T_.wft)for(const q in T_.wft)if(T_.wft[q])tx.add(T_.wft[q])}catch(e){}for(const t of tx)try{t.dispose()}catch(e){}}
 function p286Ev(){if(typeof P285==='undefined'||P285.off)return;for(let i=P286.pv.length-1;i>=2;i--){const k=P286.pv[i],T_=OP.T[k];if(!T_){if(T_===undefined&&!OP.ld[k])P286.pv.splice(i,1);continue}if(p286Live(k))continue;if(OP.pend.some(e=>e[0]&&!(e[0].userData&&e[0].userData.pv)))continue;try{p286Disp(T_)}catch(e){console.warn('p286',e)}delete OP.T[k];delete OP.ld[k];P286.pv.splice(i,1)}}
 function p286Show(j){clearTimeout(P286.t);P286.t=setTimeout(()=>{if(P286.f===j)return;P286.f=j;try{rebuildPreview()}catch(e){}},250)}
-function rebuildPreview(){if(!PS)return;if(PCH){PS.remove(PCH);lobDisp365(PCH.userData);try{const O_=PCH.userData.op;if(O_&&O_.real&&O_.m)O_.m.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material))try{o.material.dispose()}catch(e){}})}catch(e){}}window.__pvNext=1;let LK286=LOOK;try{const f=P286.f;if(f!=null&&P285.M[f]&&!P285.off)LK286=Object.assign({},LOOK,{op:f,md:P285.M[f].g})}catch(e){}PCH=mkChar(LK286);window.__pvNext=0;PS.add(PCH);try{lobGun()}catch(e){console.warn('lob',e)}}
+function rebuildPreview(){if(!PS)return;try{pv603()}catch(e){}if(PCH){PS.remove(PCH);lobDisp365(PCH.userData);try{const O_=PCH.userData.op;if(O_&&O_.real&&O_.m)O_.m.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material))try{o.material.dispose()}catch(e){}})}catch(e){}}window.__pvNext=1;let LK286=LOOK;try{const f=P286.f;if(f!=null&&P285.M[f]&&!P285.off)LK286=Object.assign({},LOOK,{op:f,md:P285.M[f].g})}catch(e){}PCH=mkChar(LK286);window.__pvNext=0;PS.add(PCH);try{lobGun()}catch(e){console.warn('lob',e)}}
 function p285Grid(box_){if(typeof P285==='undefined'||P285.off)return 0;try{clearTimeout(P286.t);P286.f=null}catch(e){}const lb=document.createElement('div');lb.className='lbl';lb.textContent='OPERATOR';box_.appendChild(lb);const w=document.createElement('div');w.className='g285';
  const cur=(LOOK.op!=null&&P285.M[+LOOK.op])?+LOOK.op:(LOOK.md===1?4:0);let on=false;try{on=p285On(1)}catch(e){}
  P285.M.forEach((o,j)=>{const b=document.createElement('button');b.className='op285'+(j===cur?' on285':'');b.innerHTML='<i style="background:#'+o.c.toString(16).padStart(6,'0')+'"></i><b>'+o.n+'</b><small>'+(o.g?'FEMALE':'MALE')+(on?'':' · CLASSIC')+'</small>';b.onfocus=()=>p286Show(j);b.onblur=()=>p286Show(null);b.onclick=()=>{LOOK.op=j;LOOK.md=o.g;try{localStorage.dz_look=JSON.stringify(LOOK)}catch(e){}for(const x of w.children)x.classList.toggle('on285',x===b);clearTimeout(P286.t);P286.t=setTimeout(()=>{P286.f=null;try{rebuildPreview()}catch(e){}sendLook()},250)};w.appendChild(b)});box_.appendChild(w);

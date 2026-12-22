@@ -95,3 +95,5 @@ Debug switches that disable a pass live, without a file change:
 | v602 | auto update | every open copy checks the server for a new build every 60 s and when the tab comes back. reloads itself if you are at the menu, shows a TAP TO RELOAD chip mid match. ?upd602=0 opt out | revert the v602 commit |
 
 | v603 | prop physics | each loose prop now has its own mass, bounce and friction. cones flick and tumble (~2.3m from a close blast), barrels tip onto their side and roll on the barrel axis (~2.3m, 7 rad of roll), crates slide heavy and stop (~0.24m). spin comes from real travel, they bounce off walls and arena edges, then settle into a stable pose and sleep. bullets pop a cone about 0.8m. props also split across the first 8 spawn points so one is near wherever you start | ?lp597=0 off, revert the v603 commit |
+
+| v604 | operator showcase | the operator preview had a greenish fill and nothing under the feet, so the model floated. added a soft painted contact shadow, a warm key spot, a cool rim and a neutral fill, ground tint no longer green. ?pv603=0 off | revert the v604 commit |
