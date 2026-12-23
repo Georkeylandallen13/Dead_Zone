@@ -127,3 +127,5 @@ Debug switches that disable a pass live, without a file change:
 | v619 | first person gun scale | the real gun models were being scaled to 1.25x of the procedural gun's length (1.45 on pistols), so they sat small in the hands and shot small. now 1.50 and 1.70, about 20% bigger. add ?fpgs=1.2 to tune live, any value 0.3 to 4 | ?fpgs=1 restore, or revert the v619 commit |
 
 | v620 | crawler legs cut in the model | legs shortened in the actual build, thigh 0.72 to 0.46, shin 0.68 to 0.40, slightly narrower. the existing crawl anim already folds them back (1.45 rad) and drags the torso, so the trailing look stays. torso, arms, head and hips touched not at all | revert the v620 commit |
+
+| v621 | weapon materials: real PBR instead of the flat clamp | every real gun material was being forced into metalness 0.35-1 and roughness 0.35-0.75, which is what made metal read as plastic. now names are classified (barrel, receiver, bolt, rail, muzzle = metal 0.90 / rough 0.32; wood stock 0.04 / 0.52; polymer and rubber handguards 0.06 / 0.62) and anything unclassified keeps its own GLB values instead of being clamped. env reflection up to 1.25 | revert the v621 commit |
