@@ -7404,6 +7404,7 @@ const DRESS_R4={barrier:1,tchest:1,ocrate:1,mcrate:1,pbox:1,shelf:1,gen:1};
 // v623 interior clutter: the warehouse shed and the farm barn were furnished shells, all dressing sat outdoors. visual only, shared geometry, no collision, no per frame work
 const INTD_G={};
 function intDress(n){try{
+ const _i0=MAPG.children.length;
  if(qn==='LOW')return;
  if(!RP.on)return;
  if(new URLSearchParams(location.search).has('intd623=0'))return;
@@ -7442,6 +7443,7 @@ function intDress(n){try{
   for(const p of [[16.4,.4,-10.9],[16.4,.4,-10.0],[16.4,1.2,-10.45]]){const m=new THREE.Mesh(crate,woodM);m.position.set(p[0],p[1],p[2]);MAPG.add(m)}
   const m2=new THREE.Mesh(drum,stlM);m2.position.set(16.5,.45,-7.0);MAPG.add(m2);
  }
+ try{for(const o of MAPG.children.slice(_i0)){o.traverse(q=>{if(q.isMesh)q.userData.nomerge=1})}}catch(e){}
 }catch(e){console.warn('intdress',e)}}
 function mapDress(n){try{if(qn==='LOW'||!RP.on||new URLSearchParams(location.search).has('notx'))return;const L=DRESS_M[n];if(!L||(MAPS[n]&&MAPS[n].br))return;
  for(const k of L){const d=DRESS_P[k];if(!d)continue;const r=Math.max(d[0],d[2])/2+.15;const sp=spot(r);if(!sp)continue;const y0=terH(sp[0],sp[1]);if(!isFinite(y0))continue;
