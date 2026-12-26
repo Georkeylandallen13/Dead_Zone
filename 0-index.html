@@ -5269,10 +5269,18 @@ function il625Set(inside){try{
  IL625.in=inside?1:0;
 }catch(e){console.warn('il625',e)}}
 let SUN0_625=null;
+const IL626=new THREE.Raycaster();IL626.far=10;const ILV626=new THREE.Vector3(0,1,0),ILO626=new THREE.Vector3();
+function il626Under(){try{
+ ILO626.set(cam.position.x,cam.position.y+.3,cam.position.z);
+ IL626.set(ILO626,ILV626);
+ const hits=IL626.intersectObjects(MAPG.children,true);
+ for(const h_ of hits){if(!h_.object||!h_.object.visible)continue;if(h_.object.userData&&(h_.object.userData.g623||h_.object.userData.i623))continue;return 1}
+ return 0;
+}catch(e){return IL625.in===1?1:0}}
 function il625Tick(){try{
  if(!IL625.on||!running||paused||!cam)return;
  if(qn==='LOW')return;
- const now=houseAt(cam.position.x,cam.position.z)?1:0;
+ const now=il626Under();
  if(now!==IL625.in)il625Set(now?1:0);
 }catch(e){}}
 function il625Start(){try{if(IL625.iv)return;IL625.bs=null;IL625.in=-1;IL625.iv=setInterval(il625Tick,220)}catch(e){}}
@@ -14983,7 +14991,7 @@ addEventListener('resize',()=>setTimeout(checkOrient,60));addEventListener('orie
 function tryLand(){try{const ios=/iP(hone|od|ad)/.test(navigator.userAgent);if(!ios&&document.documentElement.requestFullscreen&&!document.fullscreenElement){document.documentElement.requestFullscreen().then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}else if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
 checkOrient();
 
-if(/[?&]dbg=1/.test(location.search))window.DZ={get zs(){return zs},get NET(){return NET},cam,setLook(y,p){yaw=y;pitch=p},mkZombie,buildMap,setPos(x,z){cam.position.x=x;cam.position.z=z},get running(){return running},il625set(v){try{il625Set(v?1:0)}catch(e){}return IL625.in},get il625(){return {on:IL625.on,in:IL625.in,bs:IL625.bs,sun:moon?+moon.intensity.toFixed(3):null,hem:HEMI?+HEMI.intensity.toFixed(3):null,houses:(typeof HOUSES!=='undefined')?HOUSES.length:0}},drop:dropPick,openW(){const _w=$('wbtn')||document.querySelector('.wbtnc');if(_w&&_w.onclick)_w.onclick();return !!_w},get doors(){try{return WAN.doors.length}catch(e){return -1}},get icons(){try{return mmIc().length}catch(e){return -1}},get clan(){try{return WAN.cloth.length}catch(e){return -1}}};
+if(/[?&]dbg=1/.test(location.search))window.DZ={get zs(){return zs},get NET(){return NET},cam,setLook(y,p){yaw=y;pitch=p},mkZombie,buildMap,setPos(x,z){cam.position.x=x;cam.position.z=z},get running(){return running},ha(x,z){try{return houseAt(x,z)?1:0}catch(e){return -1}},houses(){try{return HOUSES.map(H=>[H.x0,H.z0,H.x1,H.z1])}catch(e){return []}},il625set(v){try{il625Set(v?1:0)}catch(e){}return IL625.in},get il625(){return {on:IL625.on,in:IL625.in,bs:IL625.bs,sun:moon?+moon.intensity.toFixed(3):null,hem:HEMI?+HEMI.intensity.toFixed(3):null,houses:(typeof HOUSES!=='undefined')?HOUSES.length:0}},drop:dropPick,openW(){const _w=$('wbtn')||document.querySelector('.wbtnc');if(_w&&_w.onclick)_w.onclick();return !!_w},get doors(){try{return WAN.doors.length}catch(e){return -1}},get icons(){try{return mmIc().length}catch(e){return -1}},get clan(){try{return WAN.cloth.length}catch(e){return -1}}};
 cam.position.set(0,1.6,0);applyQ();tick();
 
 
