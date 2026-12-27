@@ -5270,10 +5270,41 @@ function il625Set(inside){try{
 }catch(e){console.warn('il625',e)}}
 let SUN0_625=null;
 const IL626=new THREE.Raycaster();IL626.far=10;const ILV626=new THREE.Vector3(0,1,0),ILO626=new THREE.Vector3();
+// il626c: the roof raycast scanned the whole merged map every 220ms, a full
+// triangle walk of every mesh on every tick. now one list of roof-ish meshes is
+// built per map with a world box each, and only the few over the player and
+// above his head get raycast. same answer, far cheaper.
+const IL626C={key:'',list:null};
+function il626Cands(){
+ const key=CURMAP+'|'+MAPG.children.length;
+ if(IL626C.key===key&&IL626C.list)return IL626C.list;
+ const list=[];try{MAPG.updateMatrixWorld(true)}catch(e){}
+ for(const o of MAPG.children){
+  if(!o||!o.visible)continue;
+  const take=n=>{try{
+    if(!n.isMesh||!n.visible||!n.geometry)return;
+    const u=n.userData||{};if(u.g623||u.i623)return;
+    if(!n.geometry.boundingBox)n.geometry.computeBoundingBox();
+    const B=n.geometry.boundingBox.clone();B.applyMatrix4(n.matrixWorld);
+    list.push({m:n,B:B});
+   }catch(e){}};
+  if(o.traverse)o.traverse(take);else if(o.isMesh)take(o);
+ }
+ IL626C.key=key;IL626C.list=list;
+ return list;
+}
 function il626Under(){try{
- ILO626.set(cam.position.x,cam.position.y+.3,cam.position.z);
+ const cx=cam.position.x,cy=cam.position.y,cz=cam.position.z;
+ ILO626.set(cx,cy+.3,cz);
  IL626.set(ILO626,ILV626);
- const hits=IL626.intersectObjects(MAPG.children,true);
+ const near=[];
+ for(const c of il626Cands()){const B=c.B;
+  if(B.max.y<cy+.6)continue;
+  if(cx<B.min.x-.05||cx>B.max.x+.05||cz<B.min.z-.05||cz>B.max.z+.05)continue;
+  near.push(c.m);
+ }
+ if(!near.length)return 0;
+ const hits=IL626.intersectObjects(near,false);
  for(const h_ of hits){if(!h_.object||!h_.object.visible)continue;if(h_.object.userData&&(h_.object.userData.g623||h_.object.userData.i623))continue;return 1}
  return 0;
 }catch(e){return IL625.in===1?1:0}}
