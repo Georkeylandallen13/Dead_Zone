@@ -17824,7 +17824,7 @@ box.innerHTML='<div class="z4sub" id="z4sub"></div><div class="z4title">DEAD ZON
    +'<button data-go="events">EVENTS &amp; PASS</button>'
    +'<button data-go="store">STORE</button>'
  +'</div>';
-var z4css=document.createElement('style');z4css.id='z4css';z4css.textContent='body.dz4lobby #pgMain>*:not(canvas){display:none!important}body.dz4lobby #pgMain h1{display:none!important}body.dz4lobby .icons{display:none!important}body.dz4lobby #pgMain .scr{display:none!important}';
+var z4css=document.createElement('style');z4css.id='z4css';z4css.textContent='body.dz4lobby #pgMain>*:not(canvas):not(.scr){display:none!important}#z4.off{display:none!important}body.dz4lobby #pgMain h1{display:none!important}body.dz4lobby .icons{display:none!important}body.dz4lobby #pgMain .scr{display:none!important}';
 document.head.appendChild(z4css);
 document.body.appendChild(box);
 
@@ -17878,7 +17878,13 @@ for(var i=0;i<NAV.length;i++){(function(b){
   };})(NAV[i])}
 function z4modeName(){try{var sm=document.querySelector('#brMode small'),t=(sm&&sm.textContent||'').trim();if(t){var f=t.split('\u2022')[0].trim();if(f)return f.toUpperCase()}return 'MULTIPLAYER'}catch(e){return 'MULTIPLAYER'}}function z4modeSync(){try{var n=document.getElementById('z4modeN');if(n){var v=z4modeName();if(n.textContent!==v)n.textContent=v}}catch(e){}}z4modeSync();setInterval(z4modeSync,1200);document.getElementById('z4play').onclick=function(){tap('play')};
 document.getElementById('z4mode').onpointerup=function(){z4tap(document.getElementById('z4mode'))};document.getElementById('z4play').onpointerup=function(){z4tap(document.getElementById('z4play'))};
-var PM=document.getElementById('pgMain');function z4hide(){try{['xpi','hub219','qplay','tb294'].forEach(function(id){var e=document.getElementById(id);if(e&&e.style.display!=='none')e.style.display='none'});var ic=document.querySelectorAll('.icons');for(var i=0;i<ic.length;i++){ic[i].style.setProperty('display','none','important')}var h=document.querySelector('#pgMain>h1');if(h&&h.style.display!=='none')h.style.display='none'}catch(e){}}function z4sync(){z4hide();try{var P2=document.getElementById('stbtn'),TL2=document.getElementById('z4tl');if(P2&&TL2&&P2.parentElement!==TL2)TL2.appendChild(P2)}catch(e){}try{var L=document.getElementById('lgbtn'),TL=document.getElementById('z4tl');if(L&&TL&&L.parentElement!==TL){TL.appendChild(L);L.style.display='block'}}catch(e){}try{var off=PM.classList.contains('hide')||getComputedStyle(PM).opacity==='0';box.classList.toggle('off',off);document.body.classList.toggle('dz4lobby',!off)}catch(e){}}z4sync();try{new MutationObserver(z4sync).observe(PM,{attributes:true,attributeFilter:['class','style']})}catch(e){}setInterval(z4sync,400);window.Z4={ok:1,zones:['z4tl','z4tr','z4nav','z4br']};
+var PM=document.getElementById('pgMain');function z4hide(){try{['xpi','hub219','qplay','tb294'].forEach(function(id){var e=document.getElementById(id);if(e&&e.style.display!=='none')e.style.display='none'});var ic=document.querySelectorAll('.icons');for(var i=0;i<ic.length;i++){ic[i].style.setProperty('display','none','important')}var h=document.querySelector('#pgMain>h1');if(h&&h.style.display!=='none')h.style.display='none'}catch(e){}}function z4sync(){z4hide();try{var P2=document.getElementById('stbtn'),TL2=document.getElementById('z4tl');if(P2&&TL2&&P2.parentElement!==TL2)TL2.appendChild(P2)}catch(e){}try{var L=document.getElementById('lgbtn'),TL=document.getElementById('z4tl');if(L&&TL&&L.parentElement!==TL){TL.appendChild(L);L.style.display='block'}}catch(e){}try{
+ var scrOpen=false,scrs=PM.querySelectorAll('.scr');
+ for(var si=0;si<scrs.length;si++){var st=getComputedStyle(scrs[si]);if(st.display!=='none'&&st.visibility!=='hidden'&&scrs[si].offsetParent!==null){scrOpen=true;break}}
+ var sub=document.getElementById('z4sub');if(sub&&sub.classList.contains('on'))scrOpen=false;
+ var off=PM.classList.contains('hide')||getComputedStyle(PM).opacity==='0'||scrOpen;
+ box.classList.toggle('off',off);document.body.classList.toggle('dz4lobby',!off);
+}catch(e){}}z4sync();try{new MutationObserver(z4sync).observe(PM,{attributes:true,attributeFilter:['class','style']})}catch(e){}setInterval(z4sync,400);window.Z4={ok:1,zones:['z4tl','z4tr','z4nav','z4br']};
 }catch(e){window.Z4={err:String(e&&e.message||e)}}})();</script>
 
 </body></html>
