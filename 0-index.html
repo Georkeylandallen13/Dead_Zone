@@ -12874,7 +12874,44 @@ function gopl(O,d){const G=GOPL.G;if(!G||!O.m)return;if(!O.gm){O.gm=[];O.m.trave
 window.STgopl=()=>{const lv=[0,0,0];let n=0;try{for(const g of OP.list){const O=g.userData.op;if(O&&O.kk==='wf'){n++;if(O.gl!=null)lv[O.gl]++}}}catch(e){}return {on:GOPL.on,why:GOPL.why,tris:GOPL.t,ops:n,lv,sw:GOPL.sw}};
 function opSmoothN(ge){try{if(ge.userData.sm)return;ge.userData.sm=1;const P=ge.attributes.position,N=ge.attributes.normal;if(!N)return;const mp=new Map();const q=1e4;for(let i=0;i<P.count;i++){const k=Math.round(P.getX(i)*q)+','+Math.round(P.getY(i)*q)+','+Math.round(P.getZ(i)*q);let a=mp.get(k);if(!a){a=[0,0,0,[]];mp.set(k,a)}a[0]+=N.getX(i);a[1]+=N.getY(i);a[2]+=N.getZ(i);a[3].push(i)}
  for(const a of mp.values()){const l=Math.hypot(a[0],a[1],a[2])||1;for(const i of a[3])N.setXYZ(i,a[0]/l,a[1]/l,a[2]/l)}N.needsUpdate=true}catch(e){}}
-function opLoad(k){k=k||'m';if(OP.T[k]||OP.ld[k])return;OP.ld[k]=1;import('./loaders.js').then(M=>{const l=new M.GLTFLoader();try{if(M.MeshoptDecoder)l.setMeshoptDecoder(M.MeshoptDecoder)}catch(e){}l.load(p285F(k)||(k==='p283'?'md/p283_soldier.glb':'md/op_'+k+'.glb'),gl=>{try{const sc=gl.scene;sc.traverse(o=>{if(o.isMesh){o.castShadow=false;o.frustumCulled=false}});sc.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(sc);const C={};for(const c of gl.animations)C[c.name]=c;OP.T[k]={sc,h:bb.max.y-bb.min.y||1.8,clips:C};if(k==='r'||k==='rl'){try{if(new URLSearchParams(location.search).get('fist')!=='0')opFistGeo(OP.T[k])}catch(e){}}if(k==='wf'&&!/nosm=1/.test(location.search)){try{sc.traverse(o=>{if(o.isSkinnedMesh)opSmoothN(o.geometry)})}catch(e){}}/*gopl*/if(k==='wf'&&GOPL.on)try{goplInit(sc)}catch(e){GOPL.G=null;GOPL.why=String(e);console.warn('gopl',e)}if(k==='m'){OP.ok=true;OP.clips=C}const P=OP.pend.splice(0);for(const [g,L] of P)try{opAttach(g,L)}catch(e){console.warn('op',e)}try{p286Ev()}catch(e){}}catch(e){if(k==='m')OP.fail=true;console.warn('op load',e)}},undefined,e=>{if(k==='m')OP.fail=true;else{OP.T[k]=null;if(k==='p283'||p285R(k)){const P=OP.pend.splice(0);for(const [g,L] of P)try{opAttach(g,L)}catch(_){}}}console.warn('op load',e)})}).catch(e=>{OP.fail=true})}
+function opLoad(k){k=k||'m';if(OP.T[k]||OP.ld[k])return;OP.ld[k]=1;import('./loaders.js').then(M=>{const l=new M.GLTFLoader();try{if(M.MeshoptDecoder)l.setMeshoptDecoder(M.MeshoptDecoder)}catch(e){}l.load(p285F(k)||(k==='p283'?'md/p283_soldier.glb':'md/op_'+k+'.glb'),gl=>{try{const sc=gl.scene;try{opDetail374(sc)}catch(e){}sc.traverse(o=>{if(o.isMesh){o.castShadow=false;o.frustumCulled=false}});sc.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(sc);const C={};for(const c of gl.animations)C[c.name]=c;OP.T[k]={sc,h:bb.max.y-bb.min.y||1.8,clips:C};if(k==='r'||k==='rl'){try{if(new URLSearchParams(location.search).get('fist')!=='0')opFistGeo(OP.T[k])}catch(e){}}if(k==='wf'&&!/nosm=1/.test(location.search)){try{sc.traverse(o=>{if(o.isSkinnedMesh)opSmoothN(o.geometry)})}catch(e){}}/*gopl*/if(k==='wf'&&GOPL.on)try{goplInit(sc)}catch(e){GOPL.G=null;GOPL.why=String(e);console.warn('gopl',e)}if(k==='m'){OP.ok=true;OP.clips=C}const P=OP.pend.splice(0);for(const [g,L] of P)try{opAttach(g,L)}catch(e){console.warn('op',e)}try{p286Ev()}catch(e){}}catch(e){if(k==='m')OP.fail=true;console.warn('op load',e)}},undefined,e=>{if(k==='m')OP.fail=true;else{OP.T[k]=null;if(k==='p283'||p285R(k)){const P=OP.pend.splice(0);for(const [g,L] of P)try{opAttach(g,L)}catch(_){}}}console.warn('op load',e)})}).catch(e=>{OP.fail=true})}
+// d374 detail normals for assets that ship only a colour map
+const D374={c:{}};
+function det374(tex){try{
+ if(!tex||!tex.image)return null;
+ const k=(tex.uuid||'x')+'|'+((tex.image.width||0)+'x'+(tex.image.height||0));
+ if(D374.c[k])return D374.c[k];
+ const im=tex.image,W=Math.min(256,im.width||256),H=Math.min(256,im.height||256);
+ if(!W||!H)return null;
+ const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ g.drawImage(im,0,0,W,H);
+ let d;try{d=g.getImageData(0,0,W,H)}catch(e){return null}
+ const src=d.data,out=g.createImageData(W,H),S=3.4;
+ const L=(x0,y0)=>{const xx=((x0%W)+W)%W,yy=((y0%H)+H)%H,kk=(yy*W+xx)*4;return (src[kk]*.299+src[kk+1]*.587+src[kk+2]*.114)/255};
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const i=(y*W+x)*4;
+  const dx=(L(x+1,y)-L(x-1,y))*S,dy=(L(x,y+1)-L(x,y-1))*S;
+  const nx=-dx,ny=-dy,nz=1,l=Math.sqrt(nx*nx+ny*ny+1);
+  out.data[i]=(nx/l*.5+.5)*255;out.data[i+1]=(ny/l*.5+.5)*255;out.data[i+2]=(nz/l*.5+.5)*255;out.data[i+3]=255;
+ }
+ g.putImageData(out,0,0);
+ const t=new THREE.CanvasTexture(c);
+ t.wrapS=t.wrapT=THREE.RepeatWrapping;
+ try{t.repeat.copy(tex.repeat||t.repeat);t.offset.copy(tex.offset||t.offset)}catch(e){}
+ t.colorSpace=THREE.NoColorSpace;t.anisotropy=1;t.needsUpdate=true;
+ D374.c[k]=t;return t;
+}catch(e){return null}}
+function opDetail374(root){try{
+ root.traverse(o=>{
+  if(!o.isMesh)return;
+  for(const m of [].concat(o.material||[])){
+   if(!m||m.userData.d374||!m.map)continue;
+   m.userData.d374=1;
+   try{if(m.map.colorSpace!==THREE.SRGBColorSpace){m.map.colorSpace=THREE.SRGBColorSpace;m.map.needsUpdate=true}m.map.anisotropy=4}catch(e){}
+   try{const nt=det374(m.map);if(nt&&!m.normalMap){m.normalMap=nt;m.normalScale=new THREE.Vector2(.9,.9);m.needsUpdate=true}}catch(e){}
+  }
+ });
+}catch(e){}}
 function skClone(src){const map=new Map();const c=src.clone(true);const a=[],b=[];src.traverse(o=>a.push(o));c.traverse(o=>b.push(o));a.forEach((o,i)=>map.set(o,b[i]));
  a.forEach((o,i)=>{if(o.isSkinnedMesh){const n=b[i];n.skeleton=o.skeleton.clone();n.skeleton.bones=o.skeleton.bones.map(x=>map.get(x));n.bind(n.skeleton,n.bindMatrix)}});return c}
 // ---- v81 operator gear: measured in BIND space per bone , mounted on a frame whose matrix is the bone's inverse bind matrix , so every piece sits exactly on the mesh and follows every animation ----
