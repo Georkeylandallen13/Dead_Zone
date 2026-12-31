@@ -831,6 +831,7 @@ html body.v207 .ic465{shape-rendering:geometricPrecision;filter:drop-shadow(0 1p
 @media (max-width:420px){#pgSetup{max-height:calc(100vh - 4px)}#mp{flex-wrap:wrap!important;justify-content:center!important}}
 </style>
 <style id="ui461">b,small{word-break:break-word}brCard b{display:block;margin:0 0 3px}.brCard small{display:block;line-height:1.45}.brCard{display:flex;flex-direction:column;gap:0}.brMode{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.brMode small,.brMode b,.brMode i{display:block}.brMode i{margin-top:2px}.cpm b{display:block;margin-bottom:3px}.cpm small{display:block;line-height:1.45}#laB b{margin-bottom:5px}#laB small{line-height:1.4}#rot small{display:block;margin-top:10px;font-size:13px;line-height:1.45;letter-spacing:1px}.mg b{display:block}.mg b small{display:block;margin-top:3px;line-height:1.4;font-size:11px}.mgrid{gap:8px}#pzInv{display:none;width:100%;margin-top:6px}#pzInv.on{display:block}</style>
+<style id="z4css">#pgMain{padding-bottom:104px!important}#z4{position:fixed;inset:0;display:block!important;pointer-events:none;z-index:55;font-family:inherit;visibility:visible!important;opacity:1!important}#z4.off{display:none!important}#z4>*{pointer-events:auto}#z4 .z4tl{position:absolute;top:6px;left:6px;display:flex;flex-direction:column;gap:5px;max-width:42vw;align-items:flex-start}#z4 .z4tr{position:absolute;top:6px;right:6px;display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:46vw}#z4 .z4nav{position:absolute;left:0;right:0;bottom:0;display:flex;gap:3px;padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(4,8,4,0),rgba(4,8,4,.94) 38%);border-top:1px solid #7f344;z-index:2}#z4 .z4nav button{flex:1 1 0;min-width:0;min-height:46px;font-size:10px;line-height:1.1;letter-spacing:.3px;margin:0;padding:4px 2px}#z4 .z4br{position:absolute;right:6px;bottom:calc(62px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:5px;align-items:stretch;width:38vw;max-width:190px;z-index:3}#z4 .z4sub{position:fixed;left:46px;right:6px;top:6px;border-radius:10px;display:none;gap:3px;padding:5px 5px;background:rgba(4,8,4,.95);border-bottom:1px solid #7f344;z-index:4}#z4 .z4sub.on{display:flex}#z4 .z4sub button{flex:1 1 0;min-width:0;min-height:38px;font-size:10px;padding:3px 2px;margin:0}#z4 .z4sub button.on{outline:2px solid #7f3}#z4 #z4mode{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 9px;text-align:left;background:#0b120b;border:1px solid #7f3;border-radius:10px}#z4 #z4mode b{font-size:13px;color:#7f3}#z4 #z4mode small{font-size:9px;opacity:.75;color:#cfe}#z4 #z4play{min-height:52px;font-size:20px;font-weight:900}</style>
 </head><body class="menu">
 <style id="boot299css">
 /* ===== v299 BOOT INTRO · HEARTBEAT (swap this whole block to restyle) ===== */
@@ -17768,4 +17769,56 @@ html body #aar .aw{max-width:min(860px,calc(100vw - 20px))!important;width:auto!
 html body #aar canvas.wpv{display:block;width:100%;height:118px;margin:2px 0 6px;border-radius:6px;background:radial-gradient(120% 140% at 50% 10%,rgba(255,178,46,.10),rgba(0,0,0,0) 62%),linear-gradient(180deg,#101314,#0a0d0d);border:1px solid rgba(255,178,46,.18);box-sizing:border-box}
 html body #aar.v455 canvas.wpv{background:radial-gradient(120% 140% at 50% 10%,rgba(255,178,46,.13),rgba(0,0,0,0) 60%),linear-gradient(180deg,#0d1010,#080a0a)}
 </style>
+
+<script>(function(){try{
+var M=document.getElementById('pgMain');if(!M)return;
+var box=document.createElement('div');box.id='z4';
+box.innerHTML='<div class="z4sub" id="z4sub"></div>'
+ +'<div class="z4tl" id="z4tl"></div>'
+ +'<div class="z4tr" id="z4tr"></div>'
+ +'<div class="z4br"><button id="z4mode"><small>SELECT MODE</small><b>ZOMBIES &middot; MULTIPLAYER &middot; DROP ZONE</b><small>tap to change</small></button><button id="z4play">PLAY</button></div>'
+ +'<div class="z4nav">'
+   +'<button data-go="play">PLAY</button>'
+   +'<button data-go="armory">ARMORY</button>'
+   +'<button data-go="ops">OPERATORS</button>'
+   +'<button data-go="events">EVENTS &amp; PASS</button>'
+   +'<button data-go="store">STORE</button>'
+ +'</div>';
+document.body.appendChild(box);
+
+function mv(sel,zone){var e=typeof sel==='string'?document.querySelector(sel):sel;var z=document.getElementById(zone);if(!e||!z)return null;z.appendChild(e);return e}
+/* top left: level, profile, friends, login */
+mv('#xpi','z4tl');mv('#prbtn','z4tl');mv('#rkTag','z4tl');mv('#frbtn','z4tl');mv('#lgbtn','z4tl');
+/* top right: coins, news, settings */
+mv('#coinTag','z4tr');mv('#nwT219','z4tr');mv('#sbtn','z4tr');
+/* originals the bar forwards to, kept in the page but out of the way */
+['qplay','crbtn','appbtn','bpbtn','shopbtn'].forEach(function(id){var e=document.getElementById(id);if(e&&e.parentNode!=='#z4'){e.style.display='none'}});
+var w=document.querySelector('.wbtnc');if(w)w.style.display='none';
+
+function tap(id){try{var e=document.getElementById(id);if(e)e.click()}catch(_){}}
+function armory(){var a=document.querySelector('.wbtnc');if(a)a.click();else tap('pkc')}
+function tabbar(items,key){
+  var bar=document.getElementById('z4sub');if(!bar)return;
+  if(bar.dataset.k===key&&bar.classList.contains('on')){bar.classList.remove('on');bar.dataset.k='';bar.innerHTML='';return}
+  bar.dataset.k=key;bar.innerHTML='';
+  items.forEach(function(it,i){var b=document.createElement('button');b.textContent=it[0];if(i===0)b.className='on';
+    b.onclick=function(){try{it[1]()}catch(_){}};bar.appendChild(b)});
+  bar.classList.add('on');
+}
+var NAV=document.querySelectorAll('#z4 .z4nav button');
+for(var i=0;i<NAV.length;i++){(function(b){
+  b.onclick=function(){
+    var k=b.getAttribute('data-go');
+    var sub=document.getElementById('z4sub');if(sub){sub.classList.remove('on');sub.dataset.k='';sub.innerHTML=''}
+    if(k==='play'){tap('play');return}
+    if(k==='armory'){armory();tabbar([['WEAPONS',function(){armory()}],['GUNSMITH',function(){armory();var g=document.getElementById('a3');if(g&&g.scrollIntoView)g.scrollIntoView()}],['PERKS',function(){var p=document.querySelector('.pkbtn');if(p)p.click()}],['STREAKS',function(){tap('stkbtn')}]],'armory');return}
+    if(k==='ops'){tap('pcOp219');return}
+    if(k==='events'){tap('bpbtn');tabbar([['PASS',function(){tap('bpbtn')}],['MISSIONS',function(){tap('dmT219')}],['FROSTFALL',function(){tap('evT235')}],['DEAD OF WINTER',function(){tap('evT266')}],['SIDE QUESTS',function(){tap('sqT262')}]],'events');return}
+    if(k==='store'){tap('shopbtn');return}
+  };})(NAV[i])}
+document.getElementById('z4play').onclick=function(){tap('play')};
+document.getElementById('z4mode').onclick=function(){tap('play')};
+var PM=document.getElementById('pgMain');function z4sync(){try{var L=document.getElementById('lgbtn'),TL=document.getElementById('z4tl');if(L&&TL&&L.parentElement!==TL){TL.appendChild(L);L.style.display='block'}}catch(e){}try{box.classList.toggle('off',PM.classList.contains('hide')||getComputedStyle(PM).opacity==='0')}catch(e){}}z4sync();try{new MutationObserver(z4sync).observe(PM,{attributes:true,attributeFilter:['class','style']})}catch(e){}setInterval(z4sync,400);window.Z4={ok:1,zones:['z4tl','z4tr','z4nav','z4br']};
+}catch(e){window.Z4={err:String(e&&e.message||e)}}})();</script>
+
 </body></html>
