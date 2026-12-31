@@ -17824,7 +17824,7 @@ box.innerHTML='<div class="z4sub" id="z4sub"></div><div class="z4title">DEAD ZON
    +'<button data-go="events">EVENTS &amp; PASS</button>'
    +'<button data-go="store">STORE</button>'
  +'</div>';
-var z4css=document.createElement('style');z4css.id='z4css';z4css.textContent='body.dz4lobby #pgMain>*:not(canvas):not(.scr){display:none!important}#z4.off{display:none!important}body.dz4lobby #pgMain h1{display:none!important}body.dz4lobby .icons{display:none!important}body.dz4lobby #pgMain .scr{display:none!important}';
+var z4css=document.createElement('style');z4css.id='z4css';z4css.textContent='body.dz4lobby #pgMain>*:not(canvas):not(.scr){display:none!important}\n/* z4scr : a menu screen is open, so nothing of the in-game hud may show or float over it */\nbody.z4scr #mm,body.z4scr #stkb,body.z4scr #medq,body.z4scr #mpi,body.z4scr #kf,body.z4scr #eqLB,body.z4scr #eqTB,body.z4scr #hpbar,body.z4scr #pm276,body.z4scr #rcn,body.z4scr #brRv,body.z4scr #brJ,body.z4scr #vcB,body.z4scr #vcM,body.z4scr #pcB300,body.z4scr #ld228,body.z4scr #lvlb,body.z4scr #lb367,body.z4scr #hpchip{display:none!important}\n/* give menu screens a deeper bottom pad so the back button never sits on the home bar */\nbody.z4scr .scr{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}\n#z4.off{display:none!important}body.dz4lobby #pgMain h1{display:none!important}body.dz4lobby .icons{display:none!important}body.dz4lobby #pgMain .scr{display:none!important}';
 document.head.appendChild(z4css);
 document.body.appendChild(box);
 
@@ -17883,7 +17883,7 @@ var PM=document.getElementById('pgMain');function z4hide(){try{['xpi','hub219','
  for(var si=0;si<scrs.length;si++){var st=getComputedStyle(scrs[si]);if(st.display!=='none'&&st.visibility!=='hidden'&&scrs[si].offsetParent!==null){scrOpen=true;break}}
  var sub=document.getElementById('z4sub');if(sub&&sub.classList.contains('on'))scrOpen=false;
  var off=PM.classList.contains('hide')||getComputedStyle(PM).opacity==='0'||scrOpen;
- box.classList.toggle('off',off);document.body.classList.toggle('dz4lobby',!off);
+ box.classList.toggle('off',off);document.body.classList.toggle('dz4lobby',!off);document.body.classList.toggle('z4scr',scrOpen);
 }catch(e){}}z4sync();try{new MutationObserver(z4sync).observe(PM,{attributes:true,attributeFilter:['class','style']})}catch(e){}setInterval(z4sync,400);window.Z4={ok:1,zones:['z4tl','z4tr','z4nav','z4br']};
 }catch(e){window.Z4={err:String(e&&e.message||e)}}})();</script>
 
