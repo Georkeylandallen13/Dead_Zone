@@ -17826,6 +17826,29 @@ box.innerHTML='<div class="z4sub" id="z4sub"></div><div class="z4title">DEAD ZON
  +'</div>';
 var z4css=document.createElement('style');z4css.id='z4css';z4css.textContent='body.dz4lobby #pgMain>*:not(canvas):not(.scr){display:none!important}\n/* z4scr : a menu screen is open, so nothing of the in-game hud may show or float over it */\nbody.z4scr #mm,body.z4scr #stkb,body.z4scr #medq,body.z4scr #mpi,body.z4scr #kf,body.z4scr #eqLB,body.z4scr #eqTB,body.z4scr #hpbar,body.z4scr #pm276,body.z4scr #rcn,body.z4scr #brRv,body.z4scr #brJ,body.z4scr #vcB,body.z4scr #vcM,body.z4scr #pcB300,body.z4scr #ld228,body.z4scr #lvlb,body.z4scr #lb367,body.z4scr #hpchip{display:none!important}\n/* give menu screens a deeper bottom pad so the back button never sits on the home bar */\nbody.z4scr .scr{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}\n#z4.off{display:none!important}body.dz4lobby #pgMain h1{display:none!important}body.dz4lobby .icons{display:none!important}body.dz4lobby #pgMain .scr{display:none!important}';
 document.head.appendChild(z4css);
+var z4p=document.createElement('style');z4p.id='z4polish';
+z4p.textContent=[
+ /* name box and hud junk never show in the lobby */
+ 'body.dz4lobby #uname,body.dz4lobby #mm,body.dz4lobby #stkb,body.dz4lobby #medq,body.dz4lobby #mpi,body.dz4lobby #kf,body.dz4lobby #eqLB,body.dz4lobby #eqTB,body.dz4lobby #hpbar,body.dz4lobby #pm276,body.dz4lobby #rcn,body.dz4lobby #brRv,body.dz4lobby #brJ,body.dz4lobby #vcB,body.dz4lobby #vcM,body.dz4lobby #pcB300,body.dz4lobby #ld228{display:none!important}',
+ /* bottom tabs: dark translucent tactical, no red outlines */
+ '#z4 .z4nav{gap:6px;padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(0,0,0,0),rgba(4,8,10,.88))!important}',
+ '#z4 .z4nav button{flex:1;min-height:42px;background:rgba(16,22,26,.78)!important;border:1px solid #3e4e5a!important;border-radius:8px!important;color:#c9dcea!important;font:800 12px/1 system-ui,sans-serif!important;letter-spacing:1.4px!important;text-transform:uppercase!important;box-shadow:0 2px 8px rgba(0,0,0,.5)!important}',
+ '#z4 .z4nav button.on{border-color:#59c26a!important;color:#8affa0!important;background:rgba(24,44,30,.85)!important;box-shadow:0 0 10px rgba(89,194,106,.35)!important}',
+ /* primary play */
+ '#z4 #z4play{min-height:52px;background:linear-gradient(180deg,#4ade60,#2fae49)!important;border:none!important;border-radius:9px!important;color:#04140a!important;font:900 20px/1 system-ui,sans-serif!important;letter-spacing:3px!important;box-shadow:0 4px 16px rgba(74,222,96,.35)!important}',
+ /* select mode card */
+ '#z4 #z4mode{background:rgba(16,22,26,.85)!important;border:1px solid #3e4e5a!important;border-radius:10px!important;color:#cfe4f2!important;box-shadow:0 2px 10px rgba(0,0,0,.5)!important;text-align:left!important;padding:10px 14px!important}',
+ '#z4 #z4mode b{color:#8affa0!important;letter-spacing:1px!important;display:block!important;margin:3px 0 2px!important;font-size:17px!important}',
+ /* news pill: compact dark, no giant empty box, no version clutter */
+ '#z4 #nwT219{background:rgba(16,22,26,.78)!important;border:1px solid #3e4e5a!important;border-radius:999px!important;color:#c9dcea!important;font:800 12px/1 system-ui,sans-serif!important;letter-spacing:1px!important;padding:10px 16px!important;max-width:150px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}',
+ '#z4 #nwT219 small,#z4 #nwT219 i{display:none!important}',
+ /* settings + hud pills match */
+ '#z4 #sbtn,#z4 #hbtn{background:rgba(16,22,26,.78)!important;border:1px solid #3e4e5a!important;border-radius:999px!important;color:#c9dcea!important;font:800 12px/1 system-ui,sans-serif!important;letter-spacing:1px!important;padding:10px 16px!important}',
+ /* top-left: breathing room between rank pill and the rest */
+ '#z4 .z4tl{gap:7px!important;top:8px!important;left:8px!important}'
+].join('');
+document.head.appendChild(z4p);
+
 document.body.appendChild(box);
 
 function mv(sel,zone){var e=typeof sel==='string'?document.querySelector(sel):sel;var z=document.getElementById(zone);if(!e||!z)return null;z.appendChild(e);return e}
