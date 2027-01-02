@@ -17963,11 +17963,11 @@ for(var i=0;i<NAV.length;i++){(function(b){
 function z4modeName(){try{var sm=document.querySelector('#brMode small'),t=(sm&&sm.textContent||'').trim();if(t){var f=t.split('\u2022')[0].trim();if(f)return f.toUpperCase()}return 'MULTIPLAYER'}catch(e){return 'MULTIPLAYER'}}function z4modeSync(){try{var n=document.getElementById('z4modeN');if(n){var v=z4modeName();if(n.textContent!==v)n.textContent=v}}catch(e){}}z4modeSync();setInterval(z4modeSync,1200);document.getElementById('z4play').onclick=function(){tap('play')};
 document.getElementById('z4mode').onclick=function(){tap('play')};
 var PM=document.getElementById('pgMain');function z4hide(){try{['xpi','hub219','qplay','tb294'].forEach(function(id){var e=document.getElementById(id);if(e&&e.style.display!=='none')e.style.display='none'});var ic=document.querySelectorAll('.icons');for(var i=0;i<ic.length;i++){ic[i].style.setProperty('display','none','important')}var h=document.querySelector('#pgMain>h1');if(h&&h.style.display!=='none')h.style.display='none'}catch(e){}}function z4sync(){z4hide();try{var P2=document.getElementById('stbtn'),TL2=document.getElementById('z4tl');if(P2&&TL2&&P2.parentElement!==TL2)TL2.appendChild(P2)}catch(e){}try{var L=document.getElementById('lgbtn'),TL=document.getElementById('z4tl');if(L&&TL&&L.parentElement!==TL){TL.appendChild(L);L.style.display='block'}}catch(e){}try{var scrOpen=false;
-  try{if(!PM.classList.contains('hide')&&getComputedStyle(PM).opacity!=='0')scrOpen=true}catch(e){}
+  
   if(!scrOpen){var scrs=document.querySelectorAll('.scr,#hub219,#cust,#pkc,#stkt,#bpp,#nws');
    for(var si=0;si<scrs.length;si++){if(scrs[si].classList.contains('hide'))continue;var st=getComputedStyle(scrs[si]);if(st.display!=='none'&&st.visibility!=='hidden'&&scrs[si].offsetParent!==null){scrOpen=true;break}}}
   if(!scrOpen){var v=document.body.classList;if(v.contains('g452hub')||v.contains('gp209')||v.contains('opm2')||v.contains('cust')||v.contains('pkc'))scrOpen=true}
-  var off=PM.classList.contains('hide')||getComputedStyle(PM).opacity==='0'||scrOpen;
+  var off=PM.classList.contains('hide')||scrOpen;
   box.classList.toggle('off',off);document.body.classList.toggle('dz4lobby',!off);document.body.classList.toggle('z4scr',scrOpen);
   try{document.body.classList.toggle('ingame',typeof running!=='undefined'&&!!running)}catch(e){}}catch(e){}}z4sync();try{new MutationObserver(z4sync).observe(PM,{attributes:true,attributeFilter:['class','style']})}catch(e){}setInterval(z4sync,400);window.Z4={ok:1,zones:['z4tl','z4tr','z4nav','z4br']};
 }catch(e){window.Z4={err:String(e&&e.message||e)}}})();</script>
