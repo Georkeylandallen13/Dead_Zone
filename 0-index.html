@@ -17868,7 +17868,7 @@ box.innerHTML='<div class="z4sub" id="z4sub"></div><div class="z4title">DEAD ZON
    +'<button data-go="events">EVENTS &amp; PASS</button>'
    +'<button data-go="store">STORE</button>'
  +'</div>';
-var z4css=document.createElement('style');z4css.id='z4css';z4css.textContent='body.dz4lobby #pgMain>*:not(canvas):not(.scr){display:none!important}\n/* z4scr : a menu screen is open, so nothing of the in-game hud may show or float over it */\nbody.z4scr #mm,body.z4scr #stkb,body.z4scr #medq,body.z4scr #mpi,body.z4scr #kf,body.z4scr #eqLB,body.z4scr #eqTB,body.z4scr #hpbar,body.z4scr #pm276,body.z4scr #rcn,body.z4scr #brRv,body.z4scr #brJ,body.z4scr #vcB,body.z4scr #vcM,body.z4scr #pcB300,body.z4scr #ld228,body.z4scr #lvlb,body.z4scr #lb367,body.z4scr #hpchip{display:none!important}\n/* give menu screens a deeper bottom pad so the back button never sits on the home bar */\nbody.z4scr .scr{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}\n#z4.off{display:none!important}body.dz4lobby #pgMain h1{display:none!important}body.dz4lobby .icons{display:none!important}body.dz4lobby #pgMain .scr{display:none!important}';
+var z4css=document.createElement('style');z4css.id='z4css';z4css.textContent='body.dz4lobby #pgMain>*:not(canvas):not(.scr){display:none!important}\n/* z4scr : a menu screen is open, so nothing of the in-game hud may show or float over it */\nbody.z4scr #mm,body.z4scr #stkb,body.z4scr #medq,body.z4scr #mpi,body.z4scr #kf,body.z4scr #eqLB,body.z4scr #eqTB,body.z4scr #hpbar,body.z4scr #pm276,body.z4scr #rcn,body.z4scr #brRv,body.z4scr #brJ,body.z4scr #vcB,body.z4scr #vcM,body.z4scr #pcB300,body.z4scr #ld228,body.z4scr #lvlb,body.z4scr #lb367,body.z4scr #hpchip{display:none!important}\n/* give menu screens a deeper bottom pad so the back button never sits on the home bar */\nbody.z4scr .scr{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}\n#z4.off{display:none!important}body.dz4lobby #pgMain h1{display:none!important}body.dz4lobby .icons{display:none!important}';
 document.head.appendChild(z4css);
 var z4p=document.createElement('style');z4p.id='z4polish';
 z4p.textContent=[
@@ -17905,6 +17905,12 @@ document.head.appendChild(z4p2);
 var z4p3=document.createElement('style');z4p3.id='z4polish3';
 z4p3.textContent=['body.ingame #z4,body.ingame #pgMain h1,body.ingame #xpi,body.ingame #rkTag,body.ingame #coinTag,body.ingame #nwT219,body.ingame #sbtn,body.ingame #hbtn,body.ingame #lgbtn{display:none!important}','body.dz4lobby #dot{display:none!important}','#pm276,#fps{display:none!important}'].join('');
 document.head.appendChild(z4p3);
+/* the lobby layer has to sit above the game's own full screen overlays (sign in prompt, what's new, etc),
+   otherwise every tap is swallowed before it reaches a button. */
+var z4p4=document.createElement('style');z4p4.id='z4polish4';
+z4p4.textContent=['#z4{z-index:2147483400!important}','#z4 button,#z4 .z4nav,#z4 .z4tl,#z4 .z4tr,#z4 .z4br{pointer-events:auto!important}','#z4sub{z-index:2147483401!important}'].join('');
+document.head.appendChild(z4p4);
+
 try{localStorage.removeItem('dz_pm276')}catch(e){}
 try{if(window.PM276){PM276.on=false}var _pm=document.getElementById('pm276');if(_pm)_pm.style.display='none'}catch(e){}
 
@@ -17932,6 +17938,21 @@ function tabbar(items,key){
   bar.classList.add('on');
 }
 // opm2 taps on the new layer were dying under the game touch handlers, so fire the buttons ourselves
+
+/* z4 direct open: the game's own lobby buttons are display:none so their handlers never show a screen.
+   open the screen containers ourselves and keep a single current one. */
+var Z4CUR='';
+function z4show(id){try{
+  var e=document.getElementById(id);if(!e)return false;
+  document.querySelectorAll('#wpn,#op219,#bpS,#storeS,#credS,#nw219,#rkL274').forEach(function(o){if(o.id!==id){o.classList.add('hide');o.style.display=''}});
+  e.classList.remove('hide');e.style.display='block';
+  Z4CUR=id;return true;
+}catch(_){return false}}
+function z4hide(){try{var e=Z4CUR&&document.getElementById(Z4CUR);if(e){e.classList.add('hide');e.style.display=''}}catch(_){}Z4CUR='';}
+document.addEventListener('click',function(e){try{
+  var x=e.target&&e.target.closest?e.target.closest('.xbtn,#wdone'):null;
+  if(x&&Z4CUR){z4hide()}
+}catch(_){}},true);
 function z4tap(el){try{el.dispatchEvent(new MouseEvent('pointerdown',{bubbles:true}))}catch(e){}try{el.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}))}catch(e){}try{el.click()}catch(e){}}
 var NAV=document.querySelectorAll('#z4 .z4nav button');
 var Z4L=0;function z4go(f){var n=Date.now();if(n-Z4L<500)return;Z4L=n;setTimeout(f,0)}
@@ -17943,10 +17964,10 @@ var Z4L=0;function z4go(f){var n=Date.now();if(n-Z4L<500)return;Z4L=n;setTimeout
   var go=b.getAttribute('data-go');if(!go)return;
   z4go(function(){try{
    if(go==='play'){tap('play');return}
-   if(go==='armory'){armory();tabbar([['WEAPONS',function(){armory()}],['GUNSMITH',function(){armory();var g=document.getElementById('a3');if(g&&g.scrollIntoView)g.scrollIntoView()}],['PERKS',function(){var q=document.querySelector('.pkbtn');if(q)q.click()}],['STREAKS',function(){tap('stkbtn')}]],'armory');return}
-   if(go==='ops'){tap('pcOp219');return}
-   if(go==='events'){tap('bpbtn');tabbar([['PASS',function(){tap('bpbtn')}],['MISSIONS',function(){tap('dmT219')}],['FROSTFALL',function(){tap('evT235')}],['DEAD OF WINTER',function(){tap('evT266')}],['SIDE QUESTS',function(){tap('sqT262')}]],'events');return}
-   if(go==='store'){tap('shopbtn');return}
+   if(go==='armory'){z4show('wpn');armory();tabbar([['WEAPONS',function(){armory()}],['GUNSMITH',function(){armory();var g=document.getElementById('a3');if(g&&g.scrollIntoView)g.scrollIntoView()}],['PERKS',function(){var q=document.querySelector('.pkbtn');if(q)q.click()}],['STREAKS',function(){tap('stkbtn')}]],'armory');return}
+   if(go==='ops'){if(!z4show('op219'))tap('pcOp219');return}
+   if(go==='events'){z4show('bpS');tap('bpbtn');tabbar([['PASS',function(){tap('bpbtn')}],['MISSIONS',function(){tap('dmT219')}],['FROSTFALL',function(){tap('evT235')}],['DEAD OF WINTER',function(){tap('evT266')}],['SIDE QUESTS',function(){tap('sqT262')}]],'events');return}
+   if(go==='store'){if(!z4show('storeS'))tap('shopbtn');return}
   }catch(_){}},0)
  },true);
 });
@@ -17955,10 +17976,10 @@ for(var i=0;i<NAV.length;i++){(function(b){
     var k=b.getAttribute('data-go');var nb=document.querySelectorAll('#z4 .z4nav button');for(var z=0;z<nb.length;z++)nb[z].classList.remove('on');b.classList.add('on');
     var sub=document.getElementById('z4sub');if(sub){sub.classList.remove('on');sub.dataset.k='';sub.innerHTML=''}
     if(k==='play'){tap('play');return}
-    if(k==='armory'){armory();tabbar([['WEAPONS',function(){armory()}],['GUNSMITH',function(){armory();var g=document.getElementById('a3');if(g&&g.scrollIntoView)g.scrollIntoView()}],['PERKS',function(){var p=document.querySelector('.pkbtn');if(p)p.click()}],['STREAKS',function(){tap('stkbtn')}]],'armory');return}
-    if(k==='ops'){tap('pcOp219');return}
-    if(k==='events'){tap('bpbtn');tabbar([['PASS',function(){tap('bpbtn')}],['MISSIONS',function(){tap('dmT219')}],['FROSTFALL',function(){tap('evT235')}],['DEAD OF WINTER',function(){tap('evT266')}],['SIDE QUESTS',function(){tap('sqT262')}]],'events');return}
-    if(k==='store'){tap('shopbtn');return}
+    if(k==='armory'){z4show('wpn');armory();tabbar([['WEAPONS',function(){armory()}],['GUNSMITH',function(){armory();var g=document.getElementById('a3');if(g&&g.scrollIntoView)g.scrollIntoView()}],['PERKS',function(){var p=document.querySelector('.pkbtn');if(p)p.click()}],['STREAKS',function(){tap('stkbtn')}]],'armory');return}
+    if(k==='ops'){if(!z4show('op219'))tap('pcOp219');return}
+    if(k==='events'){z4show('bpS');tap('bpbtn');tabbar([['PASS',function(){tap('bpbtn')}],['MISSIONS',function(){tap('dmT219')}],['FROSTFALL',function(){tap('evT235')}],['DEAD OF WINTER',function(){tap('evT266')}],['SIDE QUESTS',function(){tap('sqT262')}]],'events');return}
+    if(k==='store'){if(!z4show('storeS'))tap('shopbtn');return}
   };})(NAV[i])}
 function z4modeName(){try{var sm=document.querySelector('#brMode small'),t=(sm&&sm.textContent||'').trim();if(t){var f=t.split('\u2022')[0].trim();if(f)return f.toUpperCase()}return 'MULTIPLAYER'}catch(e){return 'MULTIPLAYER'}}function z4modeSync(){try{var n=document.getElementById('z4modeN');if(n){var v=z4modeName();if(n.textContent!==v)n.textContent=v}}catch(e){}}z4modeSync();setInterval(z4modeSync,1200);document.getElementById('z4play').onclick=function(){tap('play')};
 document.getElementById('z4mode').onclick=function(){tap('play')};
@@ -17966,6 +17987,7 @@ var PM=document.getElementById('pgMain');function z4hide(){try{['xpi','hub219','
   
   if(!scrOpen){var scrs=document.querySelectorAll('.scr,#hub219,#cust,#pkc,#stkt,#bpp,#nws');
    for(var si=0;si<scrs.length;si++){if(scrs[si].classList.contains('hide'))continue;var st=getComputedStyle(scrs[si]);if(st.display!=='none'&&st.visibility!=='hidden'&&scrs[si].offsetParent!==null){scrOpen=true;break}}}
+  if(!scrOpen&&typeof Z4CUR!=='undefined'&&Z4CUR){var _ze=document.getElementById(Z4CUR);if(_ze&&!_ze.classList.contains('hide'))scrOpen=true}
   if(!scrOpen){var v=document.body.classList;if(v.contains('g452hub')||v.contains('gp209')||v.contains('opm2')||v.contains('cust')||v.contains('pkc'))scrOpen=true}
   var off=PM.classList.contains('hide')||scrOpen;
   box.classList.toggle('off',off);document.body.classList.toggle('dz4lobby',!off);document.body.classList.toggle('z4scr',scrOpen);
